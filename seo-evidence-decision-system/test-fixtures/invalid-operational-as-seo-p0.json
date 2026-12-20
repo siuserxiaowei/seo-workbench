@@ -1,0 +1,93 @@
+{
+  "schemaVersion": "2.3",
+  "mode": "tool_library",
+  "modeContext": {
+    "repository": "/workspace/seo-tool-library",
+    "entrypoint": "scripts/validate-decisions.mjs",
+    "dependencyConsumerSurface": [
+      "validator",
+      "report"
+    ],
+    "fixtureScope": "current fixture package",
+    "verificationScope": "decision contract behavior",
+    "siteMutationInScope": false,
+    "seoOutcomeInScope": false
+  },
+  "reportSummary": {
+    "collection": {
+      "state": "available",
+      "window": {
+        "from": null,
+        "to": null
+      },
+      "coverage": "All declared decision evidence rows are available for the declared mode scope.",
+      "observedCount": 1,
+      "expectedCount": 1,
+      "failedCount": 0
+    },
+    "strongestPermittedConclusion": "At least one decision requires action; this record does not authorize apply, publish, deploy, or a positive outcome conclusion.",
+    "topRiskOrGap": "The top risk is an unresolved action-required decision.",
+    "nextAction": "Resolve the action required by decision operational_as_seo_p0 within proposal-only authority. This summary does not authorize apply, publish, deploy, runtime claims, or new pages.",
+    "approval": {
+      "apply": "not_requested",
+      "publish": "not_requested"
+    },
+    "decisionIds": [
+      "operational_as_seo_p0"
+    ],
+    "projection": {
+      "strongestKind": "action_required",
+      "topRiskKind": "action_required",
+      "nextActionKind": "resolve_required_action",
+      "nextActionDecisionId": "operational_as_seo_p0"
+    }
+  },
+  "decisions": [
+    {
+      "decisionId": "operational_as_seo_p0",
+      "decisionDomain": "operations",
+      "status": "action_required",
+      "priorities": {
+        "seoImpactPriority": "P0",
+        "operationalPriority": "P1",
+        "reviewPriority": "P1",
+        "releaseBlocking": false,
+        "releaseBlockReason": null
+      },
+      "ruleIds": [],
+      "scope": {
+        "site": "local",
+        "environment": "development",
+        "observedAt": null,
+        "affectedCount": null,
+        "totalCount": null
+      },
+      "collection": {
+        "state": "available",
+        "valueState": "not_applicable",
+        "value": null,
+        "observedCount": 1,
+        "expectedCount": 1,
+        "failedCount": 0,
+        "scopeComplete": true
+      },
+      "observationRefs": [],
+      "ruleSupportRefs": [],
+      "implementationProofRefs": [],
+      "technicalVerificationRefs": [],
+      "outcomeMetricRefs": [],
+      "reason": "A verifier has not run.",
+      "nextAction": "Run the verifier.",
+      "confidence": "high",
+      "automationPermission": "read",
+      "technicalVerification": {
+        "state": "not_run",
+        "receipts": []
+      },
+      "outcomeEvaluation": {
+        "state": "not_measured",
+        "causalLanguageAllowed": false
+      }
+    }
+  ]
+}

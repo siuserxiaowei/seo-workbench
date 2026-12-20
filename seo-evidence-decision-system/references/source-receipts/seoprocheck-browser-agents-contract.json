@@ -1,0 +1,11 @@
+{
+  "schemaVersion": "1.0",
+  "sourceId": "seoprocheck_browser_agents_contract",
+  "url": "https://github.com/seoprocheck/seoprocheck.github.io/blob/2658542e4026d5794d71f8f1d1fe838bf24e69fa/AGENTS.md",
+  "revision": "2658542e4026d5794d71f8f1d1fe838bf24e69fa",
+  "accessedAt": "2026-07-30",
+  "observedBodySha256": "135d6ebff0b8bd391b4887224ce69b3e44070ab1cc2de64890b743e204880982",
+  "redistribution": "remote_body_not_bundled",
+  "supports": "Observation of the project's stated local-processing, accessibility, offline, manual-test, and direct-main-deployment intentions.",
+  "doesNotSupport": "Proof that every tool follows those intentions, absence of third-party egress, production safety, accessibility conformance, or reuse of remote prose or code."
+}

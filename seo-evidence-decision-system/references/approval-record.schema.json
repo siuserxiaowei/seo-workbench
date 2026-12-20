@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.alphane/seo-action-approval-record-v1.schema.json",
+  "title": "SEO Action Approval Record V1",
+  "type": "object",
+  "required": ["schemaVersion", "approvalId", "action", "proposalRef", "scope", "approverRegistryRef", "approvedBy", "approvedAt", "expiresAt", "singleUse", "consumption", "rollbackRef"],
+  "properties": {
+    "schemaVersion": {"const": "1.0"},
+    "approvalId": {"type": "string", "minLength": 1},
+    "action": {"enum": ["apply_local", "publish_external", "rollback"]},
+    "proposalRef": {"$ref": "#/$defs/artifactRef"},
+    "scope": {"type": "string", "minLength": 1},
+    "approverRegistryRef": {"$ref": "#/$defs/artifactRef"},
+    "approvedBy": {"type": "string", "minLength": 1},
+    "approvedAt": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,9})?(?:Z|[+-]\\d{2}:\\d{2})$"},
+    "expiresAt": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{1,9})?(?:Z|[+-]\\d{2}:\\d{2})$"},
+    "singleUse": {"const": true},
+    "consumption": {
+      "type": "object",
+      "required": ["state", "consumedAt", "actionReceiptRef"],
+      "properties": {
+        "state": {"enum": ["unused", "consumed"]},
+        "consumedAt": {"type": ["string", "null"]},
+        "actionReceiptRef": {"$ref": "#/$defs/nullableArtifactRef"}
+      },
+      "additionalProperties": false
+    },
+    "rollbackRef": {"$ref": "#/$defs/artifactRef"}
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "artifactRef": {
+      "type": "object",
+      "required": ["id", "sourceType", "locator", "artifactHash"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "sourceType": {"type": "string", "minLength": 1},
+        "locator": {"type": "string", "minLength": 1},
+        "artifactHash": {"type": "string", "pattern": "^sha256:[A-Fa-f0-9]{64}$"}
+      },
+      "additionalProperties": false
+    },
+    "nullableArtifactRef": {
+      "type": ["object", "null"],
+      "required": ["id", "sourceType", "locator", "artifactHash"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "sourceType": {"type": "string", "minLength": 1},
+        "locator": {"type": "string", "minLength": 1},
+        "artifactHash": {"type": "string", "pattern": "^sha256:[A-Fa-f0-9]{64}$"}
+      },
+      "additionalProperties": false
+    }
+  }
+}

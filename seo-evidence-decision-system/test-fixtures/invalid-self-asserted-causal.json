@@ -1,0 +1,132 @@
+{
+  "schemaVersion": "2.3",
+  "mode": "target_site",
+  "modeContext": {
+    "site": "example.com",
+    "locales": [
+      "en"
+    ],
+    "pageTemplates": [
+      "generic"
+    ],
+    "conversionPaths": [
+      "primary product task"
+    ],
+    "evidenceWindow": {
+      "from": null,
+      "to": null
+    },
+    "allowNewPages": false,
+    "uiFrozen": false,
+    "authorizedChangeScope": "patch_preview"
+  },
+  "reportSummary": {
+    "collection": {
+      "state": "available",
+      "window": {
+        "from": null,
+        "to": null
+      },
+      "coverage": "All declared decision evidence rows are available for the declared mode scope.",
+      "observedCount": 1,
+      "expectedCount": 1,
+      "failedCount": 0
+    },
+    "strongestPermittedConclusion": "Only the explicitly declared scope and status of the validated decisions are supported.",
+    "topRiskOrGap": "No risk-free or complete-scope conclusion is projected beyond the declared decision scope.",
+    "nextAction": "Review decision decision_self_asserted_causal only within its declared scope. This summary does not authorize apply, publish, deploy, runtime claims, or new pages.",
+    "approval": {
+      "apply": "not_requested",
+      "publish": "not_requested"
+    },
+    "decisionIds": [
+      "decision_self_asserted_causal"
+    ],
+    "projection": {
+      "strongestKind": "bounded_scope",
+      "topRiskKind": "bounded_scope",
+      "nextActionKind": "review_bounded_scope",
+      "nextActionDecisionId": "decision_self_asserted_causal"
+    }
+  },
+  "decisions": [
+    {
+      "decisionId": "decision_self_asserted_causal",
+      "status": "pass",
+      "ruleIds": [
+        "rule_outcome_causal_boundary"
+      ],
+      "scope": {
+        "site": "example.com",
+        "environment": "production",
+        "observedAt": "2026-07-30T12:00:00Z",
+        "affectedCount": 1,
+        "totalCount": 1
+      },
+      "collection": {
+        "state": "available",
+        "valueState": "observed",
+        "value": {
+          "ctrDelta": 0.01
+        },
+        "observedCount": 1,
+        "expectedCount": 1,
+        "failedCount": 0,
+        "scopeComplete": true
+      },
+      "observationRefs": [
+        {
+          "id": "metric_before_after",
+          "sourceType": "gsc",
+          "artifactHash": "sha256:4444444444444444444444444444444444444444444444444444444444444444",
+          "direct": true
+        }
+      ],
+      "ruleSupportRefs": [],
+      "implementationProofRefs": [],
+      "technicalVerificationRefs": [],
+      "outcomeMetricRefs": [
+        {
+          "id": "metric_before_after",
+          "sourceType": "gsc",
+          "artifactHash": "sha256:4444444444444444444444444444444444444444444444444444444444444444"
+        }
+      ],
+      "reason": "All causal booleans were self-declared without source-bound artifacts.",
+      "nextAction": "Reject the causal label and collect traceable artifacts.",
+      "confidence": "high",
+      "automationPermission": "read",
+      "technicalVerification": {
+        "state": "not_run",
+        "receipts": []
+      },
+      "outcomeEvaluation": {
+        "state": "causal_estimate_with_control",
+        "causalLanguageAllowed": true,
+        "primaryMetricDeclared": true,
+        "comparableWindow": true,
+        "instrumentationValid": true,
+        "intervalPresent": true,
+        "controlPresent": true,
+        "pretrendPassed": true,
+        "diagnosticsPassed": true,
+        "guardrailsPassed": true,
+        "confoundersReviewed": true,
+        "implementationProofTraceable": false,
+        "sourceBoundDefinition": false,
+        "sourceBoundOutcome": false,
+        "measurementAfterBaseline": false,
+        "directionConsistent": true,
+        "computationReceiptValid": false
+      },
+      "decisionDomain": "seo_site",
+      "priorities": {
+        "seoImpactPriority": "none",
+        "operationalPriority": "none",
+        "reviewPriority": "none",
+        "releaseBlocking": false,
+        "releaseBlockReason": null
+      }
+    }
+  ]
+}

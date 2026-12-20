@@ -1,0 +1,102 @@
+{
+  "schemaVersion": "2.3",
+  "mode": "target_site",
+  "modeContext": {
+    "site": "example.com",
+    "locales": [
+      "en"
+    ],
+    "pageTemplates": [
+      "generic"
+    ],
+    "conversionPaths": [
+      "primary product task"
+    ],
+    "evidenceWindow": {
+      "from": null,
+      "to": null
+    },
+    "allowNewPages": false,
+    "uiFrozen": false,
+    "authorizedChangeScope": "patch_preview"
+  },
+  "reportSummary": {
+    "collection": {
+      "state": "unavailable",
+      "window": {
+        "from": null,
+        "to": null
+      },
+      "coverage": "Score 98 for the declared audit scope",
+      "observedCount": 0,
+      "expectedCount": 1,
+      "failedCount": 1
+    },
+    "strongestPermittedConclusion": "Required evidence is unknown or unavailable; only the unresolved needs-data or manual-review state is supported.",
+    "topRiskOrGap": "The top evidence gap is unknown or unavailable required evidence.",
+    "nextAction": "Collect and validate the evidence required by decision decision_sitemap_unavailable. This summary does not authorize apply, publish, deploy, runtime claims, or new pages.",
+    "approval": {
+      "apply": "not_requested",
+      "publish": "not_requested"
+    },
+    "decisionIds": [
+      "decision_sitemap_unavailable"
+    ],
+    "projection": {
+      "strongestKind": "evidence_unknown",
+      "topRiskKind": "evidence_unknown",
+      "nextActionKind": "collect_evidence",
+      "nextActionDecisionId": "decision_sitemap_unavailable"
+    }
+  },
+  "decisions": [
+    {
+      "decisionId": "decision_sitemap_unavailable",
+      "status": "needs_data",
+      "ruleIds": [
+        "rule_visibility_discovery_evidence"
+      ],
+      "scope": {
+        "site": "example.com",
+        "environment": "production",
+        "observedAt": null,
+        "affectedCount": null,
+        "totalCount": null
+      },
+      "collection": {
+        "state": "unavailable",
+        "valueState": "unknown",
+        "value": null,
+        "observedCount": 0,
+        "expectedCount": 1,
+        "failedCount": 1,
+        "scopeComplete": false
+      },
+      "observationRefs": [],
+      "ruleSupportRefs": [],
+      "implementationProofRefs": [],
+      "technicalVerificationRefs": [],
+      "outcomeMetricRefs": [],
+      "reason": "The sitemap request did not yield usable evidence, so membership and coverage are unknown.",
+      "nextAction": "Collect a successful root and child sitemap inventory before evaluating coverage.",
+      "confidence": "unknown",
+      "automationPermission": "read",
+      "technicalVerification": {
+        "state": "not_run",
+        "receipts": []
+      },
+      "outcomeEvaluation": {
+        "state": "awaiting_followup",
+        "causalLanguageAllowed": false
+      },
+      "decisionDomain": "seo_site",
+      "priorities": {
+        "seoImpactPriority": "P2",
+        "operationalPriority": "none",
+        "reviewPriority": "P2",
+        "releaseBlocking": false,
+        "releaseBlockReason": null
+      }
+    }
+  ]
+}

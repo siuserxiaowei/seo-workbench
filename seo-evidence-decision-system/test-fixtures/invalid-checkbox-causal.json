@@ -1,0 +1,130 @@
+{
+  "schemaVersion": "2.3",
+  "mode": "target_site",
+  "modeContext": {
+    "site": "example.com",
+    "locales": [
+      "en"
+    ],
+    "pageTemplates": [
+      "generic"
+    ],
+    "conversionPaths": [
+      "primary product task"
+    ],
+    "evidenceWindow": {
+      "from": null,
+      "to": null
+    },
+    "allowNewPages": false,
+    "uiFrozen": false,
+    "authorizedChangeScope": "patch_preview"
+  },
+  "reportSummary": {
+    "collection": {
+      "state": "available",
+      "window": {
+        "from": null,
+        "to": null
+      },
+      "coverage": "All declared decision evidence rows are available for the declared mode scope.",
+      "observedCount": 1,
+      "expectedCount": 1,
+      "failedCount": 0
+    },
+    "strongestPermittedConclusion": "Only the explicitly declared scope and status of the validated decisions are supported.",
+    "topRiskOrGap": "No risk-free or complete-scope conclusion is projected beyond the declared decision scope.",
+    "nextAction": "Review decision checkbox_causal only within its declared scope. This summary does not authorize apply, publish, deploy, runtime claims, or new pages.",
+    "approval": {
+      "apply": "not_requested",
+      "publish": "not_requested"
+    },
+    "decisionIds": [
+      "checkbox_causal"
+    ],
+    "projection": {
+      "strongestKind": "bounded_scope",
+      "topRiskKind": "bounded_scope",
+      "nextActionKind": "review_bounded_scope",
+      "nextActionDecisionId": "checkbox_causal"
+    }
+  },
+  "decisions": [
+    {
+      "decisionId": "checkbox_causal",
+      "status": "pass",
+      "ruleIds": [],
+      "scope": {
+        "site": "example.com",
+        "environment": "production",
+        "observedAt": "2026-07-30T12:00:00Z",
+        "affectedCount": 1,
+        "totalCount": 1
+      },
+      "collection": {
+        "state": "available",
+        "valueState": "observed",
+        "value": {
+          "ctrDelta": 0.1
+        },
+        "observedCount": 1,
+        "expectedCount": 1,
+        "failedCount": 0,
+        "scopeComplete": true
+      },
+      "observationRefs": [
+        {
+          "id": "metric",
+          "sourceType": "gsc",
+          "artifactHash": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+          "direct": true
+        }
+      ],
+      "ruleSupportRefs": [],
+      "implementationProofRefs": [],
+      "technicalVerificationRefs": [],
+      "outcomeMetricRefs": [
+        {
+          "id": "metric",
+          "sourceType": "gsc",
+          "artifactHash": "sha256:3333333333333333333333333333333333333333333333333333333333333333"
+        }
+      ],
+      "reason": "All checkboxes are true.",
+      "nextAction": "Claim causality.",
+      "confidence": "high",
+      "automationPermission": "read",
+      "technicalVerification": {
+        "state": "not_run",
+        "receipts": []
+      },
+      "outcomeEvaluation": {
+        "state": "causal_estimate_with_control",
+        "causalLanguageAllowed": true,
+        "primaryMetricDeclared": true,
+        "comparableWindow": true,
+        "instrumentationValid": true,
+        "intervalPresent": true,
+        "implementationProofTraceable": true,
+        "sourceBoundDefinition": true,
+        "sourceBoundOutcome": true,
+        "measurementAfterBaseline": true,
+        "directionConsistent": true,
+        "computationReceiptValid": true,
+        "controlPresent": true,
+        "pretrendPassed": true,
+        "diagnosticsPassed": true,
+        "guardrailsPassed": true,
+        "confoundersReviewed": true
+      },
+      "decisionDomain": "seo_site",
+      "priorities": {
+        "seoImpactPriority": "none",
+        "operationalPriority": "none",
+        "reviewPriority": "none",
+        "releaseBlocking": false,
+        "releaseBlockReason": null
+      }
+    }
+  ]
+}

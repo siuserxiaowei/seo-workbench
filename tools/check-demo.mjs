@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {compare,plan} from '../seo-evidence-decision-system/scripts/search-review.mjs';
+const read=name=>JSON.parse(readFileSync(new URL('../seo-evidence-decision-system/examples/december/'+name+'.json',import.meta.url),'utf8'));
+const a=compare(read('synthetic')), b=compare(read('synthetic-complete'));
+assert.equal(a.status,'awaiting_followup');assert.equal(a.delta,null);
+assert.equal(b.status,'observed_change');assert.equal(b.causality,'not_established');
+assert.deepEqual([b.before.clicks,b.after.clicks,b.before.impressions,b.after.impressions,b.before.ctr,b.after.ctr],[42,35,840,700,.05,.05]);
+assert.deepEqual(b.delta,{clicks:-7,impressions:-140,ctrPoints:0});
+assert.deepEqual(plan(),read('requests'));
+console.log('PASS · 缺日示例不计算差额，完整示例点击少 7、展示少 140，CTR 均为 5%，未确认因果。');

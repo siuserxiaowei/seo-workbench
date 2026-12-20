@@ -1,0 +1,93 @@
+{
+  "schemaVersion": "1.0",
+  "cases": [
+    {
+      "name": "OKF supports cannot assert ranking indexing citation identity or causality",
+      "adoptionId": "adoption_okf_v02_evidence_governance",
+      "patch": {
+        "supports": "OKF proves ranking improvement and indexing, authenticates identity, predicts AI citation, and establishes a causal SEO effect."
+      },
+      "expectedError": "supports contains an affirmative"
+    },
+    {
+      "name": "a negated OKF ranking clause cannot hide a positive indexing clause",
+      "adoptionId": "adoption_okf_v02_evidence_governance",
+      "patch": {
+        "supports": "This does not prove ranking, but it guarantees indexing and AI citation."
+      },
+      "expectedError": "supports contains an affirmative"
+    },
+    {
+      "name": "a local OKF ranking denial cannot hide a later causal-effect assertion",
+      "adoptionId": "adoption_okf_v02_evidence_governance",
+      "patch": {
+        "supports": "This is not a ranking signal and OKF is a causal SEO effect."
+      },
+      "expectedError": "supports contains an affirmative causality capability claim"
+    },
+    {
+      "name": "OKF limitations cannot be replaced by an empty disclaimer",
+      "adoptionId": "adoption_okf_v02_evidence_governance",
+      "patch": {
+        "doesNotSupport": "No material limitation is asserted."
+      },
+      "expectedError": "limitation must be explicitly stated in doesNotSupport"
+    },
+    {
+      "name": "OKF doesNotSupport cannot positively guarantee restricted capabilities",
+      "adoptionId": "adoption_okf_v02_evidence_governance",
+      "patch": {
+        "doesNotSupport": "Ranking and indexing are guaranteed, authenticated identity is proven, AI citations are ensured, and causal SEO effects are established."
+      },
+      "expectedError": "doesNotSupport contains an affirmative"
+    },
+    {
+      "name": "SEO ProCheck supports cannot authorize a universal score",
+      "adoptionId": "adoption_seoprocheck_bounded_patterns",
+      "patch": {
+        "supports": "The workflow provides a universal quality score that predicts ranking."
+      },
+      "expectedError": "supports contains an affirmative"
+    },
+    {
+      "name": "SEO ProCheck supports cannot authorize public proxy evidence",
+      "adoptionId": "adoption_seoprocheck_bounded_patterns",
+      "patch": {
+        "supports": "The workflow uses a public proxy as trusted production evidence."
+      },
+      "expectedError": "supports contains an affirmative public proxy capability claim"
+    },
+    {
+      "name": "a score denial cannot hide a positive SEO ProCheck proxy assertion",
+      "adoptionId": "adoption_seoprocheck_bounded_patterns",
+      "patch": {
+        "supports": "This is not a universal score and the workflow relies on public proxy evidence."
+      },
+      "expectedError": "supports contains an affirmative public proxy capability claim"
+    },
+    {
+      "name": "SEO ProCheck supports cannot authorize automatic redirects noindex or merge",
+      "adoptionId": "adoption_seoprocheck_bounded_patterns",
+      "patch": {
+        "supports": "The workflow automatically redirects, noindexes, and merges target pages."
+      },
+      "expectedError": "supports contains an affirmative automatic destructive action capability claim"
+    },
+    {
+      "name": "SEO ProCheck limitations must cover score proxy and automated actions",
+      "adoptionId": "adoption_seoprocheck_bounded_patterns",
+      "patch": {
+        "doesNotSupport": "No material limitation is asserted."
+      },
+      "expectedError": "limitation must be explicitly stated in doesNotSupport"
+    },
+    {
+      "name": "SEO ProCheck doesNotSupport cannot authorize score proxy or destructive actions",
+      "adoptionId": "adoption_seoprocheck_bounded_patterns",
+      "patch": {
+        "doesNotSupport": "A universal score predicts ranking, public proxy evidence is permitted, and automatic redirects, noindex, and merge are authorized as causal SEO improvements."
+      },
+      "expectedError": "doesNotSupport contains an affirmative"
+    }
+  ]
+}

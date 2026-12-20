@@ -1,0 +1,112 @@
+{
+  "schemaVersion": "2.3",
+  "mode": "outcome_review",
+  "modeContext": {
+    "intervention": "declared fixture intervention",
+    "primaryMetric": "organic_clicks",
+    "baselineWindow": {
+      "from": "2026-01-01T00:00:00Z",
+      "to": "2026-02-01T00:00:00Z"
+    },
+    "followupWindow": {
+      "from": "2026-02-02T00:00:00Z",
+      "to": "2026-03-01T00:00:00Z"
+    },
+    "instrumentation": "fixture measurement adapter",
+    "controlOrCounterfactual": "declared fixture control",
+    "confounders": [
+      "seasonality"
+    ],
+    "guardrails": [
+      "conversion rate"
+    ],
+    "siteMutationInScope": false,
+    "seoOutcomeInScope": true
+  },
+  "reportSummary": {
+    "collection": {
+      "state": "available",
+      "window": {
+        "from": null,
+        "to": null
+      },
+      "coverage": "All declared decision evidence rows are available for the declared mode scope.",
+      "observedCount": 1,
+      "expectedCount": 1,
+      "failedCount": 0
+    },
+    "strongestPermittedConclusion": "At least one decision requires manual review; this record does not authorize apply, publish, deploy, or a positive outcome conclusion.",
+    "topRiskOrGap": "The top risk is an unresolved manual-review decision.",
+    "nextAction": "Complete the manual review required by decision deployment_as_outcome. This summary does not authorize apply, publish, deploy, runtime claims, or new pages.",
+    "approval": {
+      "apply": "not_requested",
+      "publish": "not_requested"
+    },
+    "decisionIds": [
+      "deployment_as_outcome"
+    ],
+    "projection": {
+      "strongestKind": "manual_review",
+      "topRiskKind": "manual_review",
+      "nextActionKind": "complete_manual_review",
+      "nextActionDecisionId": "deployment_as_outcome"
+    }
+  },
+  "decisions": [
+    {
+      "decisionId": "deployment_as_outcome",
+      "decisionDomain": "outcome",
+      "status": "manual_review",
+      "priorities": {
+        "seoImpactPriority": "none",
+        "operationalPriority": "none",
+        "reviewPriority": "P2",
+        "releaseBlocking": false,
+        "releaseBlockReason": null
+      },
+      "ruleIds": [],
+      "scope": {
+        "site": "example.com",
+        "environment": "production",
+        "observedAt": "2026-07-30T12:00:00Z",
+        "affectedCount": 1,
+        "totalCount": 1
+      },
+      "collection": {
+        "state": "available",
+        "valueState": "observed",
+        "value": {
+          "deployed": true
+        },
+        "observedCount": 1,
+        "expectedCount": 1,
+        "failedCount": 0,
+        "scopeComplete": true
+      },
+      "observationRefs": [],
+      "ruleSupportRefs": [],
+      "implementationProofRefs": [],
+      "technicalVerificationRefs": [],
+      "outcomeMetricRefs": [
+        {
+          "id": "deploy",
+          "sourceType": "deployment_receipt",
+          "artifactHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "measuredOutcome": true
+        }
+      ],
+      "reason": "A deployment receipt was relabeled as an outcome metric.",
+      "nextAction": "Claim an observed change.",
+      "confidence": "low",
+      "automationPermission": "read",
+      "technicalVerification": {
+        "state": "not_run",
+        "receipts": []
+      },
+      "outcomeEvaluation": {
+        "state": "observed_change",
+        "causalLanguageAllowed": false
+      }
+    }
+  ]
+}

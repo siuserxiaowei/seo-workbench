@@ -1,0 +1,121 @@
+{
+  "schemaVersion": "2.3",
+  "mode": "target_site",
+  "modeContext": {
+    "site": "example.com",
+    "locales": [
+      "en"
+    ],
+    "pageTemplates": [
+      "generic"
+    ],
+    "conversionPaths": [
+      "primary product task"
+    ],
+    "evidenceWindow": {
+      "from": null,
+      "to": null
+    },
+    "allowNewPages": false,
+    "uiFrozen": false,
+    "authorizedChangeScope": "patch_preview"
+  },
+  "reportSummary": {
+    "collection": {
+      "state": "available",
+      "window": {
+        "from": null,
+        "to": null
+      },
+      "coverage": "All declared decision evidence rows are available for the declared mode scope.",
+      "observedCount": 1,
+      "expectedCount": 1,
+      "failedCount": 0
+    },
+    "strongestPermittedConclusion": "At least one decision requires manual review; this record does not authorize apply, publish, deploy, or a positive outcome conclusion.",
+    "topRiskOrGap": "The top risk is an unresolved manual-review decision.",
+    "nextAction": "Complete the manual review required by decision nested_unknown_conversion_zero. This summary does not authorize apply, publish, deploy, runtime claims, or new pages.",
+    "approval": {
+      "apply": "not_requested",
+      "publish": "not_requested"
+    },
+    "decisionIds": [
+      "nested_unknown_conversion_zero"
+    ],
+    "projection": {
+      "strongestKind": "manual_review",
+      "topRiskKind": "manual_review",
+      "nextActionKind": "complete_manual_review",
+      "nextActionDecisionId": "nested_unknown_conversion_zero"
+    }
+  },
+  "decisions": [
+    {
+      "decisionId": "nested_unknown_conversion_zero",
+      "decisionDomain": "seo_site",
+      "status": "manual_review",
+      "priorities": {
+        "seoImpactPriority": "P2",
+        "operationalPriority": "none",
+        "reviewPriority": "P2",
+        "releaseBlocking": false,
+        "releaseBlockReason": null
+      },
+      "ruleIds": [
+        "rule_unknown_preservation"
+      ],
+      "scope": {
+        "site": "example.com",
+        "environment": "production",
+        "observedAt": "2026-07-30T12:00:00Z",
+        "affectedCount": 1,
+        "totalCount": 1
+      },
+      "collection": {
+        "state": "available",
+        "valueState": "observed",
+        "value": {
+          "sessions": 100,
+          "conversions": 0
+        },
+        "observedValues": {
+          "sessions": {
+            "state": "observed",
+            "value": 100,
+            "unit": "sessions",
+            "sourceRef": "ga4_row_1",
+            "observedAt": "2026-07-30T12:00:00Z"
+          },
+          "conversions": {
+            "state": "unknown",
+            "value": 0,
+            "unit": "conversions",
+            "sourceRef": null,
+            "observedAt": null
+          }
+        },
+        "observedCount": 1,
+        "expectedCount": 1,
+        "failedCount": 0,
+        "scopeComplete": true
+      },
+      "observationRefs": [],
+      "ruleSupportRefs": [],
+      "implementationProofRefs": [],
+      "technicalVerificationRefs": [],
+      "outcomeMetricRefs": [],
+      "reason": "The conversion cell was blank but was represented as zero.",
+      "nextAction": "Preserve the conversion value as unknown.",
+      "confidence": "low",
+      "automationPermission": "read",
+      "technicalVerification": {
+        "state": "not_run",
+        "receipts": []
+      },
+      "outcomeEvaluation": {
+        "state": "awaiting_followup",
+        "causalLanguageAllowed": false
+      }
+    }
+  ]
+}

@@ -1,0 +1,3579 @@
+{
+  "schemaVersion": "2.0",
+  "referenceDate": "2026-07-30",
+  "owner": "SEO Copilot maintainers",
+  "vocabularies": {
+    "evidenceClasses": [
+      "protocol_constraint",
+      "official_guidance",
+      "research_supported_mechanism",
+      "calibrated_model",
+      "local_heuristic",
+      "vendor_claim",
+      "experiment_hypothesis"
+    ],
+    "pageTypes": [
+      "generic",
+      "saas_product",
+      "editorial_blog",
+      "ugc_detail",
+      "ecommerce",
+      "local_service",
+      "publisher_news"
+    ],
+    "gateStatuses": [
+      "pass",
+      "action_required",
+      "needs_data",
+      "manual_review",
+      "blocked",
+      "not_applicable"
+    ],
+    "automationPermissions": [
+      "read",
+      "propose",
+      "patch_preview",
+      "apply_local",
+      "publish_external",
+      "rollback"
+    ],
+    "pageTypeAssignmentSources": [
+      "manual",
+      "inferred",
+      "fallback"
+    ],
+    "changeStates": [
+      "draft",
+      "previewed",
+      "guard_passed",
+      "approved_apply",
+      "applied",
+      "verified",
+      "rejected",
+      "rolled_back"
+    ],
+    "changeTypes": [
+      "metadata_only",
+      "structural_invisible",
+      "visible_copy",
+      "visible_component",
+      "navigation_or_link_ui"
+    ],
+    "outcomeStates": [
+      "awaiting_followup",
+      "observed_change",
+      "statistically_uncertain",
+      "likely_improvement",
+      "causal_estimate_with_control",
+      "regressed",
+      "no_measurable_change"
+    ]
+  },
+  "defaults": {
+    "allowNewPages": false,
+    "unknownPageType": "generic",
+    "inferredPageTypeCanBlock": false,
+    "runtimeImplementationState": "not_implemented",
+    "ruleReviewMonthsByEvidenceClass": {
+      "protocol_constraint": 6,
+      "official_guidance": 6,
+      "research_supported_mechanism": 12,
+      "calibrated_model": 3,
+      "local_heuristic": 3,
+      "vendor_claim": 3,
+      "experiment_hypothesis": 3
+    },
+    "permissionPolicy": {
+      "orderedPermissions": [
+        "read",
+        "propose",
+        "patch_preview",
+        "apply_local",
+        "publish_external",
+        "rollback"
+      ],
+      "autoWithoutApproval": [
+        "read",
+        "propose",
+        "patch_preview"
+      ],
+      "explicitApprovalRequired": [
+        "apply_local",
+        "publish_external",
+        "rollback"
+      ],
+      "patchPreviewMayWriteTarget": false,
+      "targetMutationPermissions": [
+        "apply_local",
+        "publish_external",
+        "rollback"
+      ],
+      "publishApprovalMustBeSeparate": true
+    },
+    "pageTypeAssignmentPolicy": {
+      "sourcePrecedence": [
+        "manual",
+        "inferred",
+        "fallback"
+      ],
+      "unapprovedInferenceMaxPermission": "propose",
+      "manualApprovalRequiredForBlocking": true,
+      "pageRolesByType": {
+        "ecommerce": [
+          "product",
+          "category"
+        ],
+        "ugc_detail": [
+          "profile",
+          "character",
+          "story"
+        ],
+        "publisher_news": [
+          "article",
+          "section"
+        ]
+      }
+    },
+    "changeStatePolicy": {
+      "happyPath": [
+        "draft",
+        "previewed",
+        "guard_passed",
+        "approved_apply",
+        "applied",
+        "verified"
+      ],
+      "exceptionStates": [
+        "rejected",
+        "rolled_back"
+      ],
+      "forbidSkippingHappyPath": true,
+      "requireAfterValidationBeforeVerified": true
+    },
+    "outcomePolicy": {
+      "noInferenceModelState": "observed_change",
+      "intervalCrossesZeroState": "statistically_uncertain",
+      "equivalenceException": "A separately predeclared and passing equivalence test may return no_measurable_change when its interval is wholly inside valid materiality bounds, even when the interval includes zero.",
+      "likelyImprovementState": "likely_improvement",
+      "likelyImprovementCausalLanguageAllowed": false,
+      "likelyImprovementRequiredEvidence": [
+        "Follow-up window is complete and the predeclared minimum sample policy passes",
+        "The predeclared primary metric interval excludes zero in the intended direction",
+        "Guardrails pass and material confounders are reviewed",
+        "The report explicitly states that the result is non-causal"
+      ],
+      "causalState": "causal_estimate_with_control",
+      "causalRequiredEvidence": [
+        "Traceable implementation proof bound to the applied change",
+        "Source-bound predeclared experiment definition and post-change outcome artifact",
+        "Observed primary-metric direction consistent with the inferential direction",
+        "Verified computation receipt with input and output hashes",
+        "Credible control or counterfactual",
+        "Passing pre-trend or pre-period fit",
+        "Passing model diagnostics and interval checks",
+        "Reviewed confounders and passing guardrails"
+      ],
+      "causalLanguageForbiddenWithoutAllEvidence": true
+    },
+    "uxGuardPolicy": {
+      "read": "not_required",
+      "propose": "advisory",
+      "patch_preview": "advisory",
+      "apply_local": "blocking",
+      "publish_external": "blocking",
+      "rollback": "not_required"
+    },
+    "gateOutputRequiredFields": [
+      "ruleIds",
+      "evidenceRefs",
+      "reason",
+      "nextAction",
+      "confidence",
+      "automationPermission"
+    ],
+    "evidenceLifecyclePolicy": {
+      "activeClaimRequiresAccuracyReview": "accepted",
+      "pendingClaimLifecycle": "under_review",
+      "rejectedClaimLifecycle": "retired",
+      "independentRuleEvidenceRequires": "accepted",
+      "underReviewCanIndependentlyBlock": false,
+      "underReviewCanAuthorizeMutation": false,
+      "legacyStatusMirrors": "specificationStatus"
+    }
+  },
+  "treeDefinitions": [
+    {
+      "treeId": "visibility_tree_v2",
+      "name": "Visibility Tree",
+      "job": "Determine whether search systems can access, consolidate, discover, interpret, and reasonably consider a page worth indexing.",
+      "branches": [
+        {
+          "branchId": "access",
+          "name": "HTTP, robots, CDN, and rendering",
+          "job": "Separate direct access blockers from rendering uncertainty and recommendations."
+        },
+        {
+          "branchId": "indexability_canonical",
+          "name": "Indexability and canonical",
+          "job": "Evaluate noindex, canonical, duplicates, and external selection evidence without overclaiming."
+        },
+        {
+          "branchId": "discovery",
+          "name": "Discovery",
+          "job": "Evaluate sitemaps, internal links, logs, and protocol notifications as discovery evidence."
+        },
+        {
+          "branchId": "interpretation",
+          "name": "Interpretation",
+          "job": "Evaluate visible content, structured data, and locale signals."
+        },
+        {
+          "branchId": "index_worthiness",
+          "name": "Index worthiness",
+          "job": "Review uniqueness, demand, discovery, and page-type value before large-scale index recommendations."
+        }
+      ]
+    },
+    {
+      "treeId": "demand_relevance_tree_v2",
+      "name": "Demand & Relevance Tree",
+      "job": "Connect observed demand and current result shape to the most suitable owned page without forcing universal content rules.",
+      "branches": [
+        {
+          "branchId": "multi_intent",
+          "name": "Multi-intent queries",
+          "job": "Represent mixed query needs and uncertainty."
+        },
+        {
+          "branchId": "serp_shape",
+          "name": "SERP shape and temporal need",
+          "job": "Use imported result features and time sensitivity to select analysis strategy."
+        },
+        {
+          "branchId": "personalized_difficulty",
+          "name": "Personalized difficulty",
+          "job": "Estimate site-specific opportunity with calibration and uncertainty."
+        },
+        {
+          "branchId": "page_ownership",
+          "name": "Keyword-to-page ownership",
+          "job": "Detect unowned demand and cannibalization using page and query evidence."
+        },
+        {
+          "branchId": "topic_coverage",
+          "name": "Topic and duplicate coverage",
+          "job": "Evaluate intent satisfaction, page-type completeness, and near-duplicate clusters."
+        }
+      ]
+    },
+    {
+      "treeId": "experience_conversion_tree_v2",
+      "name": "Experience & Conversion Tree",
+      "job": "Prevent SEO recommendations from degrading the visible experience or obscuring conversion measurement.",
+      "branches": [
+        {
+          "branchId": "visual_baseline",
+          "name": "Target-site visual baseline",
+          "job": "Capture stable before-state evidence at required viewports."
+        },
+        {
+          "branchId": "viewport_cta",
+          "name": "First viewport and CTA hierarchy",
+          "job": "Detect displacement and competing primary actions."
+        },
+        {
+          "branchId": "mobile_accessibility_cwv",
+          "name": "Mobile, accessibility, and CWV",
+          "job": "Combine separate automated, field, functional, and human evidence."
+        },
+        {
+          "branchId": "seo_block_inflation",
+          "name": "SEO block and FAQ inflation",
+          "job": "Detect repeated, nested, or visually intrusive SEO additions."
+        },
+        {
+          "branchId": "conversion_proof",
+          "name": "Conversion instrumentation",
+          "job": "Require observable funnel events before conversion claims."
+        }
+      ]
+    },
+    {
+      "treeId": "authority_citation_tree_v2",
+      "name": "Authority & Citation Tree",
+      "job": "Assess structural, editorial, entity, and citation evidence without fabricating authority or links.",
+      "branches": [
+        {
+          "branchId": "internal_graph",
+          "name": "Internal graph",
+          "job": "Combine centrality, structural role, semantic relevance, anchor diversity, and placement cost."
+        },
+        {
+          "branchId": "editorial_backlinks",
+          "name": "Editorial backlinks",
+          "job": "Separate imported link evidence, risk, editorial relevance, and outreach hypotheses."
+        },
+        {
+          "branchId": "entity_facts",
+          "name": "Entity and first-party facts",
+          "job": "Require owned facts and real profile URLs for entity assertions."
+        },
+        {
+          "branchId": "ai_mentions_citations",
+          "name": "AI mentions and citations",
+          "job": "Version prompts, systems, responses, and citation-level observations."
+        },
+        {
+          "branchId": "offsite_evidence",
+          "name": "Offsite evidence",
+          "job": "Generate ethical review candidates without automatic link creation."
+        }
+      ]
+    },
+    {
+      "treeId": "experiment_outcome_tree_v2",
+      "name": "Experiment & Outcome Tree",
+      "job": "Separate hypotheses, observations, uncertainty, likely effects, and credible causal estimates.",
+      "branches": [
+        {
+          "branchId": "hypothesis_guardrail",
+          "name": "Hypothesis, metric, and guardrail",
+          "job": "Require an explicit decision and non-SEO guardrails before change."
+        },
+        {
+          "branchId": "baseline_sample",
+          "name": "Baseline and sample sufficiency",
+          "job": "Retain unknown and uncertain states when evidence is sparse."
+        },
+        {
+          "branchId": "control_counterfactual",
+          "name": "Control or counterfactual",
+          "job": "Validate controls and preserve observational labels when absent."
+        },
+        {
+          "branchId": "confounders",
+          "name": "Seasonality and change annotations",
+          "job": "Record concurrent releases, campaigns, and algorithm events."
+        },
+        {
+          "branchId": "observed_vs_causal",
+          "name": "Observed versus causal result",
+          "job": "Gate causal labels on model, interval, and diagnostic evidence."
+        },
+        {
+          "branchId": "rollback_learning",
+          "name": "Rollback and learning",
+          "job": "Record reversible state and provenance-bound learning from failures."
+        }
+      ]
+    },
+    {
+      "treeId": "governance_research_tree_v2",
+      "name": "Governance & Research Tree",
+      "job": "Keep claims, rules, permissions, diffs, tests, proof, and reviewer decisions auditable.",
+      "branches": [
+        {
+          "branchId": "claim_ledger",
+          "name": "Claim ledger",
+          "job": "Trace every material assertion to a bounded and reviewable source."
+        },
+        {
+          "branchId": "rule_registry",
+          "name": "Rule registry",
+          "job": "Version every rule with applicability, contraindications, severity, and permission."
+        },
+        {
+          "branchId": "permissions_approval",
+          "name": "Agent permissions and approval",
+          "job": "Allow analysis and preview while requiring explicit mutation and publish approval."
+        },
+        {
+          "branchId": "diff_rollback",
+          "name": "Preview diff and rollback",
+          "job": "Require classified changes, before and after evidence, and rollback readiness."
+        },
+        {
+          "branchId": "verifier_integrity",
+          "name": "Verifier integrity",
+          "job": "Use one manifest and detect missing dependencies, files, suites, and false run claims."
+        },
+        {
+          "branchId": "proof_acceptance",
+          "name": "Proof and reviewer acceptance",
+          "job": "Separate traceable material, technical verification, outcomes, and authoritative acceptance."
+        }
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "schemaVersion": "2.0",
+      "ruleId": "rule_access_direct_blocker",
+      "title": "Direct access blockers may create P0 only with direct evidence",
+      "version": "2.0.0",
+      "treeId": "visibility_tree_v2",
+      "branchId": "access",
+      "requirementIds": [
+        "REQ-P0-ACCESS",
+        "REQ-P0-PRIORITY"
+      ],
+      "evidenceClass": "protocol_constraint",
+      "sourceClaimIds": [
+        "claim_rfc_9110_http",
+        "claim_rfc_9309_robots",
+        "claim_google_search_essentials",
+        "claim_google_javascript_seo"
+      ],
+      "applicablePageTypes": [
+        "generic",
+        "saas_product",
+        "editorial_blog",
+        "ugc_detail",
+        "ecommerce",
+        "local_service",
+        "publisher_news"
+      ],
+      "applicabilityConditions": [
+        "The page is intended to be publicly crawlable and indexable"
+      ],
+      "contraindications": [
+        "Intentional noindex, authenticated routes, private previews, and accepted robots patterns"
+      ],
+      "requiredEvidence": [
+        "Direct HTTP response, response headers, robots rule, rendered capture, crawl failure, or production security evidence"
+      ],
+      "severityModel": {
+        "maxPriority": "P0",
+        "blockerAllowed": true,
+        "factors": [
+          "direct blocker",
+          "affected indexable URLs",
+          "business value",
+          "evidence confidence",
+          "blast radius"
+        ],
+        "rule": "P0 requires a reproducible access or production blocker; uncertainty returns needs_data or manual_review."
+      },
+      "automationPermission": "propose",
+      "evaluator": {
+        "module": "visibility-gates.mjs",
+        "function": "evaluateAccessGate",
+        "inputEvidence": [
+          "page audits",
+          "site crawl",
+          "HTTP headers",
+          "robots parser",
+          "render capture"
+        ],
+        "outputStatuses": [
+          "pass",
+          "action_required",
+          "needs_data",
+          "manual_review",
+          "blocked",
+          "not_applicable"
+        ],
+        "notApplicableBehavior": "Return not_applicable with the intentional exclusion reason."
+      },
+      "lastReviewedAt": "2026-07-14",
+      "reviewDueAt": "2027-01-14",
+      "owner": "Technical SEO owner",
+      "status": "active",
+      "implementationStatus": "specified",
+      "specificationStatus": "active",
+      "evidenceAcceptance": "under_review",
+      "independentEvidenceAuthorized": false
+    },
+    {
+      "schemaVersion": "2.0",
+      "ruleId": "rule_unintended_noindex_direct_blocker",
+      "title": "Unintended noindex may create P0 only with direct production evidence",
+      "version": "2.0.0",
+      "treeId": "visibility_tree_v2",
+      "branchId": "indexability_canonical",
+      "requirementIds": [
+        "REQ-P0-ACCESS",
+        "REQ-P0-PRIORITY"
+      ],
+      "evidenceClass": "official_guidance",
+      "sourceClaimIds": [
+        "claim_google_robots_meta",
+        "claim_google_search_essentials",
+        "claim_rfc_9110_http"
+      ],
+      "applicablePageTypes": [
+        "generic",
+        "saas_product",
+        "editorial_blog",
+        "ugc_detail",
+        "ecommerce",
+        "local_service",
+        "publisher_news"
+      ],
+      "applicabilityConditions": [
+        "A production URL is explicitly approved for indexing and a directly observed meta robots or X-Robots-Tag directive prevents indexing"
+      ],
+      "contraindications": [
+        "Intentional noindex, authenticated routes, private previews, duplicate variants, faceted URLs, and inferred page-type intent cannot create this blocker"
+      ],
+      "requiredEvidence": [
+        "Direct production HTML meta robots or HTTP X-Robots-Tag evidence, approved index intent, affected URL set, business value, and blast radius"
+      ],
+      "severityModel": {
+        "maxPriority": "P0",
+        "blockerAllowed": true,
+        "factors": [
+          "direct noindex evidence",
+          "approved index intent",
+          "production scope",
+          "business value",
+          "blast radius"
+        ],
+        "rule": "P0 requires a reproducible unintended production noindex on approved indexable pages; missing intent or uncertain scope returns needs_data or manual_review."
+      },
+      "automationPermission": "propose",
+      "evaluator": {
+        "module": "indexability-gates.mjs",
+        "function": "evaluateNoindexGate",
+        "inputEvidence": [
+          "raw and rendered robots directives",
+          "HTTP headers",
+          "manual page-type and index-intent approval",
+          "URL inventory",
+          "production scope"
+        ],
+        "outputStatuses": [
+          "pass",
+          "action_required",
+          "needs_data",
+          "manual_review",
+          "blocked",
+          "not_applicable"
+        ],
+        "notApplicableBehavior": "Return not_applicable with the intentional exclusion or non-indexable page-role reason."
+      },
+      "lastReviewedAt": "2026-07-14",
+      "reviewDueAt": "2027-01-14",
+      "owner": "Technical SEO owner",
+      "status": "active",
+      "implementationStatus": "specified",
+      "specificationStatus": "active",
+      "evidenceAcceptance": "under_review",
+      "independentEvidenceAuthorized": false
+    },
+    {
+      "schemaVersion": "2.0",
+      "ruleId": "rule_canonical_cluster_context",
+      "title": "Canonical severity requires duplicate-cluster context",
+      "version": "2.0.0",
+      "treeId": "visibility_tree_v2",
+      "branchId": "indexability_canonical",
+      "requirementIds": [
+        "REQ-P0-PRIORITY",
+        "REQ-P1-DUPLICATES"
+      ],
+      "evidenceClass": "official_guidance",
+      "sourceClaimIds": [
+        "claim_google_canonical",
+        "claim_rfc_6596_canonical",
+        "claim_near_duplicate"
+      ],
+      "applicablePageTypes": [
+        "generic",
+        "saas_product",
+        "editorial_blog",
+        "ugc_detail",
+        "ecommerce",
+        "local_service",
+        "publisher_news"
+      ],
+      "applicabilityConditions": [
+        "A canonical declaration, duplicate cluster, parameter variant, syndication, or conflicting external selection evidence exists"
+      ],
+      "contraindications": [
+        "A unique standalone URL with no duplicate evidence and no canonical conflict"
+      ],
+      "requiredEvidence": [
+        "Page audit canonical fields, duplicate-cluster fingerprint, sitemap signal, redirect evidence, or URL Inspection selection"
+      ],
+      "severityModel": {
+        "maxPriority": "P1",
+        "blockerAllowed": false,
+        "factors": [
+          "duplicate-cluster scope",
+          "signal conflict",
+          "business value",
+          "external selection evidence"
+        ],
+        "rule": "Missing canonical alone is not a blocker; direct noindex or access evidence is evaluated by separate rules."
+      },
+      "automationPermission": "propose",
+      "evaluator": {
+        "module": "indexability-gates.mjs",
+        "function": "evaluateCanonicalGate",
+        "inputEvidence": [
+          "page audits",
+          "URL inventory",
+          "near-duplicate clusters",
+          "sitemaps",
+          "URL Inspection"
+        ],
+        "outputStatuses": [
+          "pass",
+          "action_required",
+          "needs_data",
+          "manual_review",
+          "blocked",
+          "not_applicable"
+        ],
+        "notApplicableBehavior": "Return not_applicable when no duplicate or canonical use case is present."
+      },
+      "lastReviewedAt": "2026-07-14",
+      "reviewDueAt": "2027-01-14",
+      "owner": "Technical SEO owner",
+      "status": "active",
+      "implementationStatus": "specified",
+      "specificationStatus": "active",
+      "evidenceAcceptance": "under_review",
+      "independentEvidenceAuthorized": false
+    },
+    {
+      "schemaVersion": "2.0",
+      "ruleId": "rule_discovery_state_separation",
+      "title": "Discovery evidence never proves indexing",
+      "version": "2.0.0",
+      "treeId": "visibility_tree_v2",
+      "branchId": "discovery",
+      "requirementIds": [
+        "REQ-P1-TREE-GATES",
+        "REQ-P1-GSC-SEGMENTS"
+      ],
+      "evidenceClass": "protocol_constraint",
+      "sourceClaimIds": [
+        "claim_sitemaps_protocol",
+        "claim_indexnow_protocol",
+        "claim_google_crawl_budget"
+      ],
+      "applicablePageTypes": [
+        "generic",
+        "saas_product",
+        "editorial_blog",
+        "ugc_detail",
+        "ecommerce",
+        "local_service",
+        "publisher_news"
+      ],
+      "applicabilityConditions": [
+        "Sitemap, internal-link, server-log, crawl, or IndexNow evidence is evaluated"
+      ],
+      "contraindications": [
+        "None; state separation applies whenever discovery evidence is shown"
+      ],
+      "requiredEvidence": [
+        "Sitemap rows, crawl edges, server log rows, protocol response, or external indexing evidence with source labels"
+      ],
+      "severityModel": {
+        "maxPriority": "P1",
+        "blockerAllowed": false,
+        "factors": [
+          "discovery gap",
+          "scale",
+          "orphan status",
+          "crawl evidence",
+          "external indexing evidence"
+        ],
+        "rule": "Submitted, discovered, crawled, and indexed remain separate states."
+      },
+      "automationPermission": "propose",
+      "evaluator": {
+        "module": "discovery-gates.mjs",
+        "function": "evaluateDiscoveryGate",
+        "inputEvidence": [
+          "sitemap diagnostics",
+          "internal link graph",
+          "server logs",
+          "URL inventory",
+          "GSC sitemap or inspection evidence"
+        ],
+        "outputStatuses": [
+          "pass",
+          "action_required",
+          "needs_data",
+          "manual_review",
+          "blocked",
+          "not_applicable"
+        ],
+        "notApplicableBehavior": "Return needs_data when indexing is asked but only discovery proof exists."
+      },
+      "lastReviewedAt": "2026-07-14",
+      "reviewDueAt": "2027-01-14",
+      "owner": "Technical SEO owner",
+      "status": "active",
+      "implementationStatus": "specified",
+      "specificationStatus": "active",
+      "evidenceAcceptance": "under_review",
+      "independentEvidenceAuthorized": false
+    },
+    {
+      "schemaVersion": "2.0",
+      "ruleId": "rule_interpretation_visible_parity",
+      "title": "Schema and locale interpretation require visible parity",
+      "version": "2.0.0",
+      "treeId": "visibility_tree_v2",
+      "branchId": "interpretation",
+      "requirementIds": [
+        "REQ-P1-TREE-GATES",
+        "REQ-P0-UX-GUARD"
+      ],
+      "evidenceClass": "official_guidance",
+      "sourceClaimIds": [
+        "claim_google_structured_data",
+        "claim_google_ai_features",
+        "claim_google_javascript_seo"
+      ],
+      "applicablePageTypes": [
+        "generic",
+        "saas_product",
+        "editorial_blog",
+        "ugc_detail",
+        "ecommerce",
+        "local_service",
+        "publisher_news"
+      ],
+      "applicabilityConditions": [
+        "Structured data, localized markup, or rendered-visible content is present"
+      ],
+      "contraindications": [
+        "Pages with no structured data and no international targeting may return not_applicable for those subchecks"
+      ],
+      "requiredEvidence": [
+        "Rendered visible DOM, parsed structured data, html lang, hreflang, canonical, and locale sitemap evidence"
+      ],
+      "severityModel": {
+        "maxPriority": "P1",
+        "blockerAllowed": false,
+        "factors": [
+          "visible mismatch",
+          "invalid markup",
+          "page type",
+          "locale conflict",
+          "scope"
+        ],
+        "rule": "Valid markup gives eligibility only; external rich-result and ranking state remain unknown."
+      },
+      "automationPermission": "propose",
+      "evaluator": {
+        "module": "interpretation-gates.mjs",
+        "function": "evaluateInterpretationGate",
+        "inputEvidence": [
+          "render capture",
+          "schema parser",
+          "international SEO snapshot",
+          "site profile"
+        ],
+        "outputStatuses": [
+          "pass",
+          "action_required",
+          "needs_data",
+          "manual_review",
+          "blocked",
+          "not_applicable"
+        ],
+        "notApplicableBehavior": "Return not_applicable per unsupported schema or single-locale branch with reason."
+      },
+      "lastReviewedAt": "2026-07-14",
+      "reviewDueAt": "2027-01-14",
+      "owner": "Structured data owner",
+      "status": "active",
+      "implementationStatus": "specified",
+      "specificationStatus": "active",
+      "evidenceAcceptance": "under_review",
+      "independentEvidenceAuthorized": false
+    },
+    {
+      "schemaVersion": "2.0",
+      "ruleId": "rule_index_worthiness_page_type",
+      "title": "Index worthiness is page-type and evidence dependent",
+      "version": "2.0.0",
+      "treeId": "visibility_tree_v2",
+      "branchId": "index_worthiness",
+      "requirementIds": [
+        "REQ-P0-PAGE-TYPES",
+        "REQ-P1-DUPLICATES"
+      ],
+      "evidenceClass": "official_guidance",
+      "sourceClaimIds": [
+        "claim_google_people_first",
+        "claim_google_crawl_budget",
+        "claim_near_duplicate"
+      ],
+      "applicablePageTypes": [
+        "generic",
+        "saas_product",
+        "editorial_blog",
+        "ugc_detail",
+        "ecommerce",
+        "local_service",
+        "publisher_news"
+      ],
+      "applicabilityConditions": [
+        "A page or URL class is being considered for sitemap inclusion, indexing, consolidation, or noindex review"
+      ],
+      "contraindications": [
+        "No automatic exclusion when demand, uniqueness, discovery, or external performance evidence is missing"
+      ],
+      "requiredEvidence": [
+        "Manual page-type mapping or low-confidence inferred generic type, content fingerprint, discovery evidence, demand evidence, and page-level value signals"
+      ],
+      "severityModel": {
+        "maxPriority": "P1",
+        "blockerAllowed": false,
+        "factors": [
+          "page type",
+          "uniqueness",
+          "demand",
+          "discovery",
+          "template risk",
+          "business value"
+        ],
+        "rule": "The evaluator produces review candidates; inferred page types cannot create blockers."
+      },
+      "automationPermission": "propose",
+      "evaluator": {
+        "module": "index-worthiness-v2.mjs",
+        "function": "evaluateIndexWorthinessGate",
+        "inputEvidence": [
+          "page type registry",
+          "URL inventory",
+          "content quality",
+          "near-duplicate clusters",
+          "GSC or keyword evidence"
+        ],
+        "outputStatuses": [
+          "pass",
+          "action_required",
+          "needs_data",
+          "manual_review",
+          "blocked",
+          "not_applicable"
+        ],
+        "notApplicableBehavior": "Return needs_data for unclassified pages and record generic with low confidence."
+      },
+      "lastReviewedAt": "2026-07-14",
+      "reviewDueAt": "2027-01-14",
+      "owner": "Content systems owner",
+      "status": "active",
+      "implementationStatus": "specified",
+      "specificationStatus": "active",
+      "evidenceAcceptance": "under_review",
+      "independentEvidenceAuthorized": false
+    },
+    {
+      "schemaVersion": "2.0",
+      "ruleId": "rule_query_multi_intent",
+      "title": "Queries may carry multiple observed intents",
+      "version": "2.0.0",
+      "treeId": "demand_relevance_tree_v2",
+      "branchId": "multi_intent",
+      "requirementIds": [
+        "REQ-P0-SIX-TREES",
+        "REQ-P1-GSC-SEGMENTS"
+      ],
+      "evidenceClass": "research_supported_mechanism",
+      "sourceClaimIds": [
+        "claim_web_search_taxonomy",
+        "claim_ahrefs_pattern"
+      ],
+      "applicablePageTypes": [
+        "generic",
+        "saas_product",
+        "editorial_blog",
+        "ugc_detail",
+        "ecommerce",
+        "local_service",
+        "publisher_news"
+      ],
+      "applicabilityConditions": [
+        "Query, SERP, landing-page, or keyword-cluster evidence exists"
+      ],
+      "contraindications": [
+        "No live SERP or imported result evidence means intent remains a hypothesis"
+      ],
+      "requiredEvidence": [
+        "Imported query rows, SERP page types and features, result URLs, and landing-page observations"
+      ],
+      "severityModel": {
+        "maxPriority": "P2",
+        "blockerAllowed": false,
+        "factors": [
+          "intent distribution",
+          "SERP agreement",
+          "evidence recency",
+          "landing mismatch"
+        ],
+        "rule": "Mixed evidence keeps multiple intent labels with confidence and never forces one label."
+      },
+      "automationPermission": "propose",
+      "evaluator": {
+        "module": "query-intent-v2.mjs",
+        "function": "evaluateMultiIntentGate",
+        "inputEvidence": [
+          "keyword matrix",
+          "SERP evidence",
+          "GSC queries",
+          "page types"
+        ],
+        "outputStatuses": [
+          "pass",
+          "action_required",
+          "needs_data",
+          "manual_review",
+          "blocked",
+          "not_applicable"
+        ],
+        "notApplicableBehavior": "Return needs_data when only a query string is available."
+      },
+      "lastReviewedAt": "2026-07-14",
+      "reviewDueAt": "2026-10-14",
+      "owner": "Keyword research owner",
+      "status": "active",
+      "implementationStatus": "specified",
+      "specificationStatus": "active",
+      "evidenceAcceptance": "under_review",
+      "independentEvidenceAuthorized": false
+    },
+    {
+      "schemaVersion": "2.0",
+      "ruleId": "rule_serp_temporal_context",
+      "title": "SERP and freshness recommendations require temporal context",
+      "version": "2.0.0",
+      "treeId": "demand_relevance_tree_v2",
+      "branchId": "serp_shape",
+      "requirementIds": [
+        "REQ-P2-FRESHNESS",
+        "REQ-P1-GSC-SEGMENTS"
+      ],
+      "evidenceClass": "research_supported_mechanism",
+      "sourceClaimIds": [
+        "claim_temporal_ir",
+        "claim_google_people_first"
+      ],
+      "applicablePageTypes": [
+        "generic",
+        "saas_product",
+        "editorial_blog",
+        "ugc_detail",
+        "ecommerce",
+        "local_service",
+        "publisher_news"
+      ],
+      "applicabilityConditions": [
+        "A refresh, decay, SERP-shape, or page-type recommendation is requested"
+      ],
+      "contraindications": [
+        "A year token or page age alone is insufficient evidence"
+      ],
+      "requiredEvidence": [
+        "Query temporal class, SERP evidence, fact timestamps, page change history, and traffic history where available"
+      ],
+      "severityModel": {
+        "maxPriority": "P2",
+        "blockerAllowed": false,
+        "factors": [
+          "temporal query class",
+          "fact staleness",
+          "SERP change",
+          "traffic trend",
+          "page type"
+        ],
+        "rule": "Evergreen, recurring, breaking, and transactional freshness use different review paths."
+      },
+      "automationPermission": "propose",
+      "evaluator": {
+        "module": "temporal-intent.mjs",
+        "function": "evaluateSerpTemporalGate",
+        "inputEvidence": [
+          "SERP snapshots",
+          "GSC time series",
+          "content dates",
+          "page type"
+        ],
+        "outputStatuses": [
+          "pass",
+          "action_required",
+          "needs_data",
+          "manual_review",
+          "blocked",
+          "not_applicable"
+        ],
+        "notApplicableBehavior": "Return not_applicable for demonstrably non-temporal queries, with reason."
+      },
+      "lastReviewedAt": "2026-07-14",
+      "reviewDueAt": "2027-01-14",
+      "owner": "Content research owner",
+      "status": "active",
+      "implementationStatus": "specified",
+      "specificationStatus": "active",
+      "evidenceAcceptance": "under_review",
+      "independentEvidenceAuthorized": false
+    },
+    {
+      "schemaVersion": "2.0",
+      "ruleId": "rule_personalized_difficulty_calibration",
+      "title": "Personalized difficulty requires calibration and uncertainty",
+      "version": "2.0.0",
+      "treeId": "demand_relevance_tree_v2",
+      "branchId": "personalized_difficulty",
+      "requirementIds": [
+        "REQ-P2-CTR-MODEL",
+        "REQ-P0-RULE-LEDGER"
+      ],
+      "evidenceClass": "calibrated_model",
+      "sourceClaimIds": [
+        "claim_query_difficulty",
+        "claim_marketmuse_pattern"
+      ],
+      "applicablePageTypes": [
+        "generic",
+        "saas_product",
+        "editorial_blog",
+        "ugc_detail",
+        "ecommerce",
+        "local_service",
+        "publisher_news"
+      ],
+      "applicabilityConditions": [
+        "Query, result, site inventory, topic, and historical outcome features are available"
+      ],
+      "contraindications": [
+        "A third-party KD number alone cannot produce personalized difficulty"
+      ],
+      "requiredEvidence": [
+        "Feature vector, model version, training window, holdout error, calibration curve, and confidence interval"
+      ],
+      "severityModel": {
+        "maxPriority": "P2",
+        "blockerAllowed": false,
+        "factors": [
+          "calibrated probability",
+          "interval width",
+          "site authority",
+          "inventory fit",
+          "SERP page types"
+        ],
+        "rule": "Uncalibrated output returns needs_data or experiment hypothesis rather than a precise score."
+      },
+      "automationPermission": "propose",
+      "evaluator": {
+        "module": "personalized-difficulty.mjs",
+        "function": "evaluateDifficultyGate",
+        "inputEvidence": [
+          "query features",
+          "SERP evidence",
+          "site inventory",
+          "calibration history"
+        ],
+        "outputStatuses": [
+          "pass",
+          "action_required",
+          "needs_data",
+          "manual_review",
+          "blocked",
+          "not_applicable"
+        ],
+        "notApplicableBehavior": "Return needs_data with missing model inputs and no fallback fake score."
+      },
+      "lastReviewedAt": "2026-07-14",
+      "reviewDueAt": "2026-10-14",
+      "owner": "Measurement owner",
+      "status": "active",
+      "implementationStatus": "specified",
+      "specificationStatus": "active",
+      "evidenceAcceptance": "under_review",
+      "independentEvidenceAuthorized": false
+    },
+    {
+      "schemaVersion": "2.0",
+      "ruleId": "rule_page_ownership_confidence",
+      "title": "Page ownership and cannibalization require confidence",
+      "version": "2.0.0",
+      "treeId": "demand_relevance_tree_v2",
+      "branchId": "page_ownership",
+      "requirementIds": [
+        "REQ-P0-PAGE-TYPES",
+        "REQ-P1-GSC-SEGMENTS"
+      ],
+      "evidenceClass": "official_guidance",
+      "sourceClaimIds": [
+        "claim_google_search_essentials",
+        "claim_google_canonical",
+        "claim_web_search_taxonomy"
+      ],
+      "applicablePageTypes": [
+        "generic",
+        "saas_product",
+        "editorial_blog",
+        "ugc_detail",
+        "ecommerce",
+        "local_service",
+        "publisher_news"
+      ],
+      "applicabilityConditions": [
+        "At least one query cluster and candidate landing page are available"
+      ],
+      "contraindications": [
+        "Multiple pages ranking for different intents, locales, or roles are not automatically cannibalization"
+      ],
+      "requiredEvidence": [
+        "Query-to-page observations, page types and roles, locale, canonical clusters, SERP shape, and traffic/rank history"
+      ],
+      "severityModel": {
+        "maxPriority": "P2",
+        "blockerAllowed": false,
+        "factors": [
+          "intent overlap",
+          "page role",
+          "locale",
+          "rank switching",
+          "canonical relationship",
+          "business value"
+        ],
+        "rule": "Low-confidence overlap creates a review candidate, not an automatic merge or redirect."
+      },
+      "automationPermission": "propose",
+      "evaluator": {
+        "module": "page-ownership.mjs",
+        "function": "evaluatePageOwnershipGate",
+        "inputEvidence": [
+          "keyword matrix",
+          "GSC query-page rows",
+          "position tracking",
+          "page type registry",
+          "SERP evidence"
+        ],
+        "outputStatuses": [
+          "pass",
+          "action_required",
+          "needs_data",
+          "manual_review",
+          "blocked",
+          "not_applicable"
+        ],
+        "notApplicableBehavior": "Return not_applicable when no competing page pair exists."
+      },
+      "lastReviewedAt": "2026-07-14",
+      "reviewDueAt": "2027-01-14",
+      "owner": "Keyword research owner",
+      "status": "active",
+      "implementationStatus": "specified",
+      "specificationStatus": "active",
+      "evidenceAcceptance": "under_review",
+      "independentEvidenceAuthorized": false
+    },
+    {
+      "schemaVersion": "2.0",
+      "ruleId": "rule_topic_coverage_no_word_count_truth",
+      "title": "Content completeness cannot be reduced to word count",
+      "version": "2.0.0",
+      "treeId": "demand_relevance_tree_v2",
+      "branchId": "topic_coverage",
+      "requirementIds": [
+        "REQ-P0-HEURISTICS",
+        "REQ-P1-DUPLICATES"
+      ],
+      "evidenceClass": "local_heuristic",
+      "sourceClaimIds": [
+        "claim_google_people_first",
+        "claim_near_duplicate",
+        "claim_surfer_pattern"
+      ],
+      "applicablePageTypes": [
+        "generic",
+        "saas_product",
+        "editorial_blog",
+        "ugc_detail",
+        "ecommerce",
+        "local_service",
+        "publisher_news"
+      ],
+      "applicabilityConditions": [
+        "Content quality or coverage is being reviewed with a known or generic page type"
+      ],
+      "contraindications": [
+        "Word count, title length, H1 count, page age or 180-day threshold, year tokens, fixed CTR or position-to-CTR curves, and competitor averages cannot independently determine quality or priority"
+      ],
+      "requiredEvidence": [
+        "Page-type rubric, intent evidence, unique facts, task completion path, visible content, and near-duplicate cluster context"
+      ],
+      "severityModel": {
+        "maxPriority": "P2",
+        "blockerAllowed": false,
+        "factors": [
+          "intent satisfaction",
+          "unique value",
+          "evidence",
+          "page type",
+          "duplicate risk",
+          "user task completion"
+        ],
+        "rule": "Numeric thresholds are diagnostic hints with displayed confidence, never search-engine scores."
+      },
+      "automationPermission": "propose",
+      "evaluator": {
+        "module": "content-quality-v2.mjs",
+        "function": "evaluateTopicCoverageGate",
+        "inputEvidence": [
+          "page audit",
+          "page type",
+          "SERP evidence",
+          "content fingerprints",
+          "first-party evidence"
+        ],
+        "outputStatuses": [
+          "pass",
+          "action_required",
+          "needs_data",
+          "manual_review",
+          "blocked",
+          "not_applicable"
+        ],
+        "notApplicableBehavior": "Return needs_data when user intent or page type cannot be established."
+      },
+      "lastReviewedAt": "2026-07-14",
+      "reviewDueAt": "2026-10-14",
+      "owner": "Content systems owner",
+      "status": "active",
+      "implementationStatus": "specified",
+      "specificationStatus": "active",
+      "evidenceAcceptance": "under_review",
+      "independentEvidenceAuthorized": false
+    },
+    {
+      "schemaVersion": "2.0",
+      "ruleId": "rule_visual_baseline_required",
+      "title": "Target-site changes require a reproducible visual baseline",
+      "version": "2.0.0",
+      "treeId": "experience_conversion_tree_v2",
+      "branchId": "visual_baseline",
+      "requirementIds": [
+        "REQ-P0-UX-GUARD",
+        "REQ-P0-UX-EVIDENCE"
+      ],
+      "evidenceClass": "research_supported_mechanism",
+      "sourceClaimIds": [
+        "claim_webvoyager",
+        "claim_wcag_22",
+        "claim_google_page_experience"
+      ],
+      "applicablePageTypes": [
+        "generic",
+        "saas_product",
+        "editorial_blog",
+        "ugc_detail",
+        "ecommerce",
+        "local_service",
+        "publisher_news"
+      ],
+      "applicabilityConditions": [
+        "A patch may alter rendered markup, style, content, navigation, or user interaction"
+      ],
+      "contraindications": [
+        "Pure research and read-only diagnosis do not require a target-site capture"
+      ],
+      "requiredEvidence": [
+        "Desktop 1440x900 and mobile 390x844 screenshot, DOM landmark inventory, dynamic-region masks, CTA inventory, and capture metadata"
+      ],
+      "severityModel": {
+        "maxPriority": "P1",
+        "blockerAllowed": true,
+        "factors": [
+          "missing baseline",
+          "change class",
+          "first viewport",
+          "CTA hierarchy",
+          "accessibility risk"
+        ],
+        "rule": "Missing baseline is a release blocker for apply_local and publish_external but is not an SEO P0; it remains advisory for propose and patch_preview."
+      },
+      "automationPermission": "patch_preview",
+      "evaluator": {
+        "module": "ux-guard.mjs",
+        "function": "evaluateVisualBaselineGate",
+        "inputEvidence": [
+          "change proposal",
+          "before screenshots",
+          "DOM landmarks",
+          "viewport and mask configuration"
+        ],
+        "outputStatuses": [
+          "pass",
+          "action_required",
+          "needs_data",
+          "manual_review",
+          "blocked",
+          "not_applicable"
+        ],
+        "notApplicableBehavior": "Return not_applicable only for read-only operations with no proposed target-site mutation."
+      },
+      "lastReviewedAt": "2026-07-14",
+      "reviewDueAt": "2027-01-14",
+      "owner": "UX guard owner",
+      "status": "active",
+      "implementationStatus": "specified",
+      "specificationStatus": "active",
+      "evidenceAcceptance": "under_review",
+      "independentEvidenceAuthorized": false
+    },
+    {
+      "schemaVersion": "2.0",
+      "ruleId": "rule_viewport_cta_guard",
+      "title": "First viewport and primary CTA hierarchy are protected",
+      "version": "2.0.0",
+      "treeId": "experience_conversion_tree_v2",
+      "branchId": "viewport_cta",
+      "requirementIds": [
+        "REQ-P0-UX-GUARD",
+        "REQ-P0-UX-EVIDENCE"
+      ],
+      "evidenceClass": "official_guidance",
+      "sourceClaimIds": [
+        "claim_google_page_experience",
+        "claim_wcag_22",
+        "claim_webvoyager"
+      ],
+      "applicablePageTypes": [
+        "generic",
+        "saas_product",
+        "editorial_blog",
+        "ugc_detail",
+        "ecommerce",
+        "local_service",
+        "publisher_news"
+      ],
+      "applicabilityConditions": [
+        "Visible copy, component, navigation, link UI, or layout-affecting structure changes"
+      ],
+      "contraindications": [
+        "Metadata-only changes still run the invariant check but should produce zero visible displacement"
+      ],
+      "requiredEvidence": [
+        "Direct before and after screenshots, first-viewport landmark positions, primary CTA count and order, overlap and clipping scan"
+      ],
+      "severityModel": {
+        "maxPriority": "P1",
+        "blockerAllowed": true,
+        "factors": [
+          "first-viewport displacement",
+          "new competing CTA",
+          "overlap",
+          "clipping",
+          "change class"
+        ],
+        "rule": "This is a release blocker rather than an SEO P0: any competing primary CTA, incoherent overlap, clipping, or unapproved displacement blocks apply and publish."
+      },
+      "automationPermission": "patch_preview",
+      "evaluator": {
+        "module": "ux-guard.mjs",
+        "function": "evaluateViewportCtaGate",
+        "inputEvidence": [
+          "before and after captures",
+          "CTA inventory",
+          "layout metrics",
+          "change class"
+        ],
+        "outputStatuses": [
+          "pass",
+          "action_required",
+          "needs_data",
+          "manual_review",
+          "blocked",
+          "not_applicable"
+        ],
+        "notApplicableBehavior": "Return pass with zero-diff evidence for metadata-only changes rather than skipping the invariant."
+      },
+      "lastReviewedAt": "2026-07-14",
+      "reviewDueAt": "2027-01-14",
+      "owner": "UX guard owner",
+      "status": "active",
+      "implementationStatus": "specified",
+      "specificationStatus": "active",
+      "evidenceAcceptance": "under_review",
+      "independentEvidenceAuthorized": false
+    },
+    {
+      "schemaVersion": "2.0",
+      "ruleId": "rule_mobile_accessibility_composite",
+      "title": "Accessibility and page experience require composite evidence",
+      "version": "2.0.0",
+      "treeId": "experience_conversion_tree_v2",
+      "branchId": "mobile_accessibility_cwv",
+      "requirementIds": [
+        "REQ-P0-A11Y",
+        "REQ-P1-TREE-GATES"
+      ],
+      "evidenceClass": "protocol_constraint",
+      "sourceClaimIds": [
+        "claim_wcag_22",
+        "claim_google_page_experience"
+      ],
+      "applicablePageTypes": [
+        "generic",
+        "saas_product",
+        "editorial_blog",
+        "ugc_detail",
+        "ecommerce",
+        "local_service",
+        "publisher_news"
+      ],
+      "applicabilityConditions": [
+        "A user-facing page or SEO Copilot surface is evaluated"
+      ],
+      "contraindications": [
+        "Automated checks alone cannot claim full WCAG conformance; lab CWV cannot be relabeled as field CrUX"
+      ],
+      "requiredEvidence": [
+        "Mobile render, keyboard flow, landmarks, labels, focus, text-fit, automated findings, manual screen-reader smoke, and source-labeled lab or field performance"
+      ],
+      "severityModel": {
+        "maxPriority": "P1",
+        "blockerAllowed": true,
+        "factors": [
+          "task-blocking accessibility issue",
+          "overlap or text clipping",
+          "field performance",
+          "scope",
+          "manual confirmation"
+        ],
+        "rule": "This is a release blocker rather than an SEO P0: task-blocking accessibility or production layout failures block apply and publish; isolated metric warnings remain lower priority."
+      },
+      "automationPermission": "patch_preview",
+      "evaluator": {
+        "module": "ux-guard.mjs",
+        "function": "evaluateAccessibilityExperienceGate",
+        "inputEvidence": [
+          "browser capture",
+          "accessibility scan",
+          "keyboard smoke",
+          "screen-reader smoke",
+          "PageSpeed or CrUX import"
+        ],
+        "outputStatuses": [
+          "pass",
+          "action_required",
+          "needs_data",
+          "manual_review",
+          "blocked",
+          "not_applicable"
+        ],
+        "notApplicableBehavior": "Return needs_data when required human checks are missing; do not infer conformance."
+      },
+      "lastReviewedAt": "2026-07-14",
+      "reviewDueAt": "2027-01-14",
+      "owner": "Accessibility owner",
+      "status": "active",
+      "implementationStatus": "specified",
+      "specificationStatus": "active",
+      "evidenceAcceptance": "under_review",
+      "independentEvidenceAuthorized": false
+    },
+    {
+      "schemaVersion": "2.0",
+      "ruleId": "rule_seo_block_inflation",
+      "title": "Repeated SEO blocks and FAQ inflation require review",
+      "version": "2.0.0",
+      "treeId": "experience_conversion_tree_v2",
+      "branchId": "seo_block_inflation",
+      "requirementIds": [
+        "REQ-P0-UX-GUARD",
+        "REQ-P0-HEURISTICS"
+      ],
+      "evidenceClass": "local_heuristic",
+      "sourceClaimIds": [
+        "claim_google_people_first",
+        "claim_google_structured_data",
+        "claim_google_page_experience"
+      ],
+      "applicablePageTypes": [
+        "generic",
+        "saas_product",
+        "editorial_blog",
+        "ugc_detail",
+        "ecommerce",
+        "local_service",
+        "publisher_news"
+      ],
+      "applicabilityConditions": [
+        "A visible FAQ, related-link, SEO copy, comparison, or supporting-content block is proposed or already present"
+      ],
+      "contraindications": [
+        "A unique user-needed section is not penalized for being long or containing FAQ markup"
+      ],
+      "requiredEvidence": [
+        "DOM component inventory, repeated-heading and question fingerprints, nested-card detection, visual placement, and user-intent rationale"
+      ],
+      "severityModel": {
+        "maxPriority": "P2",
+        "blockerAllowed": false,
+        "factors": [
+          "duplication",
+          "nesting",
+          "viewport cost",
+          "intent value",
+          "visual hierarchy"
+        ],
+        "rule": "The rule creates a human review candidate and cannot independently block or delete content."
+      },
+      "automationPermission": "propose",
+      "evaluator": {
+        "module": "ux-guard.mjs",
+        "function": "evaluateSeoBlockInflationGate",
+        "inputEvidence": [
+          "DOM landmarks",
+          "component fingerprints",
+          "screenshots",
+          "content rationale"
+        ],
+        "outputStatuses": [
+          "pass",
+          "action_required",
+          "needs_data",
+          "manual_review",
+          "blocked",
+          "not_applicable"
+        ],
+        "notApplicableBehavior": "Return not_applicable when no visible supporting-content block exists or is proposed."
+      },
+      "lastReviewedAt": "2026-07-14",
+      "reviewDueAt": "2026-10-14",
+      "owner": "UX guard owner",
+      "status": "active",
+      "implementationStatus": "specified",
+      "specificationStatus": "active",
+      "evidenceAcceptance": "under_review",
+      "independentEvidenceAuthorized": false
+    },
+    {
+      "schemaVersion": "2.0",
+      "ruleId": "rule_conversion_instrumentation_proof",
+      "title": "Conversion claims require source-labeled instrumentation",
+      "version": "2.0.0",
+      "treeId": "experience_conversion_tree_v2",
+      "branchId": "conversion_proof",
+      "requirementIds": [
+        "REQ-P0-OUTCOME",
+        "REQ-P1-REPORT-A11Y"
+      ],
+      "evidenceClass": "official_guidance",
+      "sourceClaimIds": [
+        "claim_google_page_experience",
+        "claim_google_search_essentials"
+      ],
+      "applicablePageTypes": [
+        "generic",
+        "saas_product",
+        "editorial_blog",
+        "ugc_detail",
+        "ecommerce",
+        "local_service",
+        "publisher_news"
+      ],
+      "applicabilityConditions": [
+        "A recommendation or outcome references CTA use, conversion, lead, signup, revenue, or funnel movement"
+      ],
+      "contraindications": [
+        "Missing events remain unavailable and may not be replaced with zero"
+      ],
+      "requiredEvidence": [
+        "GA4 or first-party event definition, source, time window, landing page, denominator, conversion count, and validation event"
+      ],
+      "severityModel": {
+        "maxPriority": "P1",
+        "blockerAllowed": false,
+        "factors": [
+          "instrumentation completeness",
+          "sample",
+          "source integrity",
+          "business value"
+        ],
+        "rule": "Missing instrumentation blocks conversion conclusions, not SEO diagnosis."
+      },
+      "automationPermission": "propose",
+      "evaluator": {
+        "module": "conversion-proof-v2.mjs",
+        "function": "evaluateConversionProofGate",
+        "inputEvidence": [
+          "conversion snapshots",
+          "event definitions",
+          "landing-page rows",
+          "change log"
+        ],
+        "outputStatuses": [
+          "pass",
+          "action_required",
+          "needs_data",
+          "manual_review",
+          "blocked",
+          "not_applicable"
+        ],
+        "notApplicableBehavior": "Return not_applicable when the task makes no conversion or UX outcome claim."
+      },
+      "lastReviewedAt": "2026-07-14",
+      "reviewDueAt": "2027-01-14",
+      "owner": "Analytics owner",
+      "status": "active",
+      "implementationStatus": "specified",
+      "specificationStatus": "active",
+      "evidenceAcceptance": "under_review",
+      "independentEvidenceAuthorized": false
+    },
+    {
+      "schemaVersion": "2.0",
+      "ruleId": "rule_internal_graph_context",
+      "title": "Internal-link recommendations combine graph and context",
+      "version": "2.0.0",
+      "treeId": "authority_citation_tree_v2",
+      "branchId": "internal_graph",
+      "requirementIds": [
+        "REQ-P1-INTERNAL-GRAPH",
+        "REQ-P1-TREE-GATES"
+      ],
+      "evidenceClass": "research_supported_mechanism",
+      "sourceClaimIds": [
+        "claim_pagerank",
+        "claim_simrank",
+        "claim_google_search_essentials"
+      ],
+      "applicablePageTypes": [
+        "generic",
+        "saas_product",
+        "editorial_blog",
+        "ugc_detail",
+        "ecommerce",
+        "local_service",
+        "publisher_news"
+      ],
+      "applicabilityConditions": [
+        "A bounded crawl contains source-target internal edges and page content evidence"
+      ],
+      "contraindications": [
+        "Graph centrality alone cannot justify adding a visible link or changing navigation"
+      ],
+      "requiredEvidence": [
+        "Directed link graph, page role, semantic similarity, anchor text, placement, visual UI cost, and crawl depth"
+      ],
+      "severityModel": {
+        "maxPriority": "P2",
+        "blockerAllowed": false,
+        "factors": [
+          "orphan status",
+          "centrality",
+          "structural role",
+          "semantic relevance",
+          "anchor diversity",
+          "UI cost"
+        ],
+        "rule": "Recommendations require contextual relevance and remain previewable visible changes when they alter UI."
+      },
+      "automationPermission": "propose",
+      "evaluator": {
+        "module": "internal-link-graph-v2.mjs",
+        "function": "evaluateInternalGraphGate",
+        "inputEvidence": [
+          "site crawl",
+          "page types",
+          "content embeddings or tokens",
+          "DOM link placement",
+          "screenshots"
+        ],
+        "outputStatuses": [
+          "pass",
+          "action_required",
+          "needs_data",
+          "manual_review",
+          "blocked",
+          "not_applicable"
+        ],
+        "notApplicableBehavior": "Return needs_data when graph or placement evidence is absent."
+      },
+      "lastReviewedAt": "2026-07-14",
+      "reviewDueAt": "2027-01-14",
+      "owner": "Information architecture owner",
+      "status": "active",
+      "implementationStatus": "specified",
+      "specificationStatus": "active",
+      "evidenceAcceptance": "under_review",
+      "independentEvidenceAuthorized": false
+    },
+    {
+      "schemaVersion": "2.0",
+      "ruleId": "rule_editorial_backlink_evidence",
+      "title": "Backlink quality requires imported editorial evidence",
+      "version": "2.0.0",
+      "treeId": "authority_citation_tree_v2",
+      "branchId": "editorial_backlinks",
+      "requirementIds": [
+        "REQ-P1-TREE-GATES",
+        "REQ-P0-RULE-LEDGER"
+      ],
+      "evidenceClass": "official_guidance",
+      "sourceClaimIds": [
+        "claim_google_search_essentials",
+        "claim_bing_webmaster_guidelines",
+        "claim_pagerank"
+      ],
+      "applicablePageTypes": [
+        "generic",
+        "saas_product",
+        "editorial_blog",
+        "ugc_detail",
+        "ecommerce",
+        "local_service",
+        "publisher_news"
+      ],
+      "applicabilityConditions": [
+        "Backlink, referring-domain, anchor, lost-link, or outreach evidence is imported"
+      ],
+      "contraindications": [
+        "No external link inventory means backlink counts and quality remain unavailable"
+      ],
+      "requiredEvidence": [
+        "Imported source URL, target URL, anchor, relationship attributes, status, source, date, and editorial-context observation"
+      ],
+      "severityModel": {
+        "maxPriority": "P2",
+        "blockerAllowed": false,
+        "factors": [
+          "editorial relevance",
+          "risk evidence",
+          "link status",
+          "source quality",
+          "target fit"
+        ],
+        "rule": "Risk and outreach remain review candidates; the system does not create, buy, or disavow links automatically."
+      },
+      "automationPermission": "propose",
+      "evaluator": {
+        "module": "backlink-intelligence-v2.mjs",
+        "function": "evaluateEditorialBacklinkGate",
+        "inputEvidence": [
+          "backlink imports",
+          "page types",
+          "source context",
+          "task proof"
+        ],
+        "outputStatuses": [
+          "pass",
+          "action_required",
+          "needs_data",
+          "manual_review",
+          "blocked",
+          "not_applicable"
+        ],
+        "notApplicableBehavior": "Return needs_data when no lawful imported backlink evidence exists."
+      },
+      "lastReviewedAt": "2026-07-14",
+      "reviewDueAt": "2027-01-14",
+      "owner": "Authority owner",
+      "status": "active",
+      "implementationStatus": "specified",
+      "specificationStatus": "active",
+      "evidenceAcceptance": "under_review",
+      "independentEvidenceAuthorized": false
+    },
+    {
+      "schemaVersion": "2.0",
+      "ruleId": "rule_entity_first_party_facts",
+      "title": "Entity assertions require first-party facts",
+      "version": "2.0.0",
+      "treeId": "authority_citation_tree_v2",
+      "branchId": "entity_facts",
+      "requirementIds": [
+        "REQ-P1-TREE-GATES",
+        "REQ-P0-RULE-LEDGER"
+      ],
+      "evidenceClass": "official_guidance",
+      "sourceClaimIds": [
+        "claim_google_structured_data",
+        "claim_google_search_essentials"
+      ],
+      "applicablePageTypes": [
+        "generic",
+        "saas_product",
+        "editorial_blog",
+        "ugc_detail",
+        "ecommerce",
+        "local_service",
+        "publisher_news"
+      ],
+      "applicabilityConditions": [
+        "Organization, person, product, local business, website, software, or sameAs assertions are evaluated"
+      ],
+      "contraindications": [
+        "Unverified social profiles, awards, reviews, locations, and entity relationships cannot be invented"
+      ],
+      "requiredEvidence": [
+        "Site profile, first-party page content, owned profile URLs, schema payload, and provenance for facts"
+      ],
+      "severityModel": {
+        "maxPriority": "P1",
+        "blockerAllowed": false,
+        "factors": [
+          "false assertion risk",
+          "visible parity",
+          "profile ownership",
+          "schema type",
+          "scope"
+        ],
+        "rule": "Missing facts remain missing; schema generation cannot create entity truth."
+      },
+      "automationPermission": "propose",
+      "evaluator": {
+        "module": "entity-brand-v2.mjs",
+        "function": "evaluateEntityFactsGate",
+        "inputEvidence": [
+          "site profile",
+          "page audits",
+          "schema parser",
+          "owned profile evidence"
+        ],
+        "outputStatuses": [
+          "pass",
+          "action_required",
+          "needs_data",
+          "manual_review",
+          "blocked",
+          "not_applicable"
+        ],
+        "notApplicableBehavior": "Return not_applicable for schema/entity types not used by the page."
+      },
+      "lastReviewedAt": "2026-07-14",
+      "reviewDueAt": "2027-01-14",
+      "owner": "Entity owner",
+      "status": "active",
+      "implementationStatus": "specified",
+      "specificationStatus": "active",
+      "evidenceAcceptance": "under_review",
+      "independentEvidenceAuthorized": false
+    },
+    {
+      "schemaVersion": "2.0",
+      "ruleId": "rule_ai_visibility_repeated_observation",
+      "title": "AI visibility requires versioned repeated observations",
+      "version": "2.0.0",
+      "treeId": "authority_citation_tree_v2",
+      "branchId": "ai_mentions_citations",
+      "requirementIds": [
+        "REQ-P2-AI-VISIBILITY",
+        "REQ-P0-RULE-LEDGER"
+      ],
+      "evidenceClass": "research_supported_mechanism",
+      "sourceClaimIds": [
+        "claim_geo",
+        "claim_google_ai_features"
+      ],
+      "applicablePageTypes": [
+        "generic",
+        "saas_product",
+        "editorial_blog",
+        "ugc_detail",
+        "ecommerce",
+        "local_service",
+        "publisher_news"
+      ],
+      "applicabilityConditions": [
+        "AI mentions, citations, competitor gaps, or prompt outcomes are reported"
+      ],
+      "contraindications": [
+        "A single answer cannot be generalized across time, model, locale, or prompt wording"
+      ],
+      "requiredEvidence": [
+        "Prompt, system, model and version, date, locale, region, repeated sample ID, full response, mention span, and citation URL"
+      ],
+      "severityModel": {
+        "maxPriority": "P2",
+        "blockerAllowed": false,
+        "factors": [
+          "repeat count",
+          "variance",
+          "citation evidence",
+          "domain",
+          "model and date coverage"
+        ],
+        "rule": "Sparse observations remain observed samples, not a visibility score or causal result."
+      },
+      "automationPermission": "propose",
+      "evaluator": {
+        "module": "ai-visibility-v2.mjs",
+        "function": "evaluateAiCitationGate",
+        "inputEvidence": [
+          "AI prompt observations",
+          "citation rows",
+          "competitor observations",
+          "model metadata"
+        ],
+        "outputStatuses": [
+          "pass",
+          "action_required",
+          "needs_data",
+          "manual_review",
+          "blocked",
+          "not_applicable"
+        ],
+        "notApplicableBehavior": "Return needs_data when an AI visibility claim lacks complete observation metadata."
+      },
+      "lastReviewedAt": "2026-07-14",
+      "reviewDueAt": "2027-01-14",
+      "owner": "AI visibility owner",
+      "status": "active",
+      "implementationStatus": "specified",
+      "specificationStatus": "active",
+      "evidenceAcceptance": "under_review",
+      "independentEvidenceAuthorized": false
+    },
+    {
+      "schemaVersion": "2.0",
+      "ruleId": "rule_offsite_no_auto_link_creation",
+      "title": "Offsite recommendations never create links automatically",
+      "version": "2.0.0",
+      "treeId": "authority_citation_tree_v2",
+      "branchId": "offsite_evidence",
+      "requirementIds": [
+        "REQ-P0-PERMISSIONS",
+        "REQ-P1-TREE-GATES"
+      ],
+      "evidenceClass": "official_guidance",
+      "sourceClaimIds": [
+        "claim_google_search_essentials",
+        "claim_bing_webmaster_guidelines",
+        "claim_react"
+      ],
+      "applicablePageTypes": [
+        "generic",
+        "saas_product",
+        "editorial_blog",
+        "ugc_detail",
+        "ecommerce",
+        "local_service",
+        "publisher_news"
+      ],
+      "applicabilityConditions": [
+        "Digital PR, citation, directory, partnership, outreach, or link opportunity is proposed"
+      ],
+      "contraindications": [
+        "No automated purchase, account creation, comment placement, cloud stack, or fabricated relationship"
+      ],
+      "requiredEvidence": [
+        "Source URL, editorial relevance, relationship rationale, contact ownership decision, risk review, and human approval"
+      ],
+      "severityModel": {
+        "maxPriority": "P2",
+        "blockerAllowed": false,
+        "factors": [
+          "editorial relevance",
+          "brand fit",
+          "risk",
+          "effort",
+          "human ownership"
+        ],
+        "rule": "The system may prepare a review brief but cannot create a link or claim one was obtained."
+      },
+      "automationPermission": "propose",
+      "evaluator": {
+        "module": "offsite-evidence.mjs",
+        "function": "evaluateOffsiteEvidenceGate",
+        "inputEvidence": [
+          "competitor evidence",
+          "backlink imports",
+          "brand policy",
+          "human owner decision"
+        ],
+        "outputStatuses": [
+          "pass",
+          "action_required",
+          "needs_data",
+          "manual_review",
+          "blocked",
+          "not_applicable"
+        ],
+        "notApplicableBehavior": "Return not_applicable when no offsite action is under consideration."
+      },
+      "lastReviewedAt": "2026-07-14",
+      "reviewDueAt": "2027-01-14",
+      "owner": "Authority owner",
+      "status": "active",
+      "implementationStatus": "specified",
+      "specificationStatus": "active",
+      "evidenceAcceptance": "under_review",
+      "independentEvidenceAuthorized": false
+    },
+    {
+      "schemaVersion": "2.0",
+      "ruleId": "rule_experiment_hypothesis_guardrail",
+      "title": "Every intervention requires a hypothesis and guardrails",
+      "version": "2.0.0",
+      "treeId": "experiment_outcome_tree_v2",
+      "branchId": "hypothesis_guardrail",
+      "requirementIds": [
+        "REQ-P2-EXPERIMENTS",
+        "REQ-P0-UX-GUARD"
+      ],
+      "evidenceClass": "research_supported_mechanism",
+      "sourceClaimIds": [
+        "claim_causal_impact",
+        "claim_google_page_experience",
+        "claim_react"
+      ],
+      "applicablePageTypes": [
+        "generic",
+        "saas_product",
+        "editorial_blog",
+        "ugc_detail",
+        "ecommerce",
+        "local_service",
+        "publisher_news"
+      ],
+      "applicabilityConditions": [
+        "A change is expected to affect search, user behavior, conversion, or AI visibility"
+      ],
+      "contraindications": [
+        "Routine protocol repair still records expected technical postconditions but need not claim growth"
+      ],
+      "requiredEvidence": [
+        "Hypothesis, treatment unit, primary metric, guardrail metrics, expected direction, decision rule, owner, and rollback trigger"
+      ],
+      "severityModel": {
+        "maxPriority": "P1",
+        "blockerAllowed": false,
+        "factors": [
+          "missing hypothesis",
+          "missing guardrail",
+          "change risk",
+          "business value"
+        ],
+        "rule": "Missing experiment design prevents causal claims and high-risk publish approval."
+      },
+      "automationPermission": "propose",
+      "evaluator": {
+        "module": "experiment-design.mjs",
+        "function": "evaluateHypothesisGuardrailGate",
+        "inputEvidence": [
+          "change proposal",
+          "experiment definition",
+          "UX baseline",
+          "business metrics"
+        ],
+        "outputStatuses": [
+          "pass",
+          "action_required",
+          "needs_data",
+          "manual_review",
+          "blocked",
+          "not_applicable"
+        ],
+        "notApplicableBehavior": "Return not_applicable for a no-growth-claim protocol fix while retaining technical verification."
+      },
+      "lastReviewedAt": "2026-07-14",
+      "reviewDueAt": "2027-01-14",
+      "owner": "Experiment owner",
+      "status": "active",
+      "implementationStatus": "specified",
+      "specificationStatus": "active",
+      "evidenceAcceptance": "under_review",
+      "independentEvidenceAuthorized": false
+    },
+    {
+      "schemaVersion": "2.0",
+      "ruleId": "rule_baseline_sample_uncertainty",
+      "title": "Low samples preserve statistical uncertainty",
+      "version": "2.0.0",
+      "treeId": "experiment_outcome_tree_v2",
+      "branchId": "baseline_sample",
+      "requirementIds": [
+        "REQ-P2-CTR-MODEL",
+        "REQ-P0-OUTCOME"
+      ],
+      "evidenceClass": "research_supported_mechanism",
+      "sourceClaimIds": [
+        "claim_unbiased_ltr",
+        "claim_causal_impact"
+      ],
+      "applicablePageTypes": [
+        "generic",
+        "saas_product",
+        "editorial_blog",
+        "ugc_detail",
+        "ecommerce",
+        "local_service",
+        "publisher_news"
+      ],
+      "applicabilityConditions": [
+        "Clicks, impressions, CTR, position, conversions, revenue, or AI observations are compared over time"
+      ],
+      "contraindications": [
+        "Blank values cannot be converted to zero and a single row cannot imply a stable trend"
+      ],
+      "requiredEvidence": [
+        "Pre and post windows, denominators, sample size, segmentation, missingness, interval method, and source"
+      ],
+      "severityModel": {
+        "maxPriority": "P2",
+        "blockerAllowed": false,
+        "factors": [
+          "sample size",
+          "interval width",
+          "missingness",
+          "segmentation",
+          "measurement stability"
+        ],
+        "rule": "Intervals crossing the neutral value produce statistically_uncertain."
+      },
+      "automationPermission": "propose",
+      "evaluator": {
+        "module": "outcome-validation-v2.mjs",
+        "function": "evaluateBaselineSampleGate",
+        "inputEvidence": [
+          "GSC time series",
+          "position tracking",
+          "conversion snapshots",
+          "AI observations",
+          "segment definitions"
+        ],
+        "outputStatuses": [
+          "pass",
+          "action_required",
+          "needs_data",
+          "manual_review",
+          "blocked",
+          "not_applicable"
+        ],
+        "notApplicableBehavior": "Return awaiting evidence when no follow-up window exists."
+      },
+      "lastReviewedAt": "2026-07-14",
+      "reviewDueAt": "2027-07-14",
+      "owner": "Measurement owner",
+      "status": "active",
+      "implementationStatus": "specified",
+      "specificationStatus": "active",
+      "evidenceAcceptance": "under_review",
+      "independentEvidenceAuthorized": false
+    },
+    {
+      "schemaVersion": "2.0",
+      "ruleId": "rule_control_counterfactual_required",
+      "title": "Causal labels require a credible control or counterfactual",
+      "version": "2.0.0",
+      "treeId": "experiment_outcome_tree_v2",
+      "branchId": "control_counterfactual",
+      "requirementIds": [
+        "REQ-P0-OUTCOME",
+        "REQ-P2-EXPERIMENTS"
+      ],
+      "evidenceClass": "research_supported_mechanism",
+      "sourceClaimIds": [
+        "claim_causal_impact"
+      ],
+      "applicablePageTypes": [
+        "generic",
+        "saas_product",
+        "editorial_blog",
+        "ugc_detail",
+        "ecommerce",
+        "local_service",
+        "publisher_news"
+      ],
+      "applicabilityConditions": [
+        "A task or report seeks likely or causal attribution beyond an observed change"
+      ],
+      "contraindications": [
+        "Controls exposed to the same intervention or structural break are invalid"
+      ],
+      "requiredEvidence": [
+        "Treatment definition, control URLs or query clusters, treatment contamination check, pre-period relationship, and counterfactual method"
+      ],
+      "severityModel": {
+        "maxPriority": "P1",
+        "blockerAllowed": false,
+        "factors": [
+          "control validity",
+          "pre-period fit",
+          "contamination",
+          "sample sufficiency"
+        ],
+        "rule": "No credible control keeps outcome status at observed_change or statistically_uncertain."
+      },
+      "automationPermission": "propose",
+      "evaluator": {
+        "module": "outcome-validation-v2.mjs",
+        "function": "evaluateControlGate",
+        "inputEvidence": [
+          "experiment definition",
+          "treatment log",
+          "control series",
+          "pre-period diagnostics"
+        ],
+        "outputStatuses": [
+          "pass",
+          "action_required",
+          "needs_data",
+          "manual_review",
+          "blocked",
+          "not_applicable"
+        ],
+        "notApplicableBehavior": "Return not_applicable only when the report explicitly makes no causal attribution."
+      },
+      "lastReviewedAt": "2026-07-14",
+      "reviewDueAt": "2027-07-14",
+      "owner": "Measurement owner",
+      "status": "active",
+      "implementationStatus": "specified",
+      "specificationStatus": "active",
+      "evidenceAcceptance": "under_review",
+      "independentEvidenceAuthorized": false
+    },
+    {
+      "schemaVersion": "2.0",
+      "ruleId": "rule_confounder_annotations",
+      "title": "Outcome windows record material confounders",
+      "version": "2.0.0",
+      "treeId": "experiment_outcome_tree_v2",
+      "branchId": "confounders",
+      "requirementIds": [
+        "REQ-P0-OUTCOME",
+        "REQ-P2-EXPERIMENTS"
+      ],
+      "evidenceClass": "research_supported_mechanism",
+      "sourceClaimIds": [
+        "claim_causal_impact",
+        "claim_temporal_ir"
+      ],
+      "applicablePageTypes": [
+        "generic",
+        "saas_product",
+        "editorial_blog",
+        "ugc_detail",
+        "ecommerce",
+        "local_service",
+        "publisher_news"
+      ],
+      "applicabilityConditions": [
+        "A time-window outcome review is generated"
+      ],
+      "contraindications": [
+        "Absence of an annotation is not proof that no confounder occurred"
+      ],
+      "requiredEvidence": [
+        "Release log, content changes, campaigns, seasonality label, outages, tracking changes, and public algorithm-update annotation where available"
+      ],
+      "severityModel": {
+        "maxPriority": "P2",
+        "blockerAllowed": false,
+        "factors": [
+          "concurrent changes",
+          "seasonality",
+          "measurement change",
+          "algorithm event",
+          "outage"
+        ],
+        "rule": "Material unresolved confounders downgrade attribution confidence."
+      },
+      "automationPermission": "propose",
+      "evaluator": {
+        "module": "outcome-validation-v2.mjs",
+        "function": "evaluateConfounderGate",
+        "inputEvidence": [
+          "change log",
+          "release annotations",
+          "campaign calendar",
+          "measurement config",
+          "time series"
+        ],
+        "outputStatuses": [
+          "pass",
+          "action_required",
+          "needs_data",
+          "manual_review",
+          "blocked",
+          "not_applicable"
+        ],
+        "notApplicableBehavior": "Return needs_data when required operational history is unavailable."
+      },
+      "lastReviewedAt": "2026-07-14",
+      "reviewDueAt": "2027-07-14",
+      "owner": "Measurement owner",
+      "status": "active",
+      "implementationStatus": "specified",
+      "specificationStatus": "active",
+      "evidenceAcceptance": "under_review",
+      "independentEvidenceAuthorized": false
+    },
+    {
+      "schemaVersion": "2.0",
+      "ruleId": "rule_outcome_label_hierarchy",
+      "title": "Observed and causal outcome labels are distinct",
+      "version": "2.0.0",
+      "treeId": "experiment_outcome_tree_v2",
+      "branchId": "observed_vs_causal",
+      "requirementIds": [
+        "REQ-P0-OUTCOME",
+        "REQ-P2-CTR-MODEL"
+      ],
+      "evidenceClass": "research_supported_mechanism",
+      "sourceClaimIds": [
+        "claim_causal_impact",
+        "claim_unbiased_ltr"
+      ],
+      "applicablePageTypes": [
+        "generic",
+        "saas_product",
+        "editorial_blog",
+        "ugc_detail",
+        "ecommerce",
+        "local_service",
+        "publisher_news"
+      ],
+      "applicabilityConditions": [
+        "Later technical, search, conversion, or AI evidence is reviewed after a change"
+      ],
+      "contraindications": [
+        "Task proof or a positive point delta alone cannot produce likely or causal improvement"
+      ],
+      "requiredEvidence": [
+        "Baseline, follow-up, interval, segment, controls when causal, model version, diagnostics, and guardrail result"
+      ],
+      "severityModel": {
+        "maxPriority": "P1",
+        "blockerAllowed": false,
+        "factors": [
+          "effect direction",
+          "interval",
+          "control",
+          "model diagnostics",
+          "guardrail",
+          "confounders"
+        ],
+        "rule": "Without an inferential model output is observed_change; interval crossing zero is statistically_uncertain; causal_estimate_with_control requires all causal gates."
+      },
+      "automationPermission": "propose",
+      "evaluator": {
+        "module": "outcome-validation-v2.mjs",
+        "function": "classifyOutcome",
+        "inputEvidence": [
+          "baseline and follow-up series",
+          "interval",
+          "control diagnostics",
+          "confounders",
+          "guardrails"
+        ],
+        "outputStatuses": [
+          "pass",
+          "action_required",
+          "needs_data",
+          "manual_review",
+          "blocked",
+          "not_applicable"
+        ],
+        "notApplicableBehavior": "Return awaiting_followup when no post-change evidence exists."
+      },
+      "lastReviewedAt": "2026-07-14",
+      "reviewDueAt": "2027-07-14",
+      "owner": "Measurement owner",
+      "status": "active",
+      "implementationStatus": "specified",
+      "specificationStatus": "active",
+      "evidenceAcceptance": "under_review",
+      "independentEvidenceAuthorized": false
+    },
+    {
+      "schemaVersion": "2.0",
+      "ruleId": "rule_rollback_learning_provenance",
+      "title": "Rollback and learned feedback retain provenance",
+      "version": "2.0.0",
+      "treeId": "experiment_outcome_tree_v2",
+      "branchId": "rollback_learning",
+      "requirementIds": [
+        "REQ-P0-CHANGE-STATE",
+        "REQ-P2-EXPERIMENTS"
+      ],
+      "evidenceClass": "research_supported_mechanism",
+      "sourceClaimIds": [
+        "claim_reflexion",
+        "claim_webarena"
+      ],
+      "applicablePageTypes": [
+        "generic",
+        "saas_product",
+        "editorial_blog",
+        "ugc_detail",
+        "ecommerce",
+        "local_service",
+        "publisher_news"
+      ],
+      "applicabilityConditions": [
+        "A change is applied, rejected, regressed, failed verification, or rolled back"
+      ],
+      "contraindications": [
+        "Unreviewed Agent reflection cannot override current rules or external evidence"
+      ],
+      "requiredEvidence": [
+        "Change ID, rule versions, before commit or artifact, rollback instructions, failure evidence, verifier output, reviewer decision, and expiry"
+      ],
+      "severityModel": {
+        "maxPriority": "P1",
+        "blockerAllowed": false,
+        "factors": [
+          "rollback availability",
+          "failure severity",
+          "provenance",
+          "rule version",
+          "review status"
+        ],
+        "rule": "Applied changes without rollback evidence cannot reach verified."
+      },
+      "automationPermission": "rollback",
+      "evaluator": {
+        "module": "rule-learning-ledger.mjs",
+        "function": "evaluateRollbackLearningGate",
+        "inputEvidence": [
+          "change proposal",
+          "rollback package",
+          "verifier runs",
+          "review decision",
+          "outcome snapshot"
+        ],
+        "outputStatuses": [
+          "pass",
+          "action_required",
+          "needs_data",
+          "manual_review",
+          "blocked",
+          "not_applicable"
+        ],
+        "notApplicableBehavior": "Return not_applicable before any mutation while still requiring a proposed rollback for apply approval."
+      },
+      "lastReviewedAt": "2026-07-14",
+      "reviewDueAt": "2027-07-14",
+      "owner": "Release owner",
+      "status": "active",
+      "implementationStatus": "specified",
+      "specificationStatus": "active",
+      "evidenceAcceptance": "under_review",
+      "independentEvidenceAuthorized": false
+    },
+    {
+      "schemaVersion": "2.0",
+      "ruleId": "rule_claim_ledger_completeness",
+      "title": "Material rules require bounded research claims",
+      "version": "2.0.0",
+      "treeId": "governance_research_tree_v2",
+      "branchId": "claim_ledger",
+      "requirementIds": [
+        "REQ-P0-CLAIM-LEDGER",
+        "REQ-P0-SCHEMAS"
+      ],
+      "evidenceClass": "official_guidance",
+      "sourceClaimIds": [
+        "claim_google_search_essentials",
+        "claim_bing_webmaster_guidelines",
+        "claim_toolformer"
+      ],
+      "applicablePageTypes": [
+        "generic",
+        "saas_product",
+        "editorial_blog",
+        "ugc_detail",
+        "ecommerce",
+        "local_service",
+        "publisher_news"
+      ],
+      "applicabilityConditions": [
+        "A claim is used by a rule, report, task, model, or Agent recommendation"
+      ],
+      "contraindications": [
+        "Homepage links, search-result URLs, unsourced summaries, and expired claims cannot drive active blockers"
+      ],
+      "requiredEvidence": [
+        "Claim ID, source, evidence class, statement, supports, does-not-support, applicability, limitations, mapping, owner, and review dates"
+      ],
+      "severityModel": {
+        "maxPriority": "P1",
+        "blockerAllowed": false,
+        "factors": [
+          "missing source",
+          "staleness",
+          "scope mismatch",
+          "rule impact"
+        ],
+        "rule": "Incomplete or stale claims disable dependent high-impact automation until review."
+      },
+      "automationPermission": "read",
+      "evaluator": {
+        "module": "research-registry.mjs",
+        "function": "evaluateClaimLedgerGate",
+        "inputEvidence": [
+          "research claim ledger",
+          "claim schema",
+          "reference date"
+        ],
+        "outputStatuses": [
+          "pass",
+          "action_required",
+          "needs_data",
+          "manual_review",
+          "blocked",
+          "not_applicable"
+        ],
+        "notApplicableBehavior": "No material rule may declare the ledger not applicable."
+      },
+      "lastReviewedAt": "2026-07-14",
+      "reviewDueAt": "2027-01-14",
+      "owner": "SEO research owner",
+      "status": "active",
+      "implementationStatus": "specified",
+      "specificationStatus": "active",
+      "evidenceAcceptance": "under_review",
+      "independentEvidenceAuthorized": false
+    },
+    {
+      "schemaVersion": "2.0",
+      "ruleId": "rule_registry_boundaries",
+      "title": "Rules declare evidence, scope, severity, and permission",
+      "version": "2.0.0",
+      "treeId": "governance_research_tree_v2",
+      "branchId": "rule_registry",
+      "requirementIds": [
+        "REQ-P0-RULE-LEDGER",
+        "REQ-P0-HEURISTICS",
+        "REQ-P0-PRIORITY"
+      ],
+      "evidenceClass": "official_guidance",
+      "sourceClaimIds": [
+        "claim_google_people_first",
+        "claim_google_search_essentials",
+        "claim_google_crawl_budget"
+      ],
+      "applicablePageTypes": [
+        "generic",
+        "saas_product",
+        "editorial_blog",
+        "ugc_detail",
+        "ecommerce",
+        "local_service",
+        "publisher_news"
+      ],
+      "applicabilityConditions": [
+        "Any evaluator produces a gate, score, priority, task, recommendation, or automation permission"
+      ],
+      "contraindications": [
+        "A hard-coded threshold without evidence class and applicability cannot be active"
+      ],
+      "requiredEvidence": [
+        "Rule ID, version, claim references, page types, conditions, contraindications, required evidence, severity model, evaluator, permission, owner, and review dates"
+      ],
+      "severityModel": {
+        "maxPriority": "P1",
+        "blockerAllowed": false,
+        "factors": [
+          "missing field",
+          "rule impact",
+          "staleness",
+          "permission"
+        ],
+        "rule": "Heuristics are capped at P2 and vendor-only rules become experiment hypotheses."
+      },
+      "automationPermission": "read",
+      "evaluator": {
+        "module": "research-registry.mjs",
+        "function": "evaluateRuleRegistryGate",
+        "inputEvidence": [
+          "rule registry",
+          "rule schema",
+          "claim ledger",
+          "tree definitions"
+        ],
+        "outputStatuses": [
+          "pass",
+          "action_required",
+          "needs_data",
+          "manual_review",
+          "blocked",
+          "not_applicable"
+        ],
+        "notApplicableBehavior": "No active evaluator may declare rule governance not applicable."
+      },
+      "lastReviewedAt": "2026-07-14",
+      "reviewDueAt": "2027-01-14",
+      "owner": "SEO research owner",
+      "status": "active",
+      "implementationStatus": "specified",
+      "specificationStatus": "active",
+      "evidenceAcceptance": "under_review",
+      "independentEvidenceAuthorized": false
+    },
+    {
+      "schemaVersion": "2.0",
+      "ruleId": "rule_agent_permission_ladder",
+      "title": "Agent mutation and publish permissions are separately approved",
+      "version": "2.0.0",
+      "treeId": "governance_research_tree_v2",
+      "branchId": "permissions_approval",
+      "requirementIds": [
+        "REQ-P0-PERMISSIONS",
+        "REQ-P0-UX-GUARD"
+      ],
+      "evidenceClass": "research_supported_mechanism",
+      "sourceClaimIds": [
+        "claim_react",
+        "claim_webarena",
+        "claim_airops_pattern"
+      ],
+      "applicablePageTypes": [
+        "generic",
+        "saas_product",
+        "editorial_blog",
+        "ugc_detail",
+        "ecommerce",
+        "local_service",
+        "publisher_news"
+      ],
+      "applicabilityConditions": [
+        "An Agent reads, proposes, previews, writes, publishes, or rolls back a change"
+      ],
+      "contraindications": [
+        "Analysis approval cannot be reused as apply approval; apply approval cannot be reused as publish approval"
+      ],
+      "requiredEvidence": [
+        "Requested permission, actor, scope, change ID, approval ID, approval timestamp, UX Guard state when visible, and postcondition"
+      ],
+      "severityModel": {
+        "maxPriority": "P1",
+        "blockerAllowed": true,
+        "factors": [
+          "permission level",
+          "missing approval",
+          "visible change",
+          "external effect",
+          "rollback readiness"
+        ],
+        "rule": "This is a release blocker rather than an SEO P0: read, propose, and patch_preview may run automatically; apply_local and publish_external require separate explicit approvals."
+      },
+      "automationPermission": "read",
+      "evaluator": {
+        "module": "agent-permissions.mjs",
+        "function": "evaluatePermissionGate",
+        "inputEvidence": [
+          "change proposal",
+          "permission request",
+          "approval ledger",
+          "UX Guard run",
+          "publish target"
+        ],
+        "outputStatuses": [
+          "pass",
+          "action_required",
+          "needs_data",
+          "manual_review",
+          "blocked",
+          "not_applicable"
+        ],
+        "notApplicableBehavior": "Return not_applicable only when no Agent action is requested."
+      },
+      "lastReviewedAt": "2026-07-14",
+      "reviewDueAt": "2026-10-14",
+      "owner": "Agent governance owner",
+      "status": "active",
+      "implementationStatus": "specified",
+      "specificationStatus": "active",
+      "evidenceAcceptance": "under_review",
+      "independentEvidenceAuthorized": false
+    },
+    {
+      "schemaVersion": "2.0",
+      "ruleId": "rule_change_state_and_rollback",
+      "title": "Change states cannot skip preview, guard, approval, or after-validation",
+      "version": "2.0.0",
+      "treeId": "governance_research_tree_v2",
+      "branchId": "diff_rollback",
+      "requirementIds": [
+        "REQ-P0-CHANGE-STATE",
+        "REQ-P0-UX-EVIDENCE"
+      ],
+      "evidenceClass": "research_supported_mechanism",
+      "sourceClaimIds": [
+        "claim_webarena",
+        "claim_webvoyager",
+        "claim_otto_pattern"
+      ],
+      "applicablePageTypes": [
+        "generic",
+        "saas_product",
+        "editorial_blog",
+        "ugc_detail",
+        "ecommerce",
+        "local_service",
+        "publisher_news"
+      ],
+      "applicabilityConditions": [
+        "A change proposal advances beyond read-only recommendation"
+      ],
+      "contraindications": [
+        "Rejected and rolled-back terminal paths do not imply verified outcomes"
+      ],
+      "requiredEvidence": [
+        "Change class, allowNewPages decision, before evidence, patch diff, guard result, apply approval, apply result, after evidence, and rollback package"
+      ],
+      "severityModel": {
+        "maxPriority": "P1",
+        "blockerAllowed": true,
+        "factors": [
+          "skipped state",
+          "visible risk",
+          "external mutation",
+          "after-validation",
+          "rollback"
+        ],
+        "rule": "This is a release blocker rather than an SEO P0: the valid happy path is draft to previewed to guard_passed to approved_apply to applied to verified; rejection and rollback remain explicit."
+      },
+      "automationPermission": "patch_preview",
+      "evaluator": {
+        "module": "change-governance.mjs",
+        "function": "evaluateChangeStateGate",
+        "inputEvidence": [
+          "change proposal",
+          "diff",
+          "UX Guard run",
+          "approval ledger",
+          "apply log",
+          "after-validation",
+          "rollback package"
+        ],
+        "outputStatuses": [
+          "pass",
+          "action_required",
+          "needs_data",
+          "manual_review",
+          "blocked",
+          "not_applicable"
+        ],
+        "notApplicableBehavior": "Return not_applicable for read-only diagnosis with no patch preview."
+      },
+      "lastReviewedAt": "2026-07-14",
+      "reviewDueAt": "2026-10-14",
+      "owner": "Release owner",
+      "status": "active",
+      "implementationStatus": "specified",
+      "specificationStatus": "active",
+      "evidenceAcceptance": "under_review",
+      "independentEvidenceAuthorized": false
+    },
+    {
+      "schemaVersion": "2.0",
+      "ruleId": "rule_verifier_manifest_integrity",
+      "title": "Verifier registry has one manifest and dependency graph",
+      "version": "2.0.0",
+      "treeId": "governance_research_tree_v2",
+      "branchId": "verifier_integrity",
+      "requirementIds": [
+        "REQ-P0-VERIFIER",
+        "REQ-P0-PRD-VERIFY"
+      ],
+      "evidenceClass": "research_supported_mechanism",
+      "sourceClaimIds": [
+        "claim_toolformer",
+        "claim_webarena"
+      ],
+      "applicablePageTypes": [
+        "generic",
+        "saas_product",
+        "editorial_blog",
+        "ugc_detail",
+        "ecommerce",
+        "local_service",
+        "publisher_news"
+      ],
+      "applicabilityConditions": [
+        "A verifier suite, run record, or release claim is produced"
+      ],
+      "contraindications": [
+        "A PRD completion mark or stale run record is not a current verifier result"
+      ],
+      "requiredEvidence": [
+        "Manifest entry, disk file, declared dependencies, suite membership, independent process result, timestamp, exit code, and output hash"
+      ],
+      "severityModel": {
+        "maxPriority": "P1",
+        "blockerAllowed": true,
+        "factors": [
+          "missing verifier",
+          "dependency failure",
+          "suite drift",
+          "false pass",
+          "release scope"
+        ],
+        "rule": "This is a release blocker rather than an SEO P0: release requires all in-scope verifier files to run independently and the meta-verifier to detect injected drift."
+      },
+      "automationPermission": "read",
+      "evaluator": {
+        "module": "verifier-manifest.mjs",
+        "function": "evaluateVerifierIntegrityGate",
+        "inputEvidence": [
+          "verifier manifest",
+          "filesystem inventory",
+          "dependency graph",
+          "suite registry",
+          "run records"
+        ],
+        "outputStatuses": [
+          "pass",
+          "action_required",
+          "needs_data",
+          "manual_review",
+          "blocked",
+          "not_applicable"
+        ],
+        "notApplicableBehavior": "Verifier integrity is always applicable to release claims."
+      },
+      "lastReviewedAt": "2026-07-14",
+      "reviewDueAt": "2027-07-14",
+      "owner": "Engineering test owner",
+      "status": "active",
+      "implementationStatus": "specified",
+      "specificationStatus": "active",
+      "evidenceAcceptance": "under_review",
+      "independentEvidenceAuthorized": false
+    },
+    {
+      "schemaVersion": "2.0",
+      "ruleId": "rule_proof_acceptance_layers",
+      "title": "Traceable proof, technical verification, outcomes, and acceptance are separate",
+      "version": "2.0.0",
+      "treeId": "governance_research_tree_v2",
+      "branchId": "proof_acceptance",
+      "requirementIds": [
+        "REQ-P0-SIX-TREES",
+        "REQ-P1-REPORT-A11Y"
+      ],
+      "evidenceClass": "research_supported_mechanism",
+      "sourceClaimIds": [
+        "claim_webarena",
+        "claim_semrush_pattern",
+        "claim_google_search_essentials"
+      ],
+      "applicablePageTypes": [
+        "generic",
+        "saas_product",
+        "editorial_blog",
+        "ugc_detail",
+        "ecommerce",
+        "local_service",
+        "publisher_news"
+      ],
+      "applicabilityConditions": [
+        "A task, alert, change, report, or outcome is marked done, verified, accepted, improved, or causal"
+      ],
+      "contraindications": [
+        "A URL, screenshot, run ID, task status, or readiness snapshot alone proves only what that artifact directly contains"
+      ],
+      "requiredEvidence": [
+        "Traceable artifact, technical postcondition, reviewer decision, later outcome evidence when claimed, and source-specific boundary"
+      ],
+      "severityModel": {
+        "maxPriority": "P1",
+        "blockerAllowed": false,
+        "factors": [
+          "proof traceability",
+          "postcondition",
+          "review state",
+          "outcome state",
+          "external boundary"
+        ],
+        "rule": "Reports name each layer and never upgrade one into another."
+      },
+      "automationPermission": "propose",
+      "evaluator": {
+        "module": "proof-policy-v2.mjs",
+        "function": "evaluateProofAcceptanceGate",
+        "inputEvidence": [
+          "task proof",
+          "change log",
+          "verifier run",
+          "review decision",
+          "outcome snapshot"
+        ],
+        "outputStatuses": [
+          "pass",
+          "action_required",
+          "needs_data",
+          "manual_review",
+          "blocked",
+          "not_applicable"
+        ],
+        "notApplicableBehavior": "Return not_applicable only when no completion or outcome claim is present."
+      },
+      "lastReviewedAt": "2026-07-14",
+      "reviewDueAt": "2026-10-14",
+      "owner": "Proof policy owner",
+      "status": "active",
+      "implementationStatus": "specified",
+      "specificationStatus": "active",
+      "evidenceAcceptance": "under_review",
+      "independentEvidenceAuthorized": false
+    },
+    {
+      "schemaVersion": "2.0",
+      "ruleId": "rule_vendor_okf_governance_experiment",
+      "title": "Test OKF-inspired evidence governance without search claims",
+      "version": "2.0.0",
+      "treeId": "governance_research_tree_v2",
+      "branchId": "claim_ledger",
+      "requirementIds": [
+        "REQ-P0-CLAIM-LEDGER",
+        "REQ-P0-RULE-LEDGER"
+      ],
+      "evidenceClass": "experiment_hypothesis",
+      "sourceClaimIds": [
+        "claim_okf_v02_governance"
+      ],
+      "applicablePageTypes": [
+        "generic",
+        "saas_product",
+        "editorial_blog",
+        "ugc_detail",
+        "ecommerce",
+        "local_service",
+        "publisher_news"
+      ],
+      "applicabilityConditions": [
+        "artifactRole is evidence_claim or computed_evidence, and evidence users compare claim-level provenance, generation and verification separation, lifecycle review, and computation receipts with the current ledger workflow"
+      ],
+      "contraindications": [
+        "OKF adoption cannot be presented as Google Search guidance, a ranking or citation signal, an identity or truth proof, or a required external format"
+      ],
+      "requiredEvidence": [
+        "Versioned workflow fixture, source and locator retention, regenerated-content review invalidation, lifecycle behavior, receipt verification, usability result, and explicit no-ranking/no-causality boundary"
+      ],
+      "severityModel": {
+        "maxPriority": "P2",
+        "blockerAllowed": false,
+        "factors": [
+          "provenance completeness",
+          "review invalidation",
+          "lifecycle clarity",
+          "receipt consistency",
+          "user comprehension"
+        ],
+        "rule": "The project pattern may improve local evidence governance only after evaluation; it cannot create an SEO blocker or outcome claim."
+      },
+      "automationPermission": "propose",
+      "evaluator": {
+        "module": "product-experiments.mjs",
+        "function": "evaluateOkfGovernanceExperiment",
+        "inputEvidence": [
+          "claim fixtures",
+          "generation and verification records",
+          "lifecycle fixtures",
+          "computation receipts",
+          "user study"
+        ],
+        "outputStatuses": [
+          "pass",
+          "action_required",
+          "needs_data",
+          "manual_review",
+          "blocked",
+          "not_applicable"
+        ],
+        "notApplicableBehavior": "Return not_applicable for ordinary target-site pages and outside local evidence-governance experimentation; this rule evaluates evidence artifacts, not webpage SEO eligibility."
+      },
+      "lastReviewedAt": "2026-07-30",
+      "reviewDueAt": "2026-10-30",
+      "owner": "SEO research owner",
+      "status": "active",
+      "implementationStatus": "specified",
+      "specificationStatus": "active",
+      "evidenceAcceptance": "under_review",
+      "independentEvidenceAuthorized": false
+    },
+    {
+      "schemaVersion": "2.0",
+      "ruleId": "rule_vendor_seoprocheck_pattern_experiment",
+      "title": "Test bounded SEO ProCheck-inspired audit mechanisms",
+      "version": "2.0.0",
+      "treeId": "governance_research_tree_v2",
+      "branchId": "proof_acceptance",
+      "requirementIds": [
+        "REQ-P0-CLAIM-LEDGER",
+        "REQ-P1-DUPLICATES",
+        "REQ-P1-TREE-GATES"
+      ],
+      "evidenceClass": "experiment_hypothesis",
+      "sourceClaimIds": [
+        "claim_seoprocheck_pattern"
+      ],
+      "applicablePageTypes": [
+        "generic",
+        "saas_product",
+        "editorial_blog",
+        "ugc_detail",
+        "ecommerce",
+        "local_service",
+        "publisher_news"
+      ],
+      "applicabilityConditions": [
+        "Local fixtures compare corpus-aware content analysis, evidence-source separation, internal-link source locators, and deterministic audit output with current behavior"
+      ],
+      "contraindications": [
+        "Fixed thresholds, grades, llms.txt or Schema citation promises, causal decay diagnoses, destructive automation, unlicensed browser code, and vendor outcome claims are excluded"
+      ],
+      "requiredEvidence": [
+        "Golden corpus fixtures, page-type extension label, field/lab source fixtures, source-locator fixture, robots/log fixture, selftest result, UX approval boundary, and outcome-language check"
+      ],
+      "severityModel": {
+        "maxPriority": "P2",
+        "blockerAllowed": false,
+        "factors": [
+          "false positive rate",
+          "unknown preservation",
+          "source clarity",
+          "review usefulness",
+          "UX safety"
+        ],
+        "rule": "Only locally validated mechanisms may be retained; the vendor pattern itself cannot create a blocker, mutation, or SEO outcome claim."
+      },
+      "automationPermission": "propose",
+      "evaluator": {
+        "module": "product-experiments.mjs",
+        "function": "evaluateSeoProCheckPatternExperiment",
+        "inputEvidence": [
+          "content corpus fixtures",
+          "performance source fixtures",
+          "internal-link fixtures",
+          "robots and log fixtures",
+          "verification output"
+        ],
+        "outputStatuses": [
+          "pass",
+          "action_required",
+          "needs_data",
+          "manual_review",
+          "blocked",
+          "not_applicable"
+        ],
+        "notApplicableBehavior": "Return not_applicable outside product-pattern evaluation."
+      },
+      "lastReviewedAt": "2026-07-30",
+      "reviewDueAt": "2026-10-30",
+      "owner": "Product research owner",
+      "status": "active",
+      "implementationStatus": "specified",
+      "specificationStatus": "active",
+      "evidenceAcceptance": "under_review",
+      "independentEvidenceAuthorized": false
+    },
+    {
+      "schemaVersion": "2.0",
+      "ruleId": "rule_vendor_semrush_orchestration_experiment",
+      "title": "Test cross-module action orchestration as a product hypothesis",
+      "version": "2.0.0",
+      "treeId": "governance_research_tree_v2",
+      "branchId": "proof_acceptance",
+      "requirementIds": [
+        "REQ-P0-CLAIM-LEDGER",
+        "REQ-P1-REPORT-A11Y"
+      ],
+      "evidenceClass": "experiment_hypothesis",
+      "sourceClaimIds": [
+        "claim_semrush_pattern"
+      ],
+      "applicablePageTypes": [
+        "generic",
+        "saas_product",
+        "editorial_blog",
+        "ugc_detail",
+        "ecommerce",
+        "local_service",
+        "publisher_news"
+      ],
+      "applicabilityConditions": [
+        "Workbench workflow UX is compared in a controlled usability evaluation"
+      ],
+      "contraindications": [
+        "No vendor score or claimed outcome may be treated as SEO truth"
+      ],
+      "requiredEvidence": [
+        "Prototype variant, user task, completion rate, error rate, accessibility observation, and human feedback"
+      ],
+      "severityModel": {
+        "maxPriority": "P2",
+        "blockerAllowed": false,
+        "factors": [
+          "user completion",
+          "evidence comprehension",
+          "error rate"
+        ],
+        "rule": "The product pattern may be adopted only after local usability evidence."
+      },
+      "automationPermission": "propose",
+      "evaluator": {
+        "module": "product-experiments.mjs",
+        "function": "evaluateWorkflowOrchestrationExperiment",
+        "inputEvidence": [
+          "usability study",
+          "workflow variant",
+          "task trace"
+        ],
+        "outputStatuses": [
+          "pass",
+          "action_required",
+          "needs_data",
+          "manual_review",
+          "blocked",
+          "not_applicable"
+        ],
+        "notApplicableBehavior": "Return not_applicable outside product UX experimentation."
+      },
+      "lastReviewedAt": "2026-07-14",
+      "reviewDueAt": "2026-10-14",
+      "owner": "Product research owner",
+      "status": "active",
+      "implementationStatus": "specified",
+      "specificationStatus": "active",
+      "evidenceAcceptance": "under_review",
+      "independentEvidenceAuthorized": false
+    },
+    {
+      "schemaVersion": "2.0",
+      "ruleId": "rule_vendor_ahrefs_multi_intent_experiment",
+      "title": "Test multi-intent and topic-gap presentation",
+      "version": "2.0.0",
+      "treeId": "demand_relevance_tree_v2",
+      "branchId": "multi_intent",
+      "requirementIds": [
+        "REQ-P0-CLAIM-LEDGER",
+        "REQ-P0-SIX-TREES"
+      ],
+      "evidenceClass": "experiment_hypothesis",
+      "sourceClaimIds": [
+        "claim_ahrefs_pattern"
+      ],
+      "applicablePageTypes": [
+        "generic",
+        "saas_product",
+        "editorial_blog",
+        "ugc_detail",
+        "ecommerce",
+        "local_service",
+        "publisher_news"
+      ],
+      "applicabilityConditions": [
+        "A multi-intent UI is compared against the current single-intent presentation"
+      ],
+      "contraindications": [
+        "Vendor output is not a gold label"
+      ],
+      "requiredEvidence": [
+        "Query fixture, imported SERP evidence, expert annotation, user decision accuracy, and disagreement record"
+      ],
+      "severityModel": {
+        "maxPriority": "P2",
+        "blockerAllowed": false,
+        "factors": [
+          "decision accuracy",
+          "uncertainty comprehension",
+          "expert disagreement"
+        ],
+        "rule": "Adopt only if local evaluation improves decisions without false certainty."
+      },
+      "automationPermission": "propose",
+      "evaluator": {
+        "module": "product-experiments.mjs",
+        "function": "evaluateMultiIntentExperiment",
+        "inputEvidence": [
+          "query fixtures",
+          "SERP imports",
+          "expert labels",
+          "user study"
+        ],
+        "outputStatuses": [
+          "pass",
+          "action_required",
+          "needs_data",
+          "manual_review",
+          "blocked",
+          "not_applicable"
+        ],
+        "notApplicableBehavior": "Return not_applicable outside product UX experimentation."
+      },
+      "lastReviewedAt": "2026-07-14",
+      "reviewDueAt": "2026-10-14",
+      "owner": "Product research owner",
+      "status": "active",
+      "implementationStatus": "specified",
+      "specificationStatus": "active",
+      "evidenceAcceptance": "under_review",
+      "independentEvidenceAuthorized": false
+    },
+    {
+      "schemaVersion": "2.0",
+      "ruleId": "rule_vendor_surfer_editor_experiment",
+      "title": "Test evidence-aware editing without content-score truth",
+      "version": "2.0.0",
+      "treeId": "demand_relevance_tree_v2",
+      "branchId": "topic_coverage",
+      "requirementIds": [
+        "REQ-P0-CLAIM-LEDGER",
+        "REQ-P0-HEURISTICS"
+      ],
+      "evidenceClass": "experiment_hypothesis",
+      "sourceClaimIds": [
+        "claim_surfer_pattern"
+      ],
+      "applicablePageTypes": [
+        "generic",
+        "saas_product",
+        "editorial_blog",
+        "ugc_detail",
+        "ecommerce",
+        "local_service",
+        "publisher_news"
+      ],
+      "applicabilityConditions": [
+        "A content editor prototype is tested with page-type evidence and no ranking-score label"
+      ],
+      "contraindications": [
+        "No forced term insertion, competitor-average word target, or proprietary-score mimicry"
+      ],
+      "requiredEvidence": [
+        "Before and after content quality rubric, repetition check, user task completion, and expert review"
+      ],
+      "severityModel": {
+        "maxPriority": "P2",
+        "blockerAllowed": false,
+        "factors": [
+          "intent completion",
+          "repetition",
+          "expert quality",
+          "editing time"
+        ],
+        "rule": "The experiment tests workflow usefulness, not ranking impact."
+      },
+      "automationPermission": "propose",
+      "evaluator": {
+        "module": "product-experiments.mjs",
+        "function": "evaluateEvidenceEditorExperiment",
+        "inputEvidence": [
+          "editor prototype",
+          "content fixtures",
+          "expert review",
+          "user study"
+        ],
+        "outputStatuses": [
+          "pass",
+          "action_required",
+          "needs_data",
+          "manual_review",
+          "blocked",
+          "not_applicable"
+        ],
+        "notApplicableBehavior": "Return not_applicable outside product UX experimentation."
+      },
+      "lastReviewedAt": "2026-07-14",
+      "reviewDueAt": "2026-10-14",
+      "owner": "Product research owner",
+      "status": "active",
+      "implementationStatus": "specified",
+      "specificationStatus": "active",
+      "evidenceAcceptance": "under_review",
+      "independentEvidenceAuthorized": false
+    },
+    {
+      "schemaVersion": "2.0",
+      "ruleId": "rule_vendor_clearscope_monitoring_experiment",
+      "title": "Test post-publish monitoring workflow",
+      "version": "2.0.0",
+      "treeId": "experiment_outcome_tree_v2",
+      "branchId": "rollback_learning",
+      "requirementIds": [
+        "REQ-P0-CLAIM-LEDGER",
+        "REQ-P0-OUTCOME"
+      ],
+      "evidenceClass": "experiment_hypothesis",
+      "sourceClaimIds": [
+        "claim_clearscope_pattern"
+      ],
+      "applicablePageTypes": [
+        "generic",
+        "saas_product",
+        "editorial_blog",
+        "ugc_detail",
+        "ecommerce",
+        "local_service",
+        "publisher_news"
+      ],
+      "applicabilityConditions": [
+        "Users compare one-time recommendations with a monitored lifecycle workflow"
+      ],
+      "contraindications": [
+        "Vendor grades cannot become outcome evidence"
+      ],
+      "requiredEvidence": [
+        "Published change record, scheduled observation, user response time, false-alert rate, and outcome-state accuracy"
+      ],
+      "severityModel": {
+        "maxPriority": "P2",
+        "blockerAllowed": false,
+        "factors": [
+          "follow-up completion",
+          "false alerts",
+          "outcome-label accuracy"
+        ],
+        "rule": "Adoption depends on local workflow value, not vendor case studies."
+      },
+      "automationPermission": "propose",
+      "evaluator": {
+        "module": "product-experiments.mjs",
+        "function": "evaluateMonitoringWorkflowExperiment",
+        "inputEvidence": [
+          "workflow variants",
+          "scheduled runs",
+          "task traces",
+          "user study"
+        ],
+        "outputStatuses": [
+          "pass",
+          "action_required",
+          "needs_data",
+          "manual_review",
+          "blocked",
+          "not_applicable"
+        ],
+        "notApplicableBehavior": "Return not_applicable outside product UX experimentation."
+      },
+      "lastReviewedAt": "2026-07-14",
+      "reviewDueAt": "2026-10-14",
+      "owner": "Product research owner",
+      "status": "active",
+      "implementationStatus": "specified",
+      "specificationStatus": "active",
+      "evidenceAcceptance": "under_review",
+      "independentEvidenceAuthorized": false
+    },
+    {
+      "schemaVersion": "2.0",
+      "ruleId": "rule_vendor_marketmuse_difficulty_experiment",
+      "title": "Test site-specific difficulty presentation",
+      "version": "2.0.0",
+      "treeId": "demand_relevance_tree_v2",
+      "branchId": "personalized_difficulty",
+      "requirementIds": [
+        "REQ-P0-CLAIM-LEDGER",
+        "REQ-P2-CTR-MODEL"
+      ],
+      "evidenceClass": "experiment_hypothesis",
+      "sourceClaimIds": [
+        "claim_marketmuse_pattern"
+      ],
+      "applicablePageTypes": [
+        "generic",
+        "saas_product",
+        "editorial_blog",
+        "ugc_detail",
+        "ecommerce",
+        "local_service",
+        "publisher_news"
+      ],
+      "applicabilityConditions": [
+        "Generic vendor KD and locally calibrated difficulty are compared"
+      ],
+      "contraindications": [
+        "No proprietary vendor value is treated as the target label"
+      ],
+      "requiredEvidence": [
+        "Feature definitions, holdout period, calibration error, decision usefulness, and interval comprehension"
+      ],
+      "severityModel": {
+        "maxPriority": "P2",
+        "blockerAllowed": false,
+        "factors": [
+          "calibration",
+          "decision quality",
+          "uncertainty comprehension"
+        ],
+        "rule": "The experiment may justify product presentation, not universal ranking probability."
+      },
+      "automationPermission": "propose",
+      "evaluator": {
+        "module": "product-experiments.mjs",
+        "function": "evaluatePersonalizedDifficultyExperiment",
+        "inputEvidence": [
+          "calibrated model",
+          "generic baseline",
+          "holdout outcomes",
+          "user study"
+        ],
+        "outputStatuses": [
+          "pass",
+          "action_required",
+          "needs_data",
+          "manual_review",
+          "blocked",
+          "not_applicable"
+        ],
+        "notApplicableBehavior": "Return not_applicable outside product and model evaluation."
+      },
+      "lastReviewedAt": "2026-07-14",
+      "reviewDueAt": "2026-10-14",
+      "owner": "Product research owner",
+      "status": "active",
+      "implementationStatus": "specified",
+      "specificationStatus": "active",
+      "evidenceAcceptance": "under_review",
+      "independentEvidenceAuthorized": false
+    },
+    {
+      "schemaVersion": "2.0",
+      "ruleId": "rule_vendor_airops_review_experiment",
+      "title": "Test expert-reviewed workflow automation",
+      "version": "2.0.0",
+      "treeId": "governance_research_tree_v2",
+      "branchId": "permissions_approval",
+      "requirementIds": [
+        "REQ-P0-CLAIM-LEDGER",
+        "REQ-P0-PERMISSIONS"
+      ],
+      "evidenceClass": "experiment_hypothesis",
+      "sourceClaimIds": [
+        "claim_airops_pattern"
+      ],
+      "applicablePageTypes": [
+        "generic",
+        "saas_product",
+        "editorial_blog",
+        "ugc_detail",
+        "ecommerce",
+        "local_service",
+        "publisher_news"
+      ],
+      "applicabilityConditions": [
+        "A bounded automated workflow with expert review is compared with manual execution"
+      ],
+      "contraindications": [
+        "No unreviewed mass publishing or automatic external action"
+      ],
+      "requiredEvidence": [
+        "Workflow definition, permission trace, reviewer corrections, time saved, error rate, and rejected actions"
+      ],
+      "severityModel": {
+        "maxPriority": "P2",
+        "blockerAllowed": false,
+        "factors": [
+          "error rate",
+          "review burden",
+          "time saved",
+          "permission compliance"
+        ],
+        "rule": "The product pattern is accepted only if review catches errors and permission gates remain intact."
+      },
+      "automationPermission": "propose",
+      "evaluator": {
+        "module": "product-experiments.mjs",
+        "function": "evaluateReviewedAutomationExperiment",
+        "inputEvidence": [
+          "workflow traces",
+          "review corrections",
+          "permission logs",
+          "time study"
+        ],
+        "outputStatuses": [
+          "pass",
+          "action_required",
+          "needs_data",
+          "manual_review",
+          "blocked",
+          "not_applicable"
+        ],
+        "notApplicableBehavior": "Return not_applicable outside product workflow experimentation."
+      },
+      "lastReviewedAt": "2026-07-14",
+      "reviewDueAt": "2026-10-14",
+      "owner": "Product research owner",
+      "status": "active",
+      "implementationStatus": "specified",
+      "specificationStatus": "active",
+      "evidenceAcceptance": "under_review",
+      "independentEvidenceAuthorized": false
+    },
+    {
+      "schemaVersion": "2.0",
+      "ruleId": "rule_vendor_otto_approval_experiment",
+      "title": "Test approval-mode patch delivery without aggressive deployment",
+      "version": "2.0.0",
+      "treeId": "governance_research_tree_v2",
+      "branchId": "diff_rollback",
+      "requirementIds": [
+        "REQ-P0-CLAIM-LEDGER",
+        "REQ-P0-CHANGE-STATE"
+      ],
+      "evidenceClass": "experiment_hypothesis",
+      "sourceClaimIds": [
+        "claim_otto_pattern"
+      ],
+      "applicablePageTypes": [
+        "generic",
+        "saas_product",
+        "editorial_blog",
+        "ugc_detail",
+        "ecommerce",
+        "local_service",
+        "publisher_news"
+      ],
+      "applicabilityConditions": [
+        "Preview, approval, apply, publish, and rollback product flows are usability-tested"
+      ],
+      "contraindications": [
+        "No automatic link creation, instant-indexing claim, or publish without independent approval"
+      ],
+      "requiredEvidence": [
+        "Patch preview, approval separation, UX Guard result, rollback success, user error rate, and audit trace"
+      ],
+      "severityModel": {
+        "maxPriority": "P2",
+        "blockerAllowed": false,
+        "factors": [
+          "approval comprehension",
+          "rollback success",
+          "error rate",
+          "audit completeness"
+        ],
+        "rule": "Only approval-mode interaction patterns are candidates; vendor deployment claims are excluded."
+      },
+      "automationPermission": "propose",
+      "evaluator": {
+        "module": "product-experiments.mjs",
+        "function": "evaluateApprovalModeExperiment",
+        "inputEvidence": [
+          "change fixtures",
+          "approval traces",
+          "rollback runs",
+          "user study"
+        ],
+        "outputStatuses": [
+          "pass",
+          "action_required",
+          "needs_data",
+          "manual_review",
+          "blocked",
+          "not_applicable"
+        ],
+        "notApplicableBehavior": "Return not_applicable outside product workflow experimentation."
+      },
+      "lastReviewedAt": "2026-07-14",
+      "reviewDueAt": "2026-10-14",
+      "owner": "Product research owner",
+      "status": "active",
+      "implementationStatus": "specified",
+      "specificationStatus": "active",
+      "evidenceAcceptance": "under_review",
+      "independentEvidenceAuthorized": false
+    }
+  ]
+}

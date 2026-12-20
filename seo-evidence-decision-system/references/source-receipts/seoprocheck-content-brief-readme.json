@@ -1,0 +1,11 @@
+{
+  "schemaVersion": "1.0",
+  "sourceId": "seoprocheck_content_brief_readme",
+  "url": "https://github.com/seoprocheck/content-brief-builder/blob/356d9cae0280b659b0c326b9c3ae913909e5dbf4/README.md",
+  "revision": "356d9cae0280b659b0c326b9c3ae913909e5dbf4",
+  "accessedAt": "2026-07-30",
+  "observedBodySha256": "adbc6fe3df46f43815d5dde5c172175ef4881db99516caa4721144dde11d708f",
+  "redistribution": "remote_body_not_bundled",
+  "supports": "Research observation of cross-page coverage comparison, shared topics, candidate gaps, source disclosure, and fixture-based CLI verification.",
+  "doesNotSupport": "SERP truth, automatic page creation, universal content targets, ranking improvement, causality, or reuse of remote prose or code."
+}

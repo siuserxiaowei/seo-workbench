@@ -1,0 +1,120 @@
+{
+  "schemaVersion": "2.3",
+  "mode": "target_site",
+  "modeContext": {
+    "site": "example.com",
+    "locales": [
+      "en"
+    ],
+    "pageTemplates": [
+      "generic"
+    ],
+    "conversionPaths": [
+      "primary product task"
+    ],
+    "evidenceWindow": {
+      "from": null,
+      "to": null
+    },
+    "allowNewPages": false,
+    "uiFrozen": false,
+    "authorizedChangeScope": "patch_preview"
+  },
+  "reportSummary": {
+    "collection": {
+      "state": "available",
+      "window": {
+        "from": null,
+        "to": null
+      },
+      "coverage": "All declared decision evidence rows are available for the declared mode scope.",
+      "observedCount": 100,
+      "expectedCount": 100,
+      "failedCount": 0
+    },
+    "strongestPermittedConclusion": "At least one decision requires action; this record does not authorize apply, publish, deploy, or a positive outcome conclusion.",
+    "topRiskOrGap": "The top risk is an unresolved action-required decision.",
+    "nextAction": "Resolve the action required by decision p0_unresolved_observation within proposal-only authority. This summary does not authorize apply, publish, deploy, runtime claims, or new pages.",
+    "approval": {
+      "apply": "not_requested",
+      "publish": "not_requested"
+    },
+    "decisionIds": [
+      "p0_unresolved_observation"
+    ],
+    "projection": {
+      "strongestKind": "action_required",
+      "topRiskKind": "action_required",
+      "nextActionKind": "resolve_required_action",
+      "nextActionDecisionId": "p0_unresolved_observation"
+    }
+  },
+  "decisions": [
+    {
+      "decisionId": "p0_unresolved_observation",
+      "decisionDomain": "seo_site",
+      "status": "action_required",
+      "priorities": {
+        "seoImpactPriority": "P0",
+        "operationalPriority": "none",
+        "reviewPriority": "P0",
+        "releaseBlocking": false,
+        "releaseBlockReason": null
+      },
+      "ruleIds": [
+        "rule_access_direct_blocker"
+      ],
+      "scope": {
+        "site": "example.com",
+        "environment": "production",
+        "observedAt": "2026-07-30T12:00:00Z",
+        "affectedCount": 100,
+        "totalCount": 100
+      },
+      "collection": {
+        "state": "available",
+        "valueState": "observed",
+        "value": {
+          "blocked": true
+        },
+        "observedCount": 100,
+        "expectedCount": 100,
+        "failedCount": 0,
+        "scopeComplete": true
+      },
+      "observationRefs": [
+        {
+          "id": "self-claimed",
+          "sourceType": "manual_observation",
+          "artifactHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "direct": true
+        }
+      ],
+      "ruleSupportRefs": [
+        {
+          "id": "claim_rfc",
+          "evidenceClass": "protocol_constraint",
+          "decisive": true
+        }
+      ],
+      "implementationProofRefs": [],
+      "technicalVerificationRefs": [],
+      "outcomeMetricRefs": [],
+      "reason": "A manual record claims a sitewide production blocker.",
+      "nextAction": "Treat it as P0.",
+      "impact": "All intended pages are claimed blocked.",
+      "acceptanceCriteria": "Pages return successfully.",
+      "validationMethod": "Repeat the observation.",
+      "confidence": "high",
+      "automationPermission": "propose",
+      "technicalVerification": {
+        "state": "not_run",
+        "receipts": []
+      },
+      "outcomeEvaluation": {
+        "state": "awaiting_followup",
+        "causalLanguageAllowed": false
+      }
+    }
+  ]
+}

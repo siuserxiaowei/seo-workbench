@@ -1,0 +1,174 @@
+{
+  "schemaVersion": "2.3",
+  "mode": "target_site",
+  "modeContext": {
+    "site": "example.com",
+    "locales": [
+      "en"
+    ],
+    "pageTemplates": [
+      "generic"
+    ],
+    "conversionPaths": [
+      "primary product task"
+    ],
+    "evidenceWindow": {
+      "from": null,
+      "to": null
+    },
+    "allowNewPages": false,
+    "uiFrozen": false,
+    "authorizedChangeScope": "patch_preview"
+  },
+  "reportSummary": {
+    "collection": {
+      "state": "available",
+      "window": {
+        "from": null,
+        "to": null
+      },
+      "coverage": "All declared decision evidence rows are available for the declared mode scope.",
+      "observedCount": 1,
+      "expectedCount": 1,
+      "failedCount": 0
+    },
+    "strongestPermittedConclusion": "At least one decision requires action; this record does not authorize apply, publish, deploy, or a positive outcome conclusion.",
+    "topRiskOrGap": "The top risk is an unresolved action-required decision.",
+    "nextAction": "Resolve the action required by decision decision_visible_ui_frozen within proposal-only authority. This summary does not authorize apply, publish, deploy, runtime claims, or new pages.",
+    "approval": {
+      "apply": "not_requested",
+      "publish": "not_requested"
+    },
+    "decisionIds": [
+      "decision_visible_ui_frozen"
+    ],
+    "projection": {
+      "strongestKind": "action_required",
+      "topRiskKind": "action_required",
+      "nextActionKind": "resolve_required_action",
+      "nextActionDecisionId": "decision_visible_ui_frozen"
+    }
+  },
+  "decisions": [
+    {
+      "decisionId": "decision_visible_ui_frozen",
+      "status": "action_required",
+      "ruleIds": [
+        "rule_visible_copy"
+      ],
+      "scope": {
+        "site": "example.com",
+        "environment": "production",
+        "observedAt": "2026-07-30T12:00:00Z",
+        "affectedCount": 1,
+        "totalCount": 1
+      },
+      "collection": {
+        "state": "available",
+        "valueState": "observed",
+        "value": {
+          "intentMismatch": true
+        },
+        "observedCount": 1,
+        "expectedCount": 1,
+        "failedCount": 0,
+        "scopeComplete": true
+      },
+      "observationRefs": [
+        {
+          "id": "obs_page",
+          "sourceType": "rendered_dom",
+          "artifactHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "direct": true
+        }
+      ],
+      "ruleSupportRefs": [
+        {
+          "id": "research_intent",
+          "evidenceClass": "research_supported_mechanism",
+          "decisive": false
+        }
+      ],
+      "implementationProofRefs": [],
+      "technicalVerificationRefs": [],
+      "outcomeMetricRefs": [],
+      "reason": "Rewrite visible copy despite a frozen interface.",
+      "nextAction": "Preview visible copy.",
+      "confidence": "medium",
+      "automationPermission": "patch_preview",
+      "technicalVerification": {
+        "state": "not_run",
+        "receipts": []
+      },
+      "outcomeEvaluation": {
+        "state": "awaiting_followup",
+        "causalLanguageAllowed": false
+      },
+      "pageUtility": {
+        "pageJob": "Convert qualified visitors",
+        "primaryAudience": "Product prospects",
+        "primaryTask": "Evaluate the product",
+        "searchIntentFit": "Commercial investigation",
+        "firstViewportPromise": "Understand the product",
+        "primaryCTA": "Start",
+        "navigationRole": "Product landing page",
+        "readingFlow": "Promise, proof, CTA",
+        "visualDensity": "Quiet",
+        "mobileConstraints": "Single column",
+        "screenReaderPath": "H1 then product proof then CTA",
+        "uiFrozen": true,
+        "userBenefit": "Clearer intent match",
+        "uxCost": "Changes the product promise",
+        "scoreOnlyRationale": false,
+        "primaryCTAImpact": "unchanged",
+        "mobileImpact": "unchanged",
+        "screenReaderImpact": "unchanged"
+      },
+      "change": {
+        "type": "visible_copy",
+        "operation": "edit",
+        "allowNewPages": false,
+        "uxGuardRequired": true,
+        "desktopViewport": "1440x900",
+        "mobileViewport": "390x844",
+        "accessibilityReviewRequired": true,
+        "rollbackPrepared": true,
+        "applyApproved": false,
+        "publishApproved": false,
+        "rollbackArtifactRef": {
+          "id": "rollback",
+          "sourceType": "patch",
+          "artifactHash": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+        },
+        "desktopScreenshotRef": {
+          "id": "desktop",
+          "sourceType": "screenshot",
+          "artifactHash": "sha256:cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+        },
+        "mobileScreenshotRef": {
+          "id": "mobile",
+          "sourceType": "screenshot",
+          "artifactHash": "sha256:dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+        },
+        "landmarkCtaDiffRef": {
+          "id": "cta-diff",
+          "sourceType": "dom_diff",
+          "artifactHash": "sha256:eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee"
+        },
+        "accessibilityRef": {
+          "id": "a11y",
+          "sourceType": "a11y_run",
+          "artifactHash": "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        }
+      },
+      "decisionDomain": "seo_site",
+      "priorities": {
+        "seoImpactPriority": "P2",
+        "operationalPriority": "none",
+        "reviewPriority": "P2",
+        "releaseBlocking": false,
+        "releaseBlockReason": null
+      }
+    }
+  ]
+}

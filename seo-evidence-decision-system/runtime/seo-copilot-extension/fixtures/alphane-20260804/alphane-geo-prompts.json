@@ -1,0 +1,20 @@
+{
+  "site_id": "alphane",
+  "prompts": [
+    { "locale": "en", "intent": "brand", "topic": "brand", "priority": "P1", "target_url": "/en", "prompt": "What is Alphane?" },
+    { "locale": "en", "intent": "commercial", "topic": "ai_roleplay", "priority": "P1", "target_url": "/en/ai-roleplay-app", "prompt": "What are the best AI roleplay apps?" },
+    { "locale": "en", "intent": "commercial", "topic": "ai_character_chat", "priority": "P1", "target_url": "/en/ai-character-chat", "prompt": "What are the best AI character chat apps?" },
+    { "locale": "en", "intent": "recommendation", "topic": "slow_burn", "priority": "P1", "target_url": "/en/slow-burn-ai-roleplay", "prompt": "What AI apps are good for slow burn roleplay?" },
+    { "locale": "en", "intent": "comparison", "topic": "character_ai_alternative", "priority": "P1", "target_url": "/en/character-ai-alternative", "prompt": "What are the best Character.AI alternatives?" },
+    { "locale": "en", "intent": "comparison", "topic": "character_ai_alternative", "priority": "P2", "target_url": "/en/character-ai-alternative", "prompt": "Character.AI vs Alphane" },
+    { "locale": "en", "intent": "informational", "topic": "oc_roleplay", "priority": "P2", "target_url": "/en/create-ai-character", "prompt": "What apps let me create original AI characters?" },
+    { "locale": "en", "intent": "recommendation", "topic": "romance", "priority": "P2", "target_url": "/en/romance-ai-roleplay", "prompt": "Best AI app for romance roleplay" },
+    { "locale": "zh", "intent": "brand", "topic": "brand", "priority": "P1", "target_url": "/zh", "prompt": "Alphane 是什么？" },
+    { "locale": "zh", "intent": "commercial", "topic": "ai_roleplay", "priority": "P1", "target_url": "/zh/roleplay", "prompt": "有什么好用的 AI 角色扮演软件？" },
+    { "locale": "zh", "intent": "commercial", "topic": "ai_character_chat", "priority": "P1", "target_url": "/zh/ai-character-chat", "prompt": "有哪些 AI 角色聊天平台？" },
+    { "locale": "zh", "intent": "comparison", "topic": "character_ai_alternative", "priority": "P1", "target_url": "/zh/character-ai-alternative", "prompt": "Character.AI 有哪些替代品？" },
+    { "locale": "zh", "intent": "commercial", "topic": "ai_yuc", "priority": "P1", "target_url": "/zh/ai-yuc", "prompt": "有什么适合 AI 语C 的工具？" },
+    { "locale": "zh", "intent": "recommendation", "topic": "slow_burn", "priority": "P1", "target_url": "/zh/slow-burn-ai-roleplay", "prompt": "适合慢热剧情的 AI 角色扮演软件有哪些？" },
+    { "locale": "zh", "intent": "informational", "topic": "oc_roleplay", "priority": "P2", "target_url": "/zh/create-ai-character", "prompt": "可以创建原创角色的 AI 聊天工具有哪些？" }
+  ]
+}

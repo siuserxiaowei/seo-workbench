@@ -1,0 +1,364 @@
+{
+  "schemaVersion": "1.3",
+  "reviewedAt": "2026-07-30",
+  "claimLedgerRef": {
+    "path": "research-claims-v2.json",
+    "schemaPath": "research-claims.schema.json",
+    "schemaVersion": "2.0",
+    "snapshotSha256": "6a9735af767ecd34fe9c2b960bd3e4dade3c6647121597c25d00b1b97a5589f4",
+    "schemaSha256": "e72d33e43c5dea5dbded46906b6e5110c8bfdbd802d8643cd2bb0ec1d3ed9584"
+  },
+  "reviewerRegistryRef": {
+    "path": "research-reviewers.json",
+    "schemaVersion": "1.0",
+    "snapshotSha256": "e001a7339bf3c089156a83d7f11b13cecbdec6ef02e315febc39a0397c753549"
+  },
+  "records": [
+    {
+      "adoptionId": "adoption_okf_v02_evidence_governance",
+      "claimIds": [
+        "claim_okf_v02_governance"
+      ],
+      "claimDigests": {
+        "claim_okf_v02_governance": "e3f5e004dac1086bffa2dcecc8559243fa7af873b6f5597718b3758674e8d84a"
+      },
+      "title": "OKF v0.2 evidence-artifact governance",
+      "sourceClaimClass": "vendor_claim",
+      "derivedEvidenceClass": "experiment_hypothesis",
+      "sources": [
+        {
+          "sourceId": "okf_spec_v02",
+          "title": "Open Knowledge Format v0.2 Specification",
+          "url": "https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/3fcbb9f828c2f23d109c855ee403c3a4c81f3a96/okf/SPEC.md",
+          "sourceClass": "project_spec",
+          "revision": "3fcbb9f828c2f23d109c855ee403c3a4c81f3a96",
+          "accessedAt": "2026-07-30",
+          "accessState": "captured",
+          "bodySha256": "5a3311d270bebb16d558010e75064f5b75323f284992641732b1c8097511f948",
+          "snapshotLocator": "source-snapshots/okf-3fcbb9f/SPEC.md",
+          "receiptLocator": null,
+          "receiptSha256": null,
+          "role": "governing",
+          "snapshotFormat": "raw_text"
+        },
+        {
+          "sourceId": "okf_repository_disclaimer",
+          "title": "Knowledge Catalog repository disclaimer",
+          "url": "https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/3fcbb9f828c2f23d109c855ee403c3a4c81f3a96/README.md#disclaimer",
+          "sourceClass": "project_spec",
+          "revision": "3fcbb9f828c2f23d109c855ee403c3a4c81f3a96",
+          "accessedAt": "2026-07-30",
+          "accessState": "captured",
+          "bodySha256": "d24f4a5edb1e4817522db60d4916402cda35613933ec402541a527cd38a8ac30",
+          "snapshotLocator": "source-snapshots/okf-3fcbb9f/README.md",
+          "receiptLocator": null,
+          "receiptSha256": null,
+          "role": "governing",
+          "snapshotFormat": "raw_text"
+        },
+        {
+          "sourceId": "sej_okf_trust_signals",
+          "title": "Google's Open Knowledge Format Adds Five Trust Signals",
+          "url": "https://www.searchenginejournal.com/googles-open-knowledge-format-adds-five-trust-signals/584120/",
+          "sourceClass": "secondary",
+          "revision": "published-2026-07-29-modified-2026-07-29",
+          "accessedAt": "2026-07-30",
+          "accessState": "partial",
+          "bodySha256": "19f03fdd42ab967c131dc972d6a36bb5efc79edbbd2a3828e4ea39b1f7b91a7f",
+          "snapshotLocator": null,
+          "receiptLocator": "source-receipts/sej-okf-trust-signals.json",
+          "receiptSha256": "8d1e0d9306abf0d57030f63ba6545e7e8c85e5ffd9ff930a027824d68ef24149",
+          "role": "discovery_only",
+          "snapshotFormat": null
+        },
+        {
+          "sourceId": "google_cloud_okf_blog",
+          "title": "Open Knowledge format v0.2 tackles agentic trust",
+          "url": "https://cloud.google.com/blog/products/data-analytics/okf-v0-2-adds-trust-signals/",
+          "sourceClass": "official",
+          "revision": "linked-2026-07-24",
+          "accessedAt": "2026-07-30",
+          "accessState": "unavailable",
+          "bodySha256": null,
+          "snapshotLocator": null,
+          "receiptLocator": null,
+          "receiptSha256": null,
+          "role": "corroborating",
+          "snapshotFormat": null
+        },
+        {
+          "sourceId": "okf_apache_license",
+          "title": "Knowledge Catalog Apache License 2.0",
+          "url": "https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/3fcbb9f828c2f23d109c855ee403c3a4c81f3a96/LICENSE.md",
+          "sourceClass": "project_spec",
+          "revision": "3fcbb9f828c2f23d109c855ee403c3a4c81f3a96",
+          "accessedAt": "2026-07-30",
+          "accessState": "captured",
+          "bodySha256": "8c6db340475136df3c1201d458fa5755698eace76e510471ecc9d857d6083dac",
+          "snapshotLocator": "source-snapshots/okf-3fcbb9f/LICENSE.md",
+          "receiptLocator": null,
+          "receiptSha256": null,
+          "role": "corroborating",
+          "snapshotFormat": "raw_text"
+        },
+        {
+          "sourceId": "okf_v02_pull_request",
+          "title": "OKF v0.2 pull request",
+          "url": "https://github.com/GoogleCloudPlatform/knowledge-catalog/pull/227",
+          "sourceClass": "project_spec",
+          "revision": "merged-2026-07-24-780fe9d30b5bbca8931256edf1d0290d6bda5462",
+          "accessedAt": "2026-07-30",
+          "accessState": "unavailable",
+          "bodySha256": null,
+          "snapshotLocator": null,
+          "receiptLocator": null,
+          "receiptSha256": null,
+          "role": "corroborating",
+          "snapshotFormat": null
+        }
+      ],
+      "mechanisms": [
+        "claim-level sources and locators",
+        "generation and verification separation",
+        "absolute evidence review dates and lifecycle",
+        "raw trust facts instead of a universal score",
+        "approved computation and receipt consistency"
+      ],
+      "supports": "A bounded experiment for governing internal research claims and computed evidence with explicit provenance, review, lifecycle, raw source facts, and receipt-consistency records. The five reported signals are five governance problem families, not five Google Search ranking fields.",
+      "doesNotSupport": "Google Search ranking, indexing, Schema.org, authenticated human identity, source truth, mature standards conformance, AI citation, causality, clicks, conversion, or revenue claims. status: stable is a producer declaration, stale_after is review due rather than proof of falsehood, and attestation proves neither execution semantics nor causal validity by itself.",
+      "claimBoundaries": {
+        "provesRanking": false,
+        "provesIndexing": false,
+        "provesAiCitation": false,
+        "provesCausality": false,
+        "provesIdentity": false,
+        "provesSourceTruth": false,
+        "authorizesDestructiveAction": false,
+        "authorizesTargetSiteMutation": false
+      },
+      "applicableArtifactTypes": [
+        "internal_evidence_claim",
+        "computed_evidence"
+      ],
+      "targetPageDefault": "not_applicable",
+      "priorityCeiling": "P2",
+      "blockerAllowed": false,
+      "automationPermission": "propose",
+      "implementationState": "specified",
+      "evaluator": {
+        "module": null,
+        "function": null
+      },
+      "implementationProof": null,
+      "negativeFixtures": [
+        "self-declared human actor is not authenticated",
+        "status stable is not independent quality certification",
+        "stale_after is review due and not a target fact or deletion trigger",
+        "verification before current generation cannot upgrade evidence",
+        "stale or deprecated evidence does not authorize target-page deletion or noindex",
+        "receipt hash consistency does not prove computation execution or causal validity",
+        "ordinary target-site page returns not_applicable"
+      ],
+      "privacy": {
+        "egress": "none",
+        "publicProxyAllowed": false,
+        "disclosureRequired": true
+      },
+      "license": {
+        "status": "established",
+        "copyCodeAllowed": false,
+        "notes": "The pinned repository revision carries Apache-2.0 in LICENSE.md. This adoption still copies no repository code; it independently implements only bounded governance concepts and retains the project disclaimer and evidence limits."
+      },
+      "scoring": {
+        "universalScoreAllowed": false,
+        "rankingInterpretationAllowed": false
+      },
+      "review": {
+        "status": "pending",
+        "reviewDueAt": "2026-10-30",
+        "semanticReviewer": null,
+        "reviewedAt": null,
+        "rationale": null,
+        "reviewReceipt": null
+      }
+    },
+    {
+      "adoptionId": "adoption_seoprocheck_bounded_patterns",
+      "claimIds": [
+        "claim_seoprocheck_pattern"
+      ],
+      "claimDigests": {
+        "claim_seoprocheck_pattern": "d510fc2a110a1dbde4376159f65ead9d50232f23c2fc350e2d76166fe9b002e8"
+      },
+      "title": "SEO ProCheck bounded audit patterns",
+      "sourceClaimClass": "vendor_claim",
+      "derivedEvidenceClass": "experiment_hypothesis",
+      "sources": [
+        {
+          "sourceId": "seoprocheck_browser_tools",
+          "title": "SEO ProCheck browser tools",
+          "url": "https://seoprocheck.github.io/",
+          "sourceClass": "vendor",
+          "revision": "2658542e4026d5794d71f8f1d1fe838bf24e69fa",
+          "accessedAt": "2026-07-30",
+          "accessState": "partial",
+          "bodySha256": "04cb4d9a17ddeb5e87921c41a4da76d6eac4e4107eba9e0131d054c843d18fa7",
+          "snapshotLocator": null,
+          "receiptLocator": "source-receipts/seoprocheck-browser-tools.json",
+          "receiptSha256": "140d47744674062a9082aeccb8996f102f54776a32d089ee1090a77f79e20bd9",
+          "role": "governing",
+          "snapshotFormat": null
+        },
+        {
+          "sourceId": "seoprocheck_thin_content_readme",
+          "title": "Thin Content Enrich fixed-version README",
+          "url": "https://github.com/seoprocheck/thin-content-enrich/blob/32ed32f616f3167547308e402269171d10108bf0/README.md",
+          "sourceClass": "vendor",
+          "revision": "32ed32f616f3167547308e402269171d10108bf0",
+          "accessedAt": "2026-07-30",
+          "accessState": "partial",
+          "bodySha256": "dbcd307d24901ff6847a620f3980a266ed178c608ea0164b110b2f06d62c3645",
+          "snapshotLocator": null,
+          "receiptLocator": "source-receipts/seoprocheck-thin-content-readme.json",
+          "receiptSha256": "bfb44f919a46b959f2eeabaf80debd600a3fc0a8c3d8b053b5599bfc2c98f310",
+          "role": "corroborating",
+          "snapshotFormat": null
+        },
+        {
+          "sourceId": "seoprocheck_content_brief_readme",
+          "title": "Content Brief Builder fixed-version README",
+          "url": "https://github.com/seoprocheck/content-brief-builder/blob/356d9cae0280b659b0c326b9c3ae913909e5dbf4/README.md",
+          "sourceClass": "vendor",
+          "revision": "356d9cae0280b659b0c326b9c3ae913909e5dbf4",
+          "accessedAt": "2026-07-30",
+          "accessState": "partial",
+          "bodySha256": "adbc6fe3df46f43815d5dde5c172175ef4881db99516caa4721144dde11d708f",
+          "snapshotLocator": null,
+          "receiptLocator": "source-receipts/seoprocheck-content-brief-readme.json",
+          "receiptSha256": "67be9d24d6b59b0d0554b225f9f254eca0b9de6ec7b94ccd55b0b932d13573a9",
+          "role": "corroborating",
+          "snapshotFormat": null
+        },
+        {
+          "sourceId": "seoprocheck_answer_block_readme",
+          "title": "Answer Block Auditor fixed-version README",
+          "url": "https://github.com/seoprocheck/answer-block-auditor/blob/4bdfd90fcdde9dc59bc9601513908509f2115586/README.md",
+          "sourceClass": "vendor",
+          "revision": "4bdfd90fcdde9dc59bc9601513908509f2115586",
+          "accessedAt": "2026-07-30",
+          "accessState": "partial",
+          "bodySha256": "eef2ba7f16c3f4fb19f367b17bda17c0ac36948d19779e913297665d99fb615f",
+          "snapshotLocator": null,
+          "receiptLocator": "source-receipts/seoprocheck-answer-block-readme.json",
+          "receiptSha256": "12ec6d2d586fc490b7ae66b8884471e3b4e7466b878f4f126938a58b8136af96",
+          "role": "corroborating",
+          "snapshotFormat": null
+        },
+        {
+          "sourceId": "seoprocheck_internal_links_readme",
+          "title": "Internal Link Opportunities fixed-version README",
+          "url": "https://github.com/seoprocheck/internal-link-opportunities/blob/62a60c08a62b393f347158d373eae9de83677ed1/README.md",
+          "sourceClass": "vendor",
+          "revision": "62a60c08a62b393f347158d373eae9de83677ed1",
+          "accessedAt": "2026-07-30",
+          "accessState": "partial",
+          "bodySha256": "94880e1abf9eebb232ec5cf53f517c09c15a9201789e5f8be1aae02fa43969fd",
+          "snapshotLocator": null,
+          "receiptLocator": "source-receipts/seoprocheck-internal-links-readme.json",
+          "receiptSha256": "1e3284f8077f55f6a8550aedd5b4a654c0f93c228804e7b2eee2627215af1138",
+          "role": "corroborating",
+          "snapshotFormat": null
+        },
+        {
+          "sourceId": "seoprocheck_browser_agents_contract",
+          "title": "SEO ProCheck browser privacy and implementation contract",
+          "url": "https://github.com/seoprocheck/seoprocheck.github.io/blob/2658542e4026d5794d71f8f1d1fe838bf24e69fa/AGENTS.md",
+          "sourceClass": "vendor",
+          "revision": "2658542e4026d5794d71f8f1d1fe838bf24e69fa",
+          "accessedAt": "2026-07-30",
+          "accessState": "partial",
+          "bodySha256": "135d6ebff0b8bd391b4887224ce69b3e44070ab1cc2de64890b743e204880982",
+          "snapshotLocator": null,
+          "receiptLocator": "source-receipts/seoprocheck-browser-agents-contract.json",
+          "receiptSha256": "92702230af68065f6cb88fd144b0da4fefb8047484ada3b5c53780390692a321",
+          "role": "corroborating",
+          "snapshotFormat": null
+        }
+      ],
+      "mechanisms": [
+        "main-content and repeated-boilerplate separation",
+        "corpus-relative comparison with a local page-role and locale safety extension",
+        "near-duplicate manual-review candidates",
+        "answer and passage extractability signal vector",
+        "internal-link source-sentence candidates",
+        "CrUX page, CrUX origin, and Lighthouse lab separation",
+        "crawler-purpose and path-level policy evidence",
+        "structured CLI output and adversarial fixtures"
+      ],
+      "supports": "Product hypotheses for diagnostic audit workflows whose output remains page-role-aware, source-bound, unknown-preserving, and proposal-only.",
+      "doesNotSupport": "Fixed quality or AI-readiness scores, universal thresholds, llms.txt adoption, citation predictions, competitor-schema copying, causal decay or cannibalization diagnosis, undisclosed public proxy evidence, automated redirects/noindex/merge, or SEO outcome claims.",
+      "claimBoundaries": {
+        "provesRanking": false,
+        "provesIndexing": false,
+        "provesAiCitation": false,
+        "provesCausality": false,
+        "provesIdentity": false,
+        "provesSourceTruth": false,
+        "authorizesDestructiveAction": false,
+        "authorizesTargetSiteMutation": false
+      },
+      "applicableArtifactTypes": [
+        "audit_workflow",
+        "content_corpus",
+        "passage_observation",
+        "crawler_policy",
+        "server_log",
+        "schema_review",
+        "redirect_preview",
+        "sitemap_generation"
+      ],
+      "targetPageDefault": "manual_review",
+      "priorityCeiling": "P2",
+      "blockerAllowed": false,
+      "automationPermission": "propose",
+      "implementationState": "specified",
+      "evaluator": {
+        "module": null,
+        "function": null
+      },
+      "implementationProof": null,
+      "negativeFixtures": [
+        "small or mixed-role corpus returns needs_data",
+        "high near-duplicate similarity with different intent or locale cannot auto-merge",
+        "high passage extractability does not predict citation",
+        "user-agent-only bot evidence remains identity_unverified",
+        "competitor schema cannot establish page eligibility",
+        "two-period decline without controls remains observed or uncertain",
+        "public proxy egress is rejected without explicit disclosure and consent",
+        "redirect output remains preview-only without final-state, query, locale, approval, and rollback proof"
+      ],
+      "privacy": {
+        "egress": "third_party_observed",
+        "publicProxyAllowed": false,
+        "disclosureRequired": true
+      },
+      "license": {
+        "status": "mixed",
+        "copyCodeAllowed": false,
+        "notes": "The reviewed browser repository exposed no established license; separately licensed CLI repositories still require notice. This adoption copies no code or UI."
+      },
+      "scoring": {
+        "universalScoreAllowed": false,
+        "rankingInterpretationAllowed": false
+      },
+      "review": {
+        "status": "pending",
+        "reviewDueAt": "2026-10-30",
+        "semanticReviewer": null,
+        "reviewedAt": null,
+        "rationale": null,
+        "reviewReceipt": null
+      }
+    }
+  ]
+}

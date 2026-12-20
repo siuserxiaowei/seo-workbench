@@ -1,0 +1,932 @@
+{
+  "schemaVersion": "2.0",
+  "checkerVersion": "2.2.0",
+  "referenceDate": "2026-07-30",
+  "checkedAt": "2026-07-30T12:28:26.486Z",
+  "networkConfig": {
+    "mode": "network",
+    "timeoutMs": 10000,
+    "userAgent": "SEO-Evidence-Reference-Check/2.2",
+    "doiMetadataProvider": "Crossref REST API"
+  },
+  "policy": {
+    "offlineCiRequiresNetwork": false,
+    "networkResultsReleaseBlocking": false,
+    "interpretation": "HTTP reachability and DOI metadata are source-maintenance evidence only. Restricted or unavailable sources do not invalidate a claim automatically, and reachable sources do not prove the claim interpretation."
+  },
+  "integrity": {
+    "claimLedgerSha256": "d629aa45133deb45e40668ae250d7c272c1df1fbb8a3825432b0d1b2d6b62797",
+    "resultsSha256": "ac68e0a4b7506b32ba9c03880794e99f9be6a83c26092dc408b77274042011d4",
+    "signatureStatus": "unsigned_local_observation",
+    "trustBoundary": "Hashes detect accidental or unsynchronized drift only. This local snapshot is not signed or independently attested, and reachability does not prove claim accuracy."
+  },
+  "summary": {
+    "total": 39,
+    "notChecked": 0,
+    "reachable": 31,
+    "restricted": 7,
+    "unavailable": 1,
+    "doiMatched": 9,
+    "doiReviewRequired": 0,
+    "doiUnavailable": 0
+  },
+  "results": [
+    {
+      "claimId": "claim_okf_v02_governance",
+      "sourceFingerprint": "25b052d6a6bb3f9ec77d28c5e00333d5ea12392bee84d7edf931e19a28110088",
+      "url": "https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/3fcbb9f828c2f23d109c855ee403c3a4c81f3a96/okf/SPEC.md",
+      "http": {
+        "status": "reachable",
+        "httpStatus": 200,
+        "finalUrl": "https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/3fcbb9f828c2f23d109c855ee403c3a4c81f3a96/okf/SPEC.md",
+        "error": null,
+        "responseBodySha256": "25465be0fe62f34e809e22bae30dad96ad867615e433a0b0fc42c58e57454641",
+        "responseBytesHashed": 563750
+      },
+      "doi": {
+        "status": "not_applicable",
+        "doi": null,
+        "title": null,
+        "publicationYear": null,
+        "titleSimilarity": null,
+        "reasons": [],
+        "metadataSha256": null,
+        "manualReview": null
+      }
+    },
+    {
+      "claimId": "claim_seoprocheck_pattern",
+      "sourceFingerprint": "bffa3433fde9c6920d77378fabfb036edc48aca22c78b825ed5ceb2f8758f034",
+      "url": "https://seoprocheck.github.io/",
+      "http": {
+        "status": "reachable",
+        "httpStatus": 200,
+        "finalUrl": "https://seoprocheck.github.io/",
+        "error": null,
+        "responseBodySha256": "04cb4d9a17ddeb5e87921c41a4da76d6eac4e4107eba9e0131d054c843d18fa7",
+        "responseBytesHashed": 22095
+      },
+      "doi": {
+        "status": "not_applicable",
+        "doi": null,
+        "title": null,
+        "publicationYear": null,
+        "titleSimilarity": null,
+        "reasons": [],
+        "metadataSha256": null,
+        "manualReview": null
+      }
+    },
+    {
+      "claimId": "claim_google_search_essentials",
+      "sourceFingerprint": "4809bdc7d5e358a8d888253bdf2c793c8b7c1a04a3e73581d83f72ef01afc920",
+      "url": "https://developers.google.cn/search/docs/essentials?hl=zh-cn",
+      "http": {
+        "status": "reachable",
+        "httpStatus": 200,
+        "finalUrl": "https://developers.google.cn/search/docs/essentials?hl=zh-cn",
+        "error": null,
+        "responseBodySha256": "e458191e740c7d11481a7d9e2db69fcbcfadb569d4cfe362655107550c02b194",
+        "responseBytesHashed": 171563
+      },
+      "doi": {
+        "status": "not_applicable",
+        "doi": null,
+        "title": null,
+        "publicationYear": null,
+        "titleSimilarity": null,
+        "reasons": [],
+        "metadataSha256": null,
+        "manualReview": null
+      }
+    },
+    {
+      "claimId": "claim_google_people_first",
+      "sourceFingerprint": "401d2552ca46524ee6e592ab4b8b6534eb2e6f539f0d85173bade070ceded7a9",
+      "url": "https://developers.google.cn/search/docs/fundamentals/creating-helpful-content?hl=en",
+      "http": {
+        "status": "reachable",
+        "httpStatus": 200,
+        "finalUrl": "https://developers.google.cn/search/docs/fundamentals/creating-helpful-content?hl=en",
+        "error": null,
+        "responseBodySha256": "2987750a29ed17dbedb37ba12c781ef0028acf762ac97f5d343af751f7779d4d",
+        "responseBytesHashed": 180810
+      },
+      "doi": {
+        "status": "not_applicable",
+        "doi": null,
+        "title": null,
+        "publicationYear": null,
+        "titleSimilarity": null,
+        "reasons": [],
+        "metadataSha256": null,
+        "manualReview": null
+      }
+    },
+    {
+      "claimId": "claim_google_page_experience",
+      "sourceFingerprint": "b12a2eb0e1a8c934f068d13aeabd9a643cbf1fec757f0293d1c2c7d22905497e",
+      "url": "https://developers.google.cn/search/docs/appearance/page-experience?hl=en",
+      "http": {
+        "status": "reachable",
+        "httpStatus": 200,
+        "finalUrl": "https://developers.google.cn/search/docs/appearance/page-experience?hl=en",
+        "error": null,
+        "responseBodySha256": "e76e15726d1aa8c44848730ca45ea906fb4582f1e2e4e49b58771acc10cf9cca",
+        "responseBytesHashed": 171439
+      },
+      "doi": {
+        "status": "not_applicable",
+        "doi": null,
+        "title": null,
+        "publicationYear": null,
+        "titleSimilarity": null,
+        "reasons": [],
+        "metadataSha256": null,
+        "manualReview": null
+      }
+    },
+    {
+      "claimId": "claim_google_ai_features",
+      "sourceFingerprint": "da13e2251845a321fa8e6762d2f91146f82a3b566b971714a5f9a0a944734a68",
+      "url": "https://developers.google.cn/search/docs/appearance/ai-features?hl=en",
+      "http": {
+        "status": "reachable",
+        "httpStatus": 200,
+        "finalUrl": "https://developers.google.cn/search/docs/appearance/ai-features?hl=en",
+        "error": null,
+        "responseBodySha256": "8a8e44c29402e0d6564809617d942fca9bb95c65cd1c9dd8bc0ec2f53a667a6b",
+        "responseBytesHashed": 174705
+      },
+      "doi": {
+        "status": "not_applicable",
+        "doi": null,
+        "title": null,
+        "publicationYear": null,
+        "titleSimilarity": null,
+        "reasons": [],
+        "metadataSha256": null,
+        "manualReview": null
+      }
+    },
+    {
+      "claimId": "claim_google_crawl_budget",
+      "sourceFingerprint": "41014b7dfb9de8b26e90985cdbed809d5cf186a46e44c6294383bc5ec9e7732e",
+      "url": "https://developers.google.cn/crawling/docs/crawl-budget?hl=en",
+      "http": {
+        "status": "reachable",
+        "httpStatus": 200,
+        "finalUrl": "https://developers.google.cn/crawling/docs/crawl-budget?hl=en",
+        "error": null,
+        "responseBodySha256": "437000da0933a3b081b47ab2c8a0896437b41b56594e73f3edfa46639e2c0725",
+        "responseBytesHashed": 69677
+      },
+      "doi": {
+        "status": "not_applicable",
+        "doi": null,
+        "title": null,
+        "publicationYear": null,
+        "titleSimilarity": null,
+        "reasons": [],
+        "metadataSha256": null,
+        "manualReview": null
+      }
+    },
+    {
+      "claimId": "claim_google_structured_data",
+      "sourceFingerprint": "b866f809af914452a3a1f2616e5276d322c198b26fa6d199b624ec57832edec3",
+      "url": "https://developers.google.cn/search/docs/appearance/structured-data/sd-policies?hl=en",
+      "http": {
+        "status": "reachable",
+        "httpStatus": 200,
+        "finalUrl": "https://developers.google.cn/search/docs/appearance/structured-data/sd-policies?hl=en",
+        "error": null,
+        "responseBodySha256": "607510add62febdc73bada2f98d04ba7eda22ce259baabff429aa59803345833",
+        "responseBytesHashed": 192259
+      },
+      "doi": {
+        "status": "not_applicable",
+        "doi": null,
+        "title": null,
+        "publicationYear": null,
+        "titleSimilarity": null,
+        "reasons": [],
+        "metadataSha256": null,
+        "manualReview": null
+      }
+    },
+    {
+      "claimId": "claim_google_canonical",
+      "sourceFingerprint": "3ceed86c1964f053b7b9112d1957becbe6e63777482b653818b4a6beac0328de",
+      "url": "https://developers.google.cn/search/docs/crawling-indexing/consolidate-duplicate-urls?hl=en",
+      "http": {
+        "status": "reachable",
+        "httpStatus": 200,
+        "finalUrl": "https://developers.google.cn/search/docs/crawling-indexing/consolidate-duplicate-urls?hl=en",
+        "error": null,
+        "responseBodySha256": "01a565e297c72c0d5aa00dc1119a136346c1cc85c3ad942068c9f58748946503",
+        "responseBytesHashed": 190132
+      },
+      "doi": {
+        "status": "not_applicable",
+        "doi": null,
+        "title": null,
+        "publicationYear": null,
+        "titleSimilarity": null,
+        "reasons": [],
+        "metadataSha256": null,
+        "manualReview": null
+      }
+    },
+    {
+      "claimId": "claim_google_javascript_seo",
+      "sourceFingerprint": "9cb84bfa08ed0205219530cab97c322e063e9580285e2ef21427f82384c12cdf",
+      "url": "https://developers.google.cn/search/docs/crawling-indexing/javascript/javascript-seo-basics?hl=en",
+      "http": {
+        "status": "reachable",
+        "httpStatus": 200,
+        "finalUrl": "https://developers.google.cn/search/docs/crawling-indexing/javascript/javascript-seo-basics?hl=en",
+        "error": null,
+        "responseBodySha256": "783fcf344ed9cfb6c2f8e0ff77dd303a6a6c9fed05595a236732c71b6f9b832f",
+        "responseBytesHashed": 217198
+      },
+      "doi": {
+        "status": "not_applicable",
+        "doi": null,
+        "title": null,
+        "publicationYear": null,
+        "titleSimilarity": null,
+        "reasons": [],
+        "metadataSha256": null,
+        "manualReview": null
+      }
+    },
+    {
+      "claimId": "claim_google_robots_meta",
+      "sourceFingerprint": "efc42b114030ecbc7c0b15befc71686d99997f2830845fcd7a40773ec77463df",
+      "url": "https://developers.google.cn/search/docs/crawling-indexing/robots-meta-tag?hl=en",
+      "http": {
+        "status": "reachable",
+        "httpStatus": 200,
+        "finalUrl": "https://developers.google.cn/search/docs/crawling-indexing/robots-meta-tag?hl=en",
+        "error": null,
+        "responseBodySha256": "8657bda1f308f8589cf6f1b5150846da50d8c3f90fd0d6c2f3673698af3ea376",
+        "responseBytesHashed": 203061
+      },
+      "doi": {
+        "status": "not_applicable",
+        "doi": null,
+        "title": null,
+        "publicationYear": null,
+        "titleSimilarity": null,
+        "reasons": [],
+        "metadataSha256": null,
+        "manualReview": null
+      }
+    },
+    {
+      "claimId": "claim_bing_webmaster_guidelines",
+      "sourceFingerprint": "ca11d9424e69b36df5f0837f4f041e4c0e1f01b3504dbcb6484d4524308818d5",
+      "url": "https://www.bing.com/webmasters/help/webmaster-guidelines-30fba23a",
+      "http": {
+        "status": "reachable",
+        "httpStatus": 200,
+        "finalUrl": "https://www.bing.com/webmasters/help/webmaster-guidelines-30fba23a",
+        "error": null,
+        "responseBodySha256": "4069c616c25203ec02d65fde962ce1b5002439e4bfe8d34952295e05ff2cdec0",
+        "responseBytesHashed": 125374
+      },
+      "doi": {
+        "status": "not_applicable",
+        "doi": null,
+        "title": null,
+        "publicationYear": null,
+        "titleSimilarity": null,
+        "reasons": [],
+        "metadataSha256": null,
+        "manualReview": null
+      }
+    },
+    {
+      "claimId": "claim_indexnow_protocol",
+      "sourceFingerprint": "d7aaf43e47902adbd3565e0d2147cb18f309c02b13679fda153e0a9ef15760bc",
+      "url": "https://www.indexnow.org/documentation",
+      "http": {
+        "status": "reachable",
+        "httpStatus": 200,
+        "finalUrl": "https://www.indexnow.org/documentation",
+        "error": null,
+        "responseBodySha256": "e25c5112f3ac869c590b8622f7852b6fbc0fd309e1a4a39b9016cb54eeb16036",
+        "responseBytesHashed": 28555
+      },
+      "doi": {
+        "status": "not_applicable",
+        "doi": null,
+        "title": null,
+        "publicationYear": null,
+        "titleSimilarity": null,
+        "reasons": [],
+        "metadataSha256": null,
+        "manualReview": null
+      }
+    },
+    {
+      "claimId": "claim_rfc_9309_robots",
+      "sourceFingerprint": "436a1ae42f8e996d8a433795cf3d75806d2e58df56993ee6a67dbaf4490775ff",
+      "url": "https://datatracker.ietf.org/doc/html/rfc9309",
+      "http": {
+        "status": "reachable",
+        "httpStatus": 200,
+        "finalUrl": "https://datatracker.ietf.org/doc/html/rfc9309",
+        "error": null,
+        "responseBodySha256": "386569e36879eff99e51008805562875d3214f76527bdfaf401efe4d33ef6f4b",
+        "responseBytesHashed": 111922
+      },
+      "doi": {
+        "status": "not_applicable",
+        "doi": null,
+        "title": null,
+        "publicationYear": null,
+        "titleSimilarity": null,
+        "reasons": [],
+        "metadataSha256": null,
+        "manualReview": null
+      }
+    },
+    {
+      "claimId": "claim_rfc_9110_http",
+      "sourceFingerprint": "0135275e54e066e439d78fadbed86f3db3813506a5f0c31b958ad21bd9ef1c7a",
+      "url": "https://datatracker.ietf.org/doc/html/rfc9110",
+      "http": {
+        "status": "reachable",
+        "httpStatus": 200,
+        "finalUrl": "https://datatracker.ietf.org/doc/html/rfc9110",
+        "error": null,
+        "responseBodySha256": "7eba8243bb0084d9bca6f2ee268a7cd30a4d45f1f46b8b88d3b1bd7383732b82",
+        "responseBytesHashed": 1000000
+      },
+      "doi": {
+        "status": "not_applicable",
+        "doi": null,
+        "title": null,
+        "publicationYear": null,
+        "titleSimilarity": null,
+        "reasons": [],
+        "metadataSha256": null,
+        "manualReview": null
+      }
+    },
+    {
+      "claimId": "claim_rfc_6596_canonical",
+      "sourceFingerprint": "cffe0a69b351cb8a4e96ac2bc4d40291e4d045d6673957351498d81c952347e6",
+      "url": "https://datatracker.ietf.org/doc/html/rfc6596",
+      "http": {
+        "status": "reachable",
+        "httpStatus": 200,
+        "finalUrl": "https://datatracker.ietf.org/doc/html/rfc6596",
+        "error": null,
+        "responseBodySha256": "a384afcd50e608f381d381cb32066f63fcc2a09d207feab2a7472f62d9ee5adf",
+        "responseBytesHashed": 59038
+      },
+      "doi": {
+        "status": "not_applicable",
+        "doi": null,
+        "title": null,
+        "publicationYear": null,
+        "titleSimilarity": null,
+        "reasons": [],
+        "metadataSha256": null,
+        "manualReview": null
+      }
+    },
+    {
+      "claimId": "claim_sitemaps_protocol",
+      "sourceFingerprint": "595166ddef05300395f484d8c79a0590785bd8069933a44d2d18d294f8614b97",
+      "url": "https://www.sitemaps.org/protocol.html",
+      "http": {
+        "status": "reachable",
+        "httpStatus": 200,
+        "finalUrl": "https://www.sitemaps.org/protocol.html",
+        "error": null,
+        "responseBodySha256": "5e7570590fcb92d473d7015c88940a830383b6a61bc6c16be4df51e97f471654",
+        "responseBytesHashed": 45292
+      },
+      "doi": {
+        "status": "not_applicable",
+        "doi": null,
+        "title": null,
+        "publicationYear": null,
+        "titleSimilarity": null,
+        "reasons": [],
+        "metadataSha256": null,
+        "manualReview": null
+      }
+    },
+    {
+      "claimId": "claim_wcag_22",
+      "sourceFingerprint": "b5357189facc8e8a5bc6644b235869d1f04adc5660a5f837136b9a09609159e6",
+      "url": "https://www.w3.org/TR/WCAG22/",
+      "http": {
+        "status": "reachable",
+        "httpStatus": 200,
+        "finalUrl": "https://www.w3.org/TR/WCAG22/",
+        "error": null,
+        "responseBodySha256": "6e3c5fe397257cae509a2fb4752b73062cf8cbeb92c2cec618989b17e4cf7057",
+        "responseBytesHashed": 512457
+      },
+      "doi": {
+        "status": "not_applicable",
+        "doi": null,
+        "title": null,
+        "publicationYear": null,
+        "titleSimilarity": null,
+        "reasons": [],
+        "metadataSha256": null,
+        "manualReview": null
+      }
+    },
+    {
+      "claimId": "claim_pagerank",
+      "sourceFingerprint": "196b0aee592a80b8ed066a340ad5ef1ede573686c49d4ebee0a0542e5fd63368",
+      "url": "http://ilpubs.stanford.edu:8090/422/",
+      "http": {
+        "status": "reachable",
+        "httpStatus": 200,
+        "finalUrl": "http://ilpubs.stanford.edu:8090/422/",
+        "error": null,
+        "responseBodySha256": "7490355aa270ecb3caa270b3c13ecaeda0b0a237de1bcf86f49d82bfe6e55a9c",
+        "responseBytesHashed": 4692
+      },
+      "doi": {
+        "status": "not_applicable",
+        "doi": null,
+        "title": null,
+        "publicationYear": null,
+        "titleSimilarity": null,
+        "reasons": [],
+        "metadataSha256": null,
+        "manualReview": null
+      }
+    },
+    {
+      "claimId": "claim_simrank",
+      "sourceFingerprint": "fe40e6ab2a714b9d79c9c088a6512a8b53e430b784eafd15f2d36cae11becd9d",
+      "url": "https://doi.org/10.1145/775047.775126",
+      "http": {
+        "status": "restricted",
+        "httpStatus": 403,
+        "finalUrl": "https://dl.acm.org/doi/10.1145/775047.775126",
+        "error": null,
+        "responseBodySha256": "76bc0479761127e10bd96a132082c630c7fdee6ac60653aa1dd17bd95521eeab",
+        "responseBytesHashed": 5603
+      },
+      "doi": {
+        "status": "matched",
+        "doi": "10.1145/775047.775126",
+        "title": "SimRank: a measure of structural-context similarity",
+        "publicationYear": 2002,
+        "titleSimilarity": 1,
+        "reasons": [],
+        "metadataSha256": "03d7862d930ad86a11453d5708ed7a452dc059b27002b51237155cf809e2cce4",
+        "manualReview": null
+      }
+    },
+    {
+      "claimId": "claim_near_duplicate",
+      "sourceFingerprint": "6711a076ca30fe08ded7068f579638e5a5b600dc9ce19b7d062daf3e43d44e44",
+      "url": "https://doi.org/10.1145/1242572.1242592",
+      "http": {
+        "status": "restricted",
+        "httpStatus": 403,
+        "finalUrl": "https://dl.acm.org/doi/10.1145/1242572.1242592",
+        "error": null,
+        "responseBodySha256": "bd2b2dbbe58ca843f5a1d85aa2c9161caf50c36d45c172b95e57f1026ba2851b",
+        "responseBytesHashed": 5631
+      },
+      "doi": {
+        "status": "matched",
+        "doi": "10.1145/1242572.1242592",
+        "title": "Detecting near-duplicates for web crawling",
+        "publicationYear": 2007,
+        "titleSimilarity": 1,
+        "reasons": [],
+        "metadataSha256": "fe6d070df790b7c17649491f9edfe4305411e4bf283150839f5a0a53116f1dba",
+        "manualReview": null
+      }
+    },
+    {
+      "claimId": "claim_web_search_taxonomy",
+      "sourceFingerprint": "74e477d801e79dbe7a5e658f59c70b6fe29858986bdd7792834dd6262ce80bf7",
+      "url": "https://doi.org/10.1145/792550.792552",
+      "http": {
+        "status": "restricted",
+        "httpStatus": 403,
+        "finalUrl": "https://dl.acm.org/doi/10.1145/792550.792552",
+        "error": null,
+        "responseBodySha256": "af27e89a5c76060d0baa35a878edb779a292e489353036bca2698227960ad415",
+        "responseBytesHashed": 5603
+      },
+      "doi": {
+        "status": "matched",
+        "doi": "10.1145/792550.792552",
+        "title": "A taxonomy of web search",
+        "publicationYear": 2002,
+        "titleSimilarity": 1,
+        "reasons": [],
+        "metadataSha256": "6b7d24d7db97098c7006f053328a30c3469c714aceaaf1ca1d54f54909ab9ab4",
+        "manualReview": null
+      }
+    },
+    {
+      "claimId": "claim_query_difficulty",
+      "sourceFingerprint": "d74aa9cd99436876db813c06c91dfb59cdd5106a50aec70e88f2b62f8d16c006",
+      "url": "https://doi.org/10.1145/1076034.1076121",
+      "http": {
+        "status": "restricted",
+        "httpStatus": 403,
+        "finalUrl": "https://dl.acm.org/doi/10.1145/1076034.1076121",
+        "error": null,
+        "responseBodySha256": "ee954107e262c9c9a5f2d0129601dfafeaea3f159f8b960701d390116b3d6625",
+        "responseBytesHashed": 5631
+      },
+      "doi": {
+        "status": "matched",
+        "doi": "10.1145/1076034.1076121",
+        "title": "Learning to estimate query difficulty: including applications to missing content detection and distributed information retrieval",
+        "publicationYear": 2005,
+        "titleSimilarity": 1,
+        "reasons": [],
+        "metadataSha256": "2991d0e764d34d374003b77d5ea6cd94334a996ec1b7e755080773c29c52aba3",
+        "manualReview": null
+      }
+    },
+    {
+      "claimId": "claim_unbiased_ltr",
+      "sourceFingerprint": "39bded02169e9236e73d0209fd30f54f7baf6ed3dba4189d896b74aace22e32c",
+      "url": "https://doi.org/10.1145/3018661.3018699",
+      "http": {
+        "status": "restricted",
+        "httpStatus": 403,
+        "finalUrl": "https://dl.acm.org/doi/10.1145/3018661.3018699",
+        "error": null,
+        "responseBodySha256": "1f6c2ab3d0354bea4d7714787545a2feafdc5710215a99128a4d750f62ce5647",
+        "responseBytesHashed": 5631
+      },
+      "doi": {
+        "status": "matched",
+        "doi": "10.1145/3018661.3018699",
+        "title": "Unbiased Learning-to-Rank with Biased Feedback",
+        "publicationYear": 2017,
+        "titleSimilarity": 1,
+        "reasons": [],
+        "metadataSha256": "d2f8797b5af4e0be87464153a4c77bb19068bc5ab92e3c19b30ebee977e6f244",
+        "manualReview": null
+      }
+    },
+    {
+      "claimId": "claim_temporal_ir",
+      "sourceFingerprint": "ecacffb90209668d501f4f80c347656753604d14ba5f920a70dbc70cc329bb0e",
+      "url": "https://doi.org/10.1145/2619088",
+      "http": {
+        "status": "restricted",
+        "httpStatus": 403,
+        "finalUrl": "https://dl.acm.org/doi/10.1145/2619088",
+        "error": null,
+        "responseBodySha256": "db2b488189b0066b385bd71cc8b333a0366df778616d185690ca2fffb823e46e",
+        "responseBytesHashed": 5585
+      },
+      "doi": {
+        "status": "matched",
+        "doi": "10.1145/2619088",
+        "title": "Survey of Temporal Information Retrieval and Related Applications",
+        "publicationYear": 2014,
+        "titleSimilarity": 1,
+        "reasons": [],
+        "metadataSha256": "1e264b493beb03c7307a7358c380b0a476a9b46a0831aafd8849fabd27a3fc5d",
+        "manualReview": null
+      }
+    },
+    {
+      "claimId": "claim_causal_impact",
+      "sourceFingerprint": "a80fa9dc771b2ae92322d9c063870c47a2c1d3bebf05069efeb8b5754e851530",
+      "url": "https://doi.org/10.1214/14-AOAS788",
+      "http": {
+        "status": "reachable",
+        "httpStatus": 200,
+        "finalUrl": "https://projecteuclid.org/journals/annals-of-applied-statistics/volume-9/issue-1/Inferring-causal-impact-using-Bayesian-structural-time-series-models/10.1214/14-AOAS788.full",
+        "error": null,
+        "responseBodySha256": "d6c92c86d7b55ffd7a177498d1d12f73608b5c3f0ba49faf2745f9ccacd1ecf0",
+        "responseBytesHashed": 1164
+      },
+      "doi": {
+        "status": "matched",
+        "doi": "10.1214/14-aoas788",
+        "title": "Inferring causal impact using Bayesian structural time-series models",
+        "publicationYear": 2015,
+        "titleSimilarity": 1,
+        "reasons": [],
+        "metadataSha256": "b8f2d926daa14148669446c639fe8dc6c20e3ea455926d8e3f3171e79eea165f",
+        "manualReview": null
+      }
+    },
+    {
+      "claimId": "claim_geo",
+      "sourceFingerprint": "c8f1b86ee5d7f657ea58d024acfcf737f40a49b800504d0a8d6b2cc9bfaedac8",
+      "url": "https://doi.org/10.1145/3637528.3671900",
+      "http": {
+        "status": "restricted",
+        "httpStatus": 403,
+        "finalUrl": "https://dl.acm.org/doi/10.1145/3637528.3671900",
+        "error": null,
+        "responseBodySha256": "79a2b557dbcd32d00a817fc0dc4bfe71cac4d5c200c60293d1957acf060dc105",
+        "responseBytesHashed": 5631
+      },
+      "doi": {
+        "status": "matched",
+        "doi": "10.1145/3637528.3671900",
+        "title": "GEO: Generative Engine Optimization",
+        "publicationYear": 2024,
+        "titleSimilarity": 1,
+        "reasons": [],
+        "metadataSha256": "08b5e6a490ecc64d4c10a64629efc2caf1784bbe69e59168e96e87cf8bd0cb7a",
+        "manualReview": null
+      }
+    },
+    {
+      "claimId": "claim_react",
+      "sourceFingerprint": "d694925b22637badbff7ca6d73032dcb2544ca491a85f65bed247d7c67036792",
+      "url": "https://arxiv.org/abs/2210.03629",
+      "http": {
+        "status": "reachable",
+        "httpStatus": 200,
+        "finalUrl": "https://arxiv.org/abs/2210.03629",
+        "error": null,
+        "responseBodySha256": "c9f94b36aa4c0715776a1dc8e65ac0c93a43de47978d49721411a9a0290837f4",
+        "responseBytesHashed": 44547
+      },
+      "doi": {
+        "status": "not_applicable",
+        "doi": null,
+        "title": null,
+        "publicationYear": null,
+        "titleSimilarity": null,
+        "reasons": [],
+        "metadataSha256": null,
+        "manualReview": null
+      }
+    },
+    {
+      "claimId": "claim_reflexion",
+      "sourceFingerprint": "2ac30afed3de7fcc82101c917e86e1b3c078b9be5523ec90536ab8ec7464f8ef",
+      "url": "https://arxiv.org/abs/2303.11366",
+      "http": {
+        "status": "reachable",
+        "httpStatus": 200,
+        "finalUrl": "https://arxiv.org/abs/2303.11366",
+        "error": null,
+        "responseBodySha256": "585edc584ca9a154abcb9679e10e157857cc254c3325b93e0179edf6935ed431",
+        "responseBytesHashed": 43500
+      },
+      "doi": {
+        "status": "not_applicable",
+        "doi": null,
+        "title": null,
+        "publicationYear": null,
+        "titleSimilarity": null,
+        "reasons": [],
+        "metadataSha256": null,
+        "manualReview": null
+      }
+    },
+    {
+      "claimId": "claim_toolformer",
+      "sourceFingerprint": "88e1836a332791c810b8b0e8f6dd1741b725323ea88d1bcde819940244eaea64",
+      "url": "https://arxiv.org/abs/2302.04761",
+      "http": {
+        "status": "reachable",
+        "httpStatus": 200,
+        "finalUrl": "https://arxiv.org/abs/2302.04761",
+        "error": null,
+        "responseBodySha256": "4f25e72d4f6fa9191e01706697ff83e704cdbeb1f334b2cd102a62b8b171bffa",
+        "responseBytesHashed": 41850
+      },
+      "doi": {
+        "status": "not_applicable",
+        "doi": null,
+        "title": null,
+        "publicationYear": null,
+        "titleSimilarity": null,
+        "reasons": [],
+        "metadataSha256": null,
+        "manualReview": null
+      }
+    },
+    {
+      "claimId": "claim_webarena",
+      "sourceFingerprint": "ef3adb552d465732870fc350e02c59393e80175deeea609c0893c815e62d4ada",
+      "url": "https://arxiv.org/abs/2307.13854",
+      "http": {
+        "status": "reachable",
+        "httpStatus": 200,
+        "finalUrl": "https://arxiv.org/abs/2307.13854",
+        "error": null,
+        "responseBodySha256": "d4db190b2ff77e07c5fdd97e7d580e5915212e0de0949ca3af512ab7dd559ea4",
+        "responseBytesHashed": 45186
+      },
+      "doi": {
+        "status": "not_applicable",
+        "doi": null,
+        "title": null,
+        "publicationYear": null,
+        "titleSimilarity": null,
+        "reasons": [],
+        "metadataSha256": null,
+        "manualReview": null
+      }
+    },
+    {
+      "claimId": "claim_webvoyager",
+      "sourceFingerprint": "c5b5ad57f7e046ea35f4927ff35b2d8f4ab867d3aaa9b802f83580f8c4489321",
+      "url": "https://doi.org/10.18653/v1/2024.acl-long.371",
+      "http": {
+        "status": "unavailable",
+        "httpStatus": null,
+        "finalUrl": null,
+        "error": "timeout",
+        "responseBodySha256": null,
+        "responseBytesHashed": null
+      },
+      "doi": {
+        "status": "matched",
+        "doi": "10.18653/v1/2024.acl-long.371",
+        "title": "WebVoyager: Building an End-to-End Web Agent with Large Multimodal Models",
+        "publicationYear": 2024,
+        "titleSimilarity": 1,
+        "reasons": [],
+        "metadataSha256": "c477dd39abb41e6d5f6fc5d6e2baa4d1204fb93bdea7379e72f067b761c59f66",
+        "manualReview": null
+      }
+    },
+    {
+      "claimId": "claim_semrush_pattern",
+      "sourceFingerprint": "c90801583adb6dfb7215f0609c47106df520595e4657957a36fab255bf1029f3",
+      "url": "https://www.semrush.com/features/",
+      "http": {
+        "status": "reachable",
+        "httpStatus": 200,
+        "finalUrl": "https://www.semrush.com/features/",
+        "error": null,
+        "responseBodySha256": "27e6c6773f4b69e3fedef13a74f3be3c4d8f73dfdc2f7b8defeaef11ae81b9d0",
+        "responseBytesHashed": 212324
+      },
+      "doi": {
+        "status": "not_applicable",
+        "doi": null,
+        "title": null,
+        "publicationYear": null,
+        "titleSimilarity": null,
+        "reasons": [],
+        "metadataSha256": null,
+        "manualReview": null
+      }
+    },
+    {
+      "claimId": "claim_ahrefs_pattern",
+      "sourceFingerprint": "db10ba65cbbd9e4326862098bed6fee290617a35d4ee85d4d66283d7ca84a745",
+      "url": "https://ahrefs.com/ai-content-helper",
+      "http": {
+        "status": "reachable",
+        "httpStatus": 200,
+        "finalUrl": "https://ahrefs.com/ai-content-helper",
+        "error": null,
+        "responseBodySha256": "de14d19c2b11081bfa41234c5de3cc22a94ef3df96049c3a0e5d86df6d3ec13a",
+        "responseBytesHashed": 777622
+      },
+      "doi": {
+        "status": "not_applicable",
+        "doi": null,
+        "title": null,
+        "publicationYear": null,
+        "titleSimilarity": null,
+        "reasons": [],
+        "metadataSha256": null,
+        "manualReview": null
+      }
+    },
+    {
+      "claimId": "claim_surfer_pattern",
+      "sourceFingerprint": "f8f6c9230ae6c807edc69aa40ac1b0328ce533de7efdbb184afb4913f21421b6",
+      "url": "https://surferseo.com/content-editor/",
+      "http": {
+        "status": "reachable",
+        "httpStatus": 200,
+        "finalUrl": "https://surferseo.com/content-editor/",
+        "error": null,
+        "responseBodySha256": "be71bb85b4eb39ea4fb0bbf42925c46dad3d50d1e27cb6f1ea2f5eec6402df82",
+        "responseBytesHashed": 925825
+      },
+      "doi": {
+        "status": "not_applicable",
+        "doi": null,
+        "title": null,
+        "publicationYear": null,
+        "titleSimilarity": null,
+        "reasons": [],
+        "metadataSha256": null,
+        "manualReview": null
+      }
+    },
+    {
+      "claimId": "claim_clearscope_pattern",
+      "sourceFingerprint": "bd1a865e8e279343a71ba3e9e1cd80ae6ad9435ff370332f87119e9e6dea55dc",
+      "url": "https://www.clearscope.io/",
+      "http": {
+        "status": "reachable",
+        "httpStatus": 200,
+        "finalUrl": "https://www.clearscope.io/",
+        "error": null,
+        "responseBodySha256": "8453c5412c50781825229d259be98326e5ba1b9dd9a28d3c294ce8c328d572fa",
+        "responseBytesHashed": 67392
+      },
+      "doi": {
+        "status": "not_applicable",
+        "doi": null,
+        "title": null,
+        "publicationYear": null,
+        "titleSimilarity": null,
+        "reasons": [],
+        "metadataSha256": null,
+        "manualReview": null
+      }
+    },
+    {
+      "claimId": "claim_marketmuse_pattern",
+      "sourceFingerprint": "994b360489bb93b019b2df438d345427dbf39c3c2dbfb7dd3b7d8cbb83570495",
+      "url": "https://www.marketmuse.com/",
+      "http": {
+        "status": "reachable",
+        "httpStatus": 200,
+        "finalUrl": "https://www.marketmuse.com/",
+        "error": null,
+        "responseBodySha256": "7f360cc3bb6c1013a41ea1e65295ee2d5520232357a104741808cb2e8d1a1b16",
+        "responseBytesHashed": 225118
+      },
+      "doi": {
+        "status": "not_applicable",
+        "doi": null,
+        "title": null,
+        "publicationYear": null,
+        "titleSimilarity": null,
+        "reasons": [],
+        "metadataSha256": null,
+        "manualReview": null
+      }
+    },
+    {
+      "claimId": "claim_airops_pattern",
+      "sourceFingerprint": "74e8b0947d8305affa7dbec185f3eb6a1c351cf1bafbe65be38f500b581d49fd",
+      "url": "https://www.airops.com/",
+      "http": {
+        "status": "reachable",
+        "httpStatus": 200,
+        "finalUrl": "https://www.airops.com/",
+        "error": null,
+        "responseBodySha256": "763186a6fdb99471737641c8c06fc01c2791f392c00f28ad164f5fe0b6a641f3",
+        "responseBytesHashed": 258406
+      },
+      "doi": {
+        "status": "not_applicable",
+        "doi": null,
+        "title": null,
+        "publicationYear": null,
+        "titleSimilarity": null,
+        "reasons": [],
+        "metadataSha256": null,
+        "manualReview": null
+      }
+    },
+    {
+      "claimId": "claim_otto_pattern",
+      "sourceFingerprint": "28166ec06ba9ad70ecfcd6a96d509d8f7448be6336773421dc24a526007694eb",
+      "url": "https://searchatlas.com/otto-seo/",
+      "http": {
+        "status": "reachable",
+        "httpStatus": 200,
+        "finalUrl": "https://searchatlas.com/otto-seo/",
+        "error": null,
+        "responseBodySha256": "d4c34f5990ef852d6ca23787a4d4791ab0f65d1c394976ab77507be5022b966b",
+        "responseBytesHashed": 357861
+      },
+      "doi": {
+        "status": "not_applicable",
+        "doi": null,
+        "title": null,
+        "publicationYear": null,
+        "titleSimilarity": null,
+        "reasons": [],
+        "metadataSha256": null,
+        "manualReview": null
+      }
+    }
+  ]
+}

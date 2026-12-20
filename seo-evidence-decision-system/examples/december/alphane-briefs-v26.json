@@ -1,0 +1,102 @@
+[
+  {
+    "locale": "en",
+    "legacy": "/en/ai-roleplay-app",
+    "intent": "commercial_landing",
+    "candidate": "/en/ai-roleplay-app",
+    "route": "retain",
+    "schemaToCheck": [
+      "WebPage",
+      "SoftwareApplication",
+      "BreadcrumbList"
+    ],
+    "schemaRequired": false,
+    "action": "保留现有入口。核对首屏能否完成任务，再跟踪有效对话或创作行为。",
+    "allowNewPages": false,
+    "uiFrozen": true,
+    "verification": "确认用户任务、现有页面归属和可见事实后才决定是否需要标记；问答按需保留。"
+  },
+  {
+    "locale": "en",
+    "legacy": "/en/character-ai-alternative",
+    "intent": "comparison_landing",
+    "candidate": "/en/topics/character-ai-alternative",
+    "route": "review_candidate",
+    "schemaToCheck": [
+      "WebPage",
+      "SoftwareApplication",
+      "BreadcrumbList"
+    ],
+    "schemaRequired": false,
+    "action": "专题偏重备份与迁移。另有角色聊天介绍页，先区分比较产品、寻找替代和迁移数据三类需求。",
+    "allowNewPages": false,
+    "uiFrozen": true,
+    "verification": "确认用户任务、现有页面归属和可见事实后才决定是否需要标记；问答按需保留。"
+  },
+  {
+    "locale": "en",
+    "legacy": "/en/slow-burn-ai-roleplay",
+    "intent": "guide",
+    "candidate": "/en/blog/ships-tropes-slow-burn-emotional-grammar",
+    "route": "check_redirect",
+    "schemaToCheck": [
+      "Article",
+      "BreadcrumbList"
+    ],
+    "schemaRequired": false,
+    "action": "重定向到现有文章或专题，复核落地内容和原任务是否一致，再更新内部引用。",
+    "allowNewPages": false,
+    "uiFrozen": true,
+    "verification": "确认用户任务、现有页面归属和可见事实后才决定是否需要标记；问答按需保留。"
+  },
+  {
+    "locale": "zh",
+    "legacy": "/zh/roleplay",
+    "intent": "commercial_landing",
+    "candidate": "/zh/roleplay",
+    "route": "retain",
+    "schemaToCheck": [
+      "WebPage",
+      "SoftwareApplication",
+      "BreadcrumbList"
+    ],
+    "schemaRequired": false,
+    "action": "保留现有入口。核对首屏能否完成任务，再跟踪有效对话或创作行为。",
+    "allowNewPages": false,
+    "uiFrozen": true,
+    "verification": "确认用户任务、现有页面归属和可见事实后才决定是否需要标记；问答按需保留。"
+  },
+  {
+    "locale": "zh",
+    "legacy": "/zh/character-ai-alternative",
+    "intent": "comparison_landing",
+    "candidate": "/zh/topics/character-ai-alternative",
+    "route": "review_candidate",
+    "schemaToCheck": [
+      "WebPage",
+      "SoftwareApplication",
+      "BreadcrumbList"
+    ],
+    "schemaRequired": false,
+    "action": "专题偏重备份与迁移。另有角色聊天介绍页，先区分比较产品、寻找替代和迁移数据三类需求。",
+    "allowNewPages": false,
+    "uiFrozen": true,
+    "verification": "确认用户任务、现有页面归属和可见事实后才决定是否需要标记；问答按需保留。"
+  },
+  {
+    "locale": "zh",
+    "legacy": "/zh/ai-yuc",
+    "intent": "scenario_landing",
+    "candidate": null,
+    "route": "needs_owner",
+    "schemaToCheck": [
+      "Article",
+      "BreadcrumbList"
+    ],
+    "schemaRequired": false,
+    "action": "历史链接失效，暂无已证实的等价页。确认是否主动下线，勿跳转到泛首页。",
+    "allowNewPages": false,
+    "uiFrozen": true,
+    "verification": "确认用户任务、现有页面归属和可见事实后才决定是否需要标记；问答按需保留。"
+  }
+]

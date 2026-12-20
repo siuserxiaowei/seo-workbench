@@ -1,0 +1,53 @@
+{
+  "schemaVersion": "2.2",
+  "decisions": [
+    {
+      "decisionId": "decision_sitemap_unavailable",
+      "status": "needs_data",
+      "ruleIds": [
+        "rule_visibility_discovery_evidence"
+      ],
+      "scope": {
+        "site": "example.com",
+        "environment": "production",
+        "observedAt": null,
+        "affectedCount": null,
+        "totalCount": null
+      },
+      "collection": {
+        "state": "unavailable",
+        "valueState": "unknown",
+        "value": null,
+        "observedCount": 0,
+        "expectedCount": 1,
+        "failedCount": 1,
+        "scopeComplete": false
+      },
+      "observationRefs": [],
+      "ruleSupportRefs": [],
+      "implementationProofRefs": [],
+      "technicalVerificationRefs": [],
+      "outcomeMetricRefs": [],
+      "reason": "The sitemap request did not yield usable evidence, so membership and coverage are unknown.",
+      "nextAction": "Collect a successful root and child sitemap inventory before evaluating coverage.",
+      "confidence": "unknown",
+      "automationPermission": "read",
+      "technicalVerification": {
+        "state": "not_run",
+        "receipts": []
+      },
+      "outcomeEvaluation": {
+        "state": "awaiting_followup",
+        "causalLanguageAllowed": false
+      },
+      "decisionDomain": "seo_site",
+      "priorities": {
+        "seoImpactPriority": "P2",
+        "operationalPriority": "none",
+        "reviewPriority": "P2",
+        "releaseBlocking": false,
+        "releaseBlockReason": null
+      }
+    }
+  ]
+}

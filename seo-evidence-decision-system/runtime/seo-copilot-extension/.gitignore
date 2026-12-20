@@ -1,0 +1,26 @@
+# Regenerable verifier and browser artifacts
+tmp/
+test-artifacts/
+coverage/
+*.lcov
+*.tap
+
+# Local Workbench runtime state
+data/page-audits.json
+data/gsc-sources.json
+data/*.sqlite
+data/*.sqlite-wal
+data/*.sqlite-shm
+
+# Machine-local credentials and provider configuration
+data/gsc-service-account-config.json
+data/external-issue-config.json
+data/secret-vault.json
+
+# Local process and platform noise
+*.log
+*.pid
+.DS_Store
+*~
+*.swp
+*.tmp

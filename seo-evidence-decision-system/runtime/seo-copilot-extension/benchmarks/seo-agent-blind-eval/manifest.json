@@ -1,0 +1,10 @@
+{
+  "schemaVersion": "2.0",
+  "contract": "seo_agent_blind_evaluation",
+  "purpose": "Compare diagnostic evidence quality, not rankings or marketing claims.",
+  "readOnly": true,
+  "externalEgress": "disabled_by_default",
+  "metrics": ["true_positive", "false_positive", "false_negative", "unknown_misclassified_as_clean", "evidence_completeness", "duration_ms", "ui_regression"],
+  "cases": ["direct-noindex.json", "raw-render-gap.json", "unknown-discovery.json"],
+  "integrity": ["Cases contain ground truth that runners must not reveal to evaluated agents.", "No cookies, publishing, GSC/GA4 access, or live-site mutation is permitted.", "Real-site cohorts require explicit URL and crawl authorization and are recorded separately."]
+}

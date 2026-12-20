@@ -1,0 +1,1 @@
+rollback: replace the revised label with the captured before value

@@ -1,0 +1,15 @@
+{
+  "property": "",
+  "asOf": "2026-12-20",
+  "type": "web",
+  "scope": "generativeAi",
+  "source": "api",
+  "confirmedSameFilters": false,
+  "eventsReviewedThrough": "2026-12-20",
+  "before": {
+    "rows": []
+  },
+  "after": {
+    "rows": []
+  }
+}

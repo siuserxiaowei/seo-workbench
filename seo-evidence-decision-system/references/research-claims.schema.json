@@ -1,0 +1,153 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.alphane/seo-research-claims-v2.schema.json",
+  "title": "SEO Evidence Decision System Research Claim Ledger",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "referenceDate", "owner", "reviewPolicy", "claims"],
+  "properties": {
+    "schemaVersion": { "const": "2.0" },
+    "referenceDate": { "type": "string", "format": "date" },
+    "owner": { "$ref": "#/$defs/nonEmptyString" },
+    "reviewPolicy": { "$ref": "#/$defs/reviewPolicy" },
+    "claims": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/researchClaim" }
+    }
+  },
+  "$defs": {
+    "nonEmptyString": { "type": "string", "minLength": 1 },
+    "nonEmptyStringArray": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": { "$ref": "#/$defs/nonEmptyString" }
+    },
+    "reviewPolicy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["protocolAndOfficialMonths", "paperMonths", "vendorAndHeuristicMonths"],
+      "properties": {
+        "protocolAndOfficialMonths": { "type": "integer", "minimum": 1 },
+        "paperMonths": { "type": "integer", "minimum": 1 },
+        "vendorAndHeuristicMonths": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title", "authorsOrPublisher", "sourceType", "url", "publicationDateType", "publicationYear"],
+      "properties": {
+        "title": { "$ref": "#/$defs/nonEmptyString" },
+        "authorsOrPublisher": { "$ref": "#/$defs/nonEmptyString" },
+        "sourceType": { "enum": ["official", "protocol", "paper", "vendor"] },
+        "url": { "type": "string", "format": "uri" },
+        "doi": { "type": "string" },
+        "publicationDateType": { "enum": ["published", "living_document_unknown"] },
+        "publicationYear": { "type": ["integer", "null"], "minimum": 1990, "maximum": 2100 }
+      }
+    },
+    "productMapping": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["treeId", "branchId", "module", "function", "implementationStatus", "verification"],
+      "properties": {
+        "treeId": { "$ref": "#/$defs/nonEmptyString" },
+        "branchId": { "$ref": "#/$defs/nonEmptyString" },
+        "module": { "$ref": "#/$defs/nonEmptyString" },
+        "function": { "type": "string", "pattern": "^[A-Za-z_$][A-Za-z0-9_$]*$" },
+        "implementationStatus": { "enum": ["specified", "implemented", "verified", "retired"] },
+        "verification": { "$ref": "#/$defs/nonEmptyString" },
+        "implementationEvidence": { "$ref": "#/$defs/implementationEvidence" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "implementationStatus": { "enum": ["implemented", "verified"] } }, "required": ["implementationStatus"] },
+          "then": { "required": ["implementationEvidence"] }
+        },
+        {
+          "if": { "properties": { "implementationStatus": { "enum": ["specified", "retired"] } }, "required": ["implementationStatus"] },
+          "then": { "not": { "required": ["implementationEvidence"] } }
+        }
+      ]
+    },
+    "implementationEvidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sourceRevision", "moduleSha256", "exportName", "verifierFile", "runArtifact", "runId", "passedAt", "outputSha256"],
+      "properties": {
+        "sourceRevision": { "type": "string", "pattern": "^(?:[a-f0-9]{40,64}|working-tree:[a-f0-9]{64})$" },
+        "moduleSha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "exportName": { "type": "string", "pattern": "^[A-Za-z_$][A-Za-z0-9_$]*$" },
+        "verifierFile": { "type": ["string", "null"] },
+        "runArtifact": { "type": ["string", "null"] },
+        "runId": { "type": ["string", "null"] },
+        "passedAt": { "type": ["string", "null"], "format": "date-time" },
+        "outputSha256": { "type": ["string", "null"], "pattern": "^[a-f0-9]{64}$" }
+      }
+    },
+    "accuracyReview": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "reviewer", "reviewedAt", "rationale", "nextAction"],
+      "properties": {
+        "status": { "enum": ["pending", "accepted", "rejected"] },
+        "reviewer": { "type": ["string", "null"] },
+        "reviewedAt": { "type": ["string", "null"], "format": "date-time" },
+        "rationale": { "$ref": "#/$defs/nonEmptyString" },
+        "nextAction": { "$ref": "#/$defs/nonEmptyString" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "status": { "const": "pending" } }, "required": ["status"] },
+          "then": { "properties": { "reviewer": { "type": "null" }, "reviewedAt": { "type": "null" } } }
+        },
+        {
+          "if": { "properties": { "status": { "enum": ["accepted", "rejected"] } }, "required": ["status"] },
+          "then": { "properties": { "reviewer": { "type": "string", "minLength": 1 }, "reviewedAt": { "type": "string", "format": "date-time" } } }
+        }
+      ]
+    },
+    "researchClaim": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["schemaVersion", "claimId", "evidenceClass", "source", "statementType", "sourceLocator", "accuracyReview", "quotedText", "statement", "supports", "doesNotSupport", "applicability", "limitations", "productMappings", "accessedAt", "lastReviewedAt", "reviewDueAt", "owner", "status"],
+      "properties": {
+        "schemaVersion": { "const": "2.0" },
+        "claimId": { "type": "string", "pattern": "^claim_[a-z0-9_]+$" },
+        "evidenceClass": { "enum": ["protocol_constraint", "official_guidance", "research_supported_mechanism", "calibrated_model", "local_heuristic", "vendor_claim", "experiment_hypothesis"] },
+        "source": { "$ref": "#/$defs/source" },
+        "statementType": { "enum": ["quote", "paraphrase"] },
+        "sourceLocator": { "type": "string", "minLength": 12 },
+        "accuracyReview": { "$ref": "#/$defs/accuracyReview" },
+        "quotedText": { "type": ["string", "null"] },
+        "statement": { "$ref": "#/$defs/nonEmptyString" },
+        "supports": { "$ref": "#/$defs/nonEmptyString" },
+        "doesNotSupport": { "$ref": "#/$defs/nonEmptyString" },
+        "applicability": { "$ref": "#/$defs/nonEmptyStringArray" },
+        "limitations": { "$ref": "#/$defs/nonEmptyStringArray" },
+        "productMappings": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/productMapping" }
+        },
+        "accessedAt": { "type": "string", "format": "date" },
+        "lastReviewedAt": { "type": "string", "format": "date" },
+        "reviewDueAt": { "type": "string", "format": "date" },
+        "owner": { "$ref": "#/$defs/nonEmptyString" },
+        "status": { "enum": ["active", "under_review", "retired"] }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "status": { "const": "active" } }, "required": ["status"] },
+          "then": { "properties": { "accuracyReview": { "properties": { "status": { "const": "accepted" } }, "required": ["status"] } } }
+        },
+        {
+          "if": { "properties": { "accuracyReview": { "properties": { "status": { "const": "rejected" } }, "required": ["status"] } }, "required": ["accuracyReview"] },
+          "then": { "properties": { "status": { "const": "retired" } } }
+        }
+      ]
+    }
+  }
+}

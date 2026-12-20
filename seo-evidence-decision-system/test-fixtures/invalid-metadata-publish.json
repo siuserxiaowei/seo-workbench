@@ -1,0 +1,142 @@
+{
+  "schemaVersion": "2.3",
+  "mode": "target_site",
+  "modeContext": {
+    "site": "example.com",
+    "locales": [
+      "en"
+    ],
+    "pageTemplates": [
+      "generic"
+    ],
+    "conversionPaths": [
+      "primary product task"
+    ],
+    "evidenceWindow": {
+      "from": null,
+      "to": null
+    },
+    "allowNewPages": false,
+    "uiFrozen": false,
+    "authorizedChangeScope": "patch_preview"
+  },
+  "reportSummary": {
+    "collection": {
+      "state": "available",
+      "window": {
+        "from": null,
+        "to": null
+      },
+      "coverage": "All declared decision evidence rows are available for the declared mode scope.",
+      "observedCount": 1,
+      "expectedCount": 1,
+      "failedCount": 0
+    },
+    "strongestPermittedConclusion": "At least one decision requires action; this record does not authorize apply, publish, deploy, or a positive outcome conclusion.",
+    "topRiskOrGap": "The top risk is an unresolved action-required decision.",
+    "nextAction": "Resolve the action required by decision metadata_publish within proposal-only authority. This summary does not authorize apply, publish, deploy, runtime claims, or new pages.",
+    "approval": {
+      "apply": "not_requested",
+      "publish": "not_requested"
+    },
+    "decisionIds": [
+      "metadata_publish"
+    ],
+    "projection": {
+      "strongestKind": "action_required",
+      "topRiskKind": "action_required",
+      "nextActionKind": "resolve_required_action",
+      "nextActionDecisionId": "metadata_publish"
+    }
+  },
+  "decisions": [
+    {
+      "decisionId": "metadata_publish",
+      "status": "action_required",
+      "ruleIds": [],
+      "scope": {
+        "site": "example.com",
+        "environment": "production",
+        "observedAt": "2026-07-30T12:00:00Z",
+        "affectedCount": 1,
+        "totalCount": 1
+      },
+      "collection": {
+        "state": "available",
+        "valueState": "observed",
+        "value": {
+          "title": null
+        },
+        "observedCount": 1,
+        "expectedCount": 1,
+        "failedCount": 0,
+        "scopeComplete": true
+      },
+      "observationRefs": [
+        {
+          "id": "render",
+          "sourceType": "rendered_dom",
+          "artifactHash": "sha256:5555555555555555555555555555555555555555555555555555555555555555",
+          "direct": true
+        }
+      ],
+      "ruleSupportRefs": [],
+      "implementationProofRefs": [],
+      "technicalVerificationRefs": [],
+      "outcomeMetricRefs": [],
+      "reason": "Metadata proposal.",
+      "nextAction": "Publish it.",
+      "confidence": "medium",
+      "automationPermission": "publish_external",
+      "technicalVerification": {
+        "state": "not_run",
+        "receipts": []
+      },
+      "outcomeEvaluation": {
+        "state": "awaiting_followup",
+        "causalLanguageAllowed": false
+      },
+      "change": {
+        "type": "metadata_only",
+        "operation": "edit",
+        "allowNewPages": false,
+        "rollbackPrepared": true,
+        "applyApproved": false,
+        "publishApproved": false,
+        "rollbackArtifactRef": {
+          "id": "rollback",
+          "sourceType": "rollback_plan",
+          "artifactHash": "sha256:6666666666666666666666666666666666666666666666666666666666666666"
+        },
+        "visibleDomDiffRef": {
+          "id": "dom_diff",
+          "sourceType": "dom_diff",
+          "artifactHash": "sha256:7777777777777777777777777777777777777777777777777777777777777777"
+        },
+        "firstViewportRef": {
+          "id": "viewport",
+          "sourceType": "viewport_diff",
+          "artifactHash": "sha256:8888888888888888888888888888888888888888888888888888888888888888"
+        },
+        "ctaInventoryRef": {
+          "id": "cta_inventory",
+          "sourceType": "cta_inventory",
+          "artifactHash": "sha256:9999999999999999999999999999999999999999999999999999999999999999"
+        },
+        "accessibilityRef": {
+          "id": "a11y",
+          "sourceType": "accessibility_review",
+          "artifactHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      },
+      "decisionDomain": "seo_site",
+      "priorities": {
+        "seoImpactPriority": "P2",
+        "operationalPriority": "none",
+        "reviewPriority": "P2",
+        "releaseBlocking": false,
+        "releaseBlockReason": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "schemaVersion": "2.3",
+  "mode": "tool_library",
+  "modeContext": {
+    "repository": "/workspace/seo-tool-library",
+    "entrypoint": "scripts/validate-decisions.mjs",
+    "dependencyConsumerSurface": [
+      "validator",
+      "report"
+    ],
+    "fixtureScope": "current fixture package",
+    "verificationScope": "decision contract behavior",
+    "siteMutationInScope": false,
+    "seoOutcomeInScope": false
+  },
+  "reportSummary": {
+    "collection": {
+      "state": "available",
+      "window": {
+        "from": null,
+        "to": null
+      },
+      "coverage": "All declared decision evidence rows are available for the declared mode scope.",
+      "observedCount": 1,
+      "expectedCount": 1,
+      "failedCount": 0
+    },
+    "strongestPermittedConclusion": "Only the explicitly declared scope and status of the validated decisions are supported.",
+    "topRiskOrGap": "No risk-free or complete-scope conclusion is projected beyond the declared decision scope.",
+    "nextAction": "Review decision self_asserted_technical_pass only within its declared scope. This summary does not authorize apply, publish, deploy, runtime claims, or new pages.",
+    "approval": {
+      "apply": "not_requested",
+      "publish": "not_requested"
+    },
+    "decisionIds": [
+      "self_asserted_technical_pass"
+    ],
+    "projection": {
+      "strongestKind": "bounded_scope",
+      "topRiskKind": "bounded_scope",
+      "nextActionKind": "review_bounded_scope",
+      "nextActionDecisionId": "self_asserted_technical_pass"
+    }
+  },
+  "decisions": [
+    {
+      "decisionId": "self_asserted_technical_pass",
+      "decisionDomain": "operations",
+      "status": "pass",
+      "priorities": {
+        "seoImpactPriority": "none",
+        "operationalPriority": "P2",
+        "reviewPriority": "P2",
+        "releaseBlocking": false,
+        "releaseBlockReason": null
+      },
+      "ruleIds": [],
+      "scope": {
+        "site": "local",
+        "environment": "local",
+        "observedAt": "2026-07-30T12:00:00Z",
+        "affectedCount": 0,
+        "totalCount": 1
+      },
+      "collection": {
+        "state": "available",
+        "valueState": "observed",
+        "value": {
+          "exitCode": 0
+        },
+        "observedCount": 1,
+        "expectedCount": 1,
+        "failedCount": 0,
+        "scopeComplete": true
+      },
+      "observationRefs": [],
+      "ruleSupportRefs": [],
+      "implementationProofRefs": [],
+      "technicalVerificationRefs": [
+        {
+          "id": "receipt-self",
+          "sourceType": "verifier_run",
+          "artifactHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+        }
+      ],
+      "outcomeMetricRefs": [],
+      "reason": "The record author asserted that the verifier passed.",
+      "nextAction": "Accept it.",
+      "confidence": "medium",
+      "automationPermission": "read",
+      "technicalVerification": {
+        "state": "passed",
+        "receipts": [
+          {
+            "id": "receipt-self",
+            "sourceHash": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "entrypoint": "node fake.mjs",
+            "verifierKind": "fixture",
+            "assertions": 1,
+            "failures": 0
+          }
+        ]
+      },
+      "outcomeEvaluation": {
+        "state": "not_measured",
+        "causalLanguageAllowed": false
+      }
+    }
+  ]
+}

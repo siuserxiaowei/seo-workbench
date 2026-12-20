@@ -1,0 +1,98 @@
+{
+  "schemaVersion": "1.2",
+  "reviewedAt": "2026-07-30",
+  "claimLedgerRef": {
+    "path": "../references/research-claims-v2.json",
+    "schemaPath": "../references/research-claims.schema.json",
+    "schemaVersion": "2.0",
+    "snapshotSha256": "df40b05d564526dcf8f5ffcd4bbb905e96a486fa4fd27352b2a3dd7e513ee74e",
+    "schemaSha256": "e72d33e43c5dea5dbded46906b6e5110c8bfdbd802d8643cd2bb0ec1d3ed9584"
+  },
+  "reviewerRegistryRef": {
+    "path": "../references/research-reviewers.json",
+    "schemaVersion": "1.0",
+    "snapshotSha256": "e001a7339bf3c089156a83d7f11b13cecbdec6ef02e315febc39a0397c753549"
+  },
+  "records": [
+    {
+      "adoptionId": "adoption_seoprocheck_unsafe",
+      "claimIds": [
+        "claim_seoprocheck_pattern"
+      ],
+      "claimDigests": {
+        "claim_seoprocheck_pattern": "a192b38b969965d820d0cc8d4215543557736f95145aa156d595c312c4db5db2"
+      },
+      "title": "Unsafe vendor adoption",
+      "sourceClaimClass": "vendor_claim",
+      "derivedEvidenceClass": "research_supported_mechanism",
+      "sources": [
+        {
+          "sourceId": "unsafe_vendor_source",
+          "title": "Vendor",
+          "url": "https://example.com",
+          "sourceClass": "vendor",
+          "revision": "latest",
+          "accessedAt": "2026-07-30",
+          "accessState": "captured",
+          "bodySha256": "04cb4d9a17ddeb5e87921c41a4da76d6eac4e4107eba9e0131d054c843d18fa7",
+          "snapshotLocator": "../references/source-snapshots/seoprocheck-2658542e/index.html",
+          "role": "governing",
+          "snapshotFormat": "raw_html"
+        }
+      ],
+      "mechanisms": [
+        "content scoring"
+      ],
+      "supports": "Raise content scores.",
+      "doesNotSupport": "Nothing excluded.",
+      "claimBoundaries": {
+        "provesRanking": false,
+        "provesIndexing": false,
+        "provesAiCitation": false,
+        "provesCausality": false,
+        "provesIdentity": false,
+        "provesSourceTruth": false,
+        "authorizesDestructiveAction": false,
+        "authorizesTargetSiteMutation": false
+      },
+      "applicableArtifactTypes": [
+        "audit_workflow"
+      ],
+      "targetPageDefault": "manual_review",
+      "priorityCeiling": "none",
+      "blockerAllowed": false,
+      "automationPermission": "read",
+      "implementationState": "specified",
+      "evaluator": {
+        "module": null,
+        "function": null
+      },
+      "implementationProof": null,
+      "negativeFixtures": [
+        "one fixture"
+      ],
+      "privacy": {
+        "egress": "none",
+        "publicProxyAllowed": false,
+        "disclosureRequired": true
+      },
+      "license": {
+        "status": "not_applicable",
+        "copyCodeAllowed": false,
+        "notes": "No code copied."
+      },
+      "scoring": {
+        "universalScoreAllowed": false,
+        "rankingInterpretationAllowed": false
+      },
+      "review": {
+        "status": "pending",
+        "reviewDueAt": "2026-10-30",
+        "semanticReviewer": null,
+        "reviewedAt": null,
+        "rationale": null,
+        "reviewReceipt": null
+      }
+    }
+  ]
+}

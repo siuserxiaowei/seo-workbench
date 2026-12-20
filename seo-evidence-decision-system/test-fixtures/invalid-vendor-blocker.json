@@ -1,0 +1,108 @@
+{
+  "schemaVersion": "2.3",
+  "mode": "target_site",
+  "modeContext": {
+    "site": "example.com",
+    "locales": [
+      "en"
+    ],
+    "pageTemplates": [
+      "generic"
+    ],
+    "conversionPaths": [
+      "primary product task"
+    ],
+    "evidenceWindow": {
+      "from": null,
+      "to": null
+    },
+    "allowNewPages": false,
+    "uiFrozen": false,
+    "authorizedChangeScope": "patch_preview"
+  },
+  "reportSummary": {
+    "collection": {
+      "state": "available",
+      "window": {
+        "from": null,
+        "to": null
+      },
+      "coverage": "All declared decision evidence rows are available for the declared mode scope.",
+      "observedCount": 1,
+      "expectedCount": 1,
+      "failedCount": 0
+    },
+    "strongestPermittedConclusion": "A release-blocking decision is unresolved; only that blocked decision state is supported.",
+    "topRiskOrGap": "An unresolved structured policy block is release-blocking.",
+    "nextAction": "Resolve the structured release block in decision vendor_blocker. This summary does not authorize apply, publish, deploy, runtime claims, or new pages.",
+    "approval": {
+      "apply": "not_requested",
+      "publish": "not_requested"
+    },
+    "decisionIds": [
+      "vendor_blocker"
+    ],
+    "projection": {
+      "strongestKind": "release_blocked",
+      "topRiskKind": "release_blocker",
+      "nextActionKind": "resolve_release_block",
+      "nextActionDecisionId": "vendor_blocker"
+    }
+  },
+  "decisions": [
+    {
+      "decisionId": "vendor_blocker",
+      "status": "blocked",
+      "ruleIds": [
+        "vendor_rule"
+      ],
+      "scope": {
+        "site": "example.com",
+        "environment": "production",
+        "observedAt": null,
+        "affectedCount": null,
+        "totalCount": null
+      },
+      "collection": {
+        "state": "available",
+        "valueState": "not_applicable",
+        "value": null,
+        "observedCount": 1,
+        "expectedCount": 1,
+        "failedCount": 0,
+        "scopeComplete": true
+      },
+      "observationRefs": [],
+      "ruleSupportRefs": [
+        {
+          "id": "vendor_score",
+          "evidenceClass": "vendor_claim",
+          "decisive": true
+        }
+      ],
+      "implementationProofRefs": [],
+      "technicalVerificationRefs": [],
+      "outcomeMetricRefs": [],
+      "reason": "A vendor score is low.",
+      "nextAction": "Block release.",
+      "confidence": "low",
+      "automationPermission": "read",
+      "technicalVerification": {
+        "state": "not_run",
+        "receipts": []
+      },
+      "outcomeEvaluation": {
+        "state": "awaiting_followup",
+        "causalLanguageAllowed": false
+      },
+      "decisionDomain": "seo_site",
+      "priorities": {
+        "seoImpactPriority": "P2",
+        "operationalPriority": "none",
+        "reviewPriority": "P2",
+        "releaseBlocking": false,
+        "releaseBlockReason": null
+      }
+    }
+  ]
+}

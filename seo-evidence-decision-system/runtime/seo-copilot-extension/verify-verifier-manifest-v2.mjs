@@ -1,0 +1,12 @@
+import { VERIFIER_ALLOWLIST, VERIFIER_MANIFEST, resolveManifestSelection, validateVerifierManifest } from "./verifier-manifest.mjs";
+const checks = [];
+const check = (name, ok) => checks.push([name, Boolean(ok)]);
+const report = validateVerifierManifest();
+check("manifest exactly covers disk verifier files", report.ok && report.disk.length === report.registered.length);
+check("manifest has no duplicate verifier IDs", report.duplicate.length === 0);
+check("full suite excludes only privileged runtime verifiers", VERIFIER_MANIFEST.suites.full.every((file) => !VERIFIER_MANIFEST.privileged.includes(file)) && VERIFIER_MANIFEST.suites.full.length > 0);
+check("empty selection fails closed", (() => { try { resolveManifestSelection({ files: [""] }); return false; } catch { return true; } })());
+check("unknown suite fails closed", (() => { try { resolveManifestSelection({ suite: "typo-suite" }); return false; } catch { return true; } })());
+check("explicit registered file is custom", resolveManifestSelection({ files: ["verify-static.mjs"] }).suite === "custom");
+check("all suite includes CLI-only verification", VERIFIER_MANIFEST.suites.all.includes("verify-prd-v2.mjs") && VERIFIER_ALLOWLIST.includes("verify-outcome-validation-v2.mjs"));
+let failed = 0; for (const [name, ok] of checks) { console.log(`${ok ? "PASS" : "FAIL"} ${name}`); if (!ok) failed += 1; } process.exitCode = failed ? 1 : 0;

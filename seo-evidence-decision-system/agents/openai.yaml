@@ -1,0 +1,4 @@
+interface:
+  display_name: "SEO Evidence Decision System · v2.6 本地版"
+  short_description: "站点审计、搜索更新与 AI 流量复核，保留未知项和审批边界"
+  default_prompt: "Use $seo-evidence-decision-system to route this as target-site, tool-library, research-ingestion, or outcome-review work; preserve unknowns, protect whole-page utility, and separate technical verification from outcomes."

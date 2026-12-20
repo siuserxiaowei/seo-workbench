@@ -1,0 +1,11 @@
+{
+  "schemaVersion": "1.0",
+  "sourceId": "seoprocheck_internal_links_readme",
+  "url": "https://github.com/seoprocheck/internal-link-opportunities/blob/62a60c08a62b393f347158d373eae9de83677ed1/README.md",
+  "revision": "62a60c08a62b393f347158d373eae9de83677ed1",
+  "accessedAt": "2026-07-30",
+  "observedBodySha256": "94880e1abf9eebb232ec5cf53f517c09c15a9201789e5f8be1aae02fa43969fd",
+  "redistribution": "remote_body_not_bundled",
+  "supports": "Research observation of preserving a candidate source sentence and producing inspectable internal-link proposals.",
+  "doesNotSupport": "Semantic relevance by itself, automatic link insertion, UI placement safety, ranking improvement, or reuse of remote prose or code."
+}

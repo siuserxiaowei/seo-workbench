@@ -1,0 +1,1863 @@
+{
+  "schemaVersion": "2.0",
+  "referenceDate": "2026-07-30",
+  "owner": "SEO Copilot maintainers",
+  "reviewPolicy": {
+    "protocolAndOfficialMonths": 6,
+    "paperMonths": 12,
+    "vendorAndHeuristicMonths": 3
+  },
+  "claims": [
+    {
+      "schemaVersion": "2.0",
+      "claimId": "claim_okf_v02_governance",
+      "evidenceClass": "vendor_claim",
+      "source": {
+        "title": "Open Knowledge Format v0.2 Specification",
+        "authorsOrPublisher": "GoogleCloudPlatform knowledge-catalog contributors",
+        "sourceType": "vendor",
+        "url": "https://github.com/GoogleCloudPlatform/knowledge-catalog/blob/3fcbb9f828c2f23d109c855ee403c3a4c81f3a96/okf/SPEC.md",
+        "publicationYear": 2026,
+        "publicationDateType": "published"
+      },
+      "statement": "Open Knowledge Format v0.2 defines source provenance, separate generated and verified metadata, lifecycle and staleness declarations, and an Attested Computation concept while avoiding a stored universal credibility score.",
+      "supports": "Using per-claim source identifiers and locators, separating generation from verification, scheduling evidence review, preserving raw trust facts, and attaching approved computations and receipts to consequential SEO evidence.",
+      "doesNotSupport": "Treating OKF as a Google Search product, ranking signal, Schema.org replacement, cryptographic identity or truth proof, mature universal runtime, or guarantee of indexing, ranking, AI citation, clicks, or revenue.",
+      "applicability": [
+        "Evidence provenance, lifecycle, review, and deterministic computation governance"
+      ],
+      "limitations": [
+        "The repository root states that its contents are not an official Google product",
+        "The specification is an early v0.2 format and its attestation runtime protocol remains incomplete",
+        "Generated, verified, human-prefixed actor, status, and staleness values are producer declarations rather than authenticated truth",
+        "The reviewed SPEC.md revision is 3fcbb9f828c2f23d109c855ee403c3a4c81f3a96 with SHA-256 5a3311d270bebb16d558010e75064f5b75323f284992641732b1c8097511f948",
+        "vendor_claim is the registry's conservative bucket for this project-authored specification; it does not mean OKF is a commercial vendor or Google Search guidance"
+      ],
+      "productMappings": [
+        {
+          "treeId": "governance_research_tree_v2",
+          "branchId": "claim_ledger",
+          "module": "evidence-trust.mjs",
+          "function": "buildEvidenceEnvelope",
+          "verification": "Evidence Trust fixtures require stable source IDs and hashes, separate generation and verification artifacts, fail-closed lifecycle and verification tiers, structured trust boundaries, and computation receipts without a credibility score.",
+          "implementationStatus": "specified"
+        }
+      ],
+      "accessedAt": "2026-07-30",
+      "lastReviewedAt": "2026-07-30",
+      "reviewDueAt": "2026-10-30",
+      "owner": "SEO research owner",
+      "status": "under_review",
+      "statementType": "paraphrase",
+      "sourceLocator": "Pinned SPEC revision 3fcbb9f: sections 1, 5.1-5.5, 10, 11, 12 deferred work, and 13; cross-checked against the packaged pinned repository root disclaimer. The 2026-07-29 Search Engine Journal discovery article is bound only by a packaged observation receipt; its remote body is not bundled for offline semantic re-review. The linked Google Cloud announcement was unavailable and is not used for semantic support.",
+      "accuracyReview": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewedAt": null,
+        "rationale": "Primary specification locations and explicit non-search boundaries are recorded, but no independently authenticated semantic reviewer attestation is attached.",
+        "nextAction": "A named research reviewer must compare the ledger statement, limitations, specification revision, and repository disclaimer before accepting or rejecting the claim."
+      },
+      "quotedText": null
+    },
+    {
+      "schemaVersion": "2.0",
+      "claimId": "claim_seoprocheck_pattern",
+      "evidenceClass": "vendor_claim",
+      "source": {
+        "title": "SEO ProCheck",
+        "authorsOrPublisher": "SEO ProCheck project",
+        "sourceType": "vendor",
+        "url": "https://seoprocheck.github.io/",
+        "publicationYear": null,
+        "publicationDateType": "living_document_unknown"
+      },
+      "statement": "At packaged pinned revisions, SEO ProCheck presents product patterns for corpus-relative content comparison, near-duplicate candidates, source-led competitor headings, answer-extractability observations, internal-link source sentences, and browser-side input-preview workflows alongside fixed grades and heuristics.",
+      "supports": "A product hypothesis for corpus-relative comparison, near-duplicate manual-review candidates, source-led competitor headings, answer-extractability observations, candidate internal-link source sentences, and a short input-preview-copy workflow. Page-type-relative comparison and boilerplate subtraction are local safety extensions, not observed SEO ProCheck guarantees.",
+      "doesNotSupport": "Adopting fixed word, density, title, meta, H1, readability, AI-readiness, entity, crawler-coverage, or schema-gap scores as search-engine rules; treating llms.txt, Schema, FAQ, answer formatting, or citation formatting as a citation guarantee; diagnosing decay or cannibalization causally from concurrent changes; using undisclosed public CORS proxies; or automatically merging, redirecting, noindexing, deleting, rewriting, or publishing.",
+      "applicability": [
+        "SEO audit workflow, content-corpus comparison, performance evidence, internal-link proposals, and CLI verification design"
+      ],
+      "limitations": [
+        "This is a project and product-pattern observation, not official search-engine guidance or independent outcome evidence",
+        "Public browser UI or source licensing was not established, so no browser code or UI is copied",
+        "The observed content benchmark is corpus-relative; page-type stratification is a local safety improvement that requires its own validation",
+        "The pinned browser repository did not expose an established license during review, so its source and UI are not copied",
+        "Several pinned live-check browser tools were observed to use public proxy egress, but their exact source files are not part of this adoption package; the observation remains a rejected research note rather than direct-origin evidence",
+        "Field/lab, robots, log, Schema, structured CLI-output, and selftest details are not adopted until exact fixed sources or independently bound run receipts are packaged"
+      ],
+      "productMappings": [
+        {
+          "treeId": "governance_research_tree_v2",
+          "branchId": "proof_acceptance",
+          "module": "content-quality.mjs",
+          "function": "buildContentCorpusAnalysis",
+          "verification": "Content-quality and related module fixtures test boilerplate subtraction, page-type-relative comparison, near-duplicate manual review, field/lab separation, candidate source sentences, and unknown preservation without adopting vendor grades.",
+          "implementationStatus": "specified"
+        }
+      ],
+      "accessedAt": "2026-07-30",
+      "lastReviewedAt": "2026-07-30",
+      "reviewDueAt": "2026-10-30",
+      "owner": "Product research owner",
+      "status": "under_review",
+      "statementType": "paraphrase",
+      "sourceLocator": "Packaged observation receipts bind browser commit 2658542e index.html and AGENTS.md; Thin Content Enrich README 32ed32f sections Approach/Signals/Output; Content Brief Builder README 356d9ca sections Workflow/Output; Answer Block Auditor README 4bdfd90 sections Checks/Scoring; and Internal Link Opportunities README 62a60c0 sections How it works/Output. Their remote bodies are not bundled for offline semantic re-review. Other project observations are not semantic support.",
+      "accuracyReview": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewedAt": null,
+        "rationale": "The product pattern and rejected extrapolations are recorded, but no independent semantic reviewer attestation or outcome study is attached.",
+        "nextAction": "A named reviewer must recheck the public product and repository revision, licensing boundaries, and each absorbed mechanism before changing this status."
+      },
+      "quotedText": null
+    },
+    {
+      "schemaVersion": "2.0",
+      "claimId": "claim_google_search_essentials",
+      "evidenceClass": "official_guidance",
+      "source": {
+        "title": "Google Search Essentials",
+        "authorsOrPublisher": "Google Search Central",
+        "sourceType": "official",
+        "url": "https://developers.google.cn/search/docs/essentials?hl=zh-cn",
+        "publicationYear": null,
+        "publicationDateType": "living_document_unknown"
+      },
+      "statement": "Google describes technical access, spam policies, helpful content, crawlable links, and descriptive page signals as baseline eligibility and best-practice concerns.",
+      "supports": "Using crawl access, indexability, policy, and visible-content checks as evidence-backed gates.",
+      "doesNotSupport": "A guarantee that passing the checks causes indexing, ranking, clicks, or revenue.",
+      "applicability": [
+        "Public pages intended for organic search discovery"
+      ],
+      "limitations": [
+        "Public documentation describes requirements and guidance, not a complete ranking algorithm"
+      ],
+      "productMappings": [
+        {
+          "treeId": "visibility_tree_v2",
+          "branchId": "access",
+          "module": "visibility-gates.mjs",
+          "function": "evaluateAccessGate",
+          "verification": "Golden crawl fixtures distinguish direct access blockers from recommendations.",
+          "implementationStatus": "specified"
+        }
+      ],
+      "accessedAt": "2026-07-14",
+      "lastReviewedAt": "2026-07-14",
+      "reviewDueAt": "2027-01-14",
+      "owner": "SEO research owner",
+      "status": "under_review",
+      "statementType": "paraphrase",
+      "sourceLocator": "Page headings 'Technical requirements', 'Spam policies', and 'Key best practices'.",
+      "accuracyReview": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewedAt": null,
+        "rationale": "The source location and bounded interpretation are recorded, but this documentation release has no independent semantic reviewer attestation.",
+        "nextAction": "A named research reviewer must compare the claim with the located source text before changing this status to accepted or rejected."
+      },
+      "quotedText": null
+    },
+    {
+      "schemaVersion": "2.0",
+      "claimId": "claim_google_people_first",
+      "evidenceClass": "official_guidance",
+      "source": {
+        "title": "Creating helpful, reliable, people-first content",
+        "authorsOrPublisher": "Google Search Central",
+        "sourceType": "official",
+        "url": "https://developers.google.cn/search/docs/fundamentals/creating-helpful-content?hl=en",
+        "publicationYear": null,
+        "publicationDateType": "living_document_unknown"
+      },
+      "statement": "Google advises creating content for people and explicitly challenges writing to a preferred word count merely because an SEO recommendation says so.",
+      "supports": "Replacing universal word-count scoring with page-type, intent, originality, and user-value review.",
+      "doesNotSupport": "A deterministic helpful-content score or a universal minimum and maximum word count.",
+      "applicability": [
+        "Editorial, product, UGC, ecommerce, local, and publisher content intended for search"
+      ],
+      "limitations": [
+        "The guidance is qualitative and must be operationalized without pretending to reproduce Google's systems"
+      ],
+      "productMappings": [
+        {
+          "treeId": "demand_relevance_tree_v2",
+          "branchId": "topic_coverage",
+          "module": "content-quality-v2.mjs",
+          "function": "evaluateTopicCoverageGate",
+          "verification": "Fixtures prove that short complete pages can pass and long repetitive pages can require action.",
+          "implementationStatus": "specified"
+        }
+      ],
+      "accessedAt": "2026-07-14",
+      "lastReviewedAt": "2026-07-14",
+      "reviewDueAt": "2027-01-14",
+      "owner": "SEO research owner",
+      "status": "under_review",
+      "statementType": "paraphrase",
+      "sourceLocator": "Sections 'Focus on people-first content', 'Avoid creating search engine-first content', and the word-count question in the self-assessment checklist.",
+      "accuracyReview": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewedAt": null,
+        "rationale": "The source location and bounded interpretation are recorded, but this documentation release has no independent semantic reviewer attestation.",
+        "nextAction": "A named research reviewer must compare the claim with the located source text before changing this status to accepted or rejected."
+      },
+      "quotedText": null
+    },
+    {
+      "schemaVersion": "2.0",
+      "claimId": "claim_google_page_experience",
+      "evidenceClass": "official_guidance",
+      "source": {
+        "title": "Understanding page experience in Google Search results",
+        "authorsOrPublisher": "Google Search Central",
+        "sourceType": "official",
+        "url": "https://developers.google.cn/search/docs/appearance/page-experience?hl=en",
+        "publicationYear": null,
+        "publicationDateType": "living_document_unknown"
+      },
+      "statement": "Google describes page experience as a combination of user-facing aspects and states that good Core Web Vitals alone do not guarantee high rankings.",
+      "supports": "Combining mobile layout, accessibility, intrusive elements, security, and CWV evidence in an experience gate.",
+      "doesNotSupport": "Treating one performance metric or a passing CWV label as a ranking guarantee.",
+      "applicability": [
+        "Pages with user-facing search landing experiences"
+      ],
+      "limitations": [
+        "Some experience signals require field data or human observation and may remain unavailable"
+      ],
+      "productMappings": [
+        {
+          "treeId": "experience_conversion_tree_v2",
+          "branchId": "mobile_accessibility_cwv",
+          "module": "ux-guard.mjs",
+          "function": "evaluateAccessibilityExperienceGate",
+          "verification": "Desktop and mobile fixtures keep CWV, overlap, accessibility, and human review as separate evidence.",
+          "implementationStatus": "specified"
+        }
+      ],
+      "accessedAt": "2026-07-14",
+      "lastReviewedAt": "2026-07-14",
+      "reviewDueAt": "2027-01-14",
+      "owner": "UX research owner",
+      "status": "under_review",
+      "statementType": "paraphrase",
+      "sourceLocator": "Sections 'Self-assess your content's page experience' and FAQ 'How important is page experience to ranking success?'.",
+      "accuracyReview": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewedAt": null,
+        "rationale": "The source location and bounded interpretation are recorded, but this documentation release has no independent semantic reviewer attestation.",
+        "nextAction": "A named research reviewer must compare the claim with the located source text before changing this status to accepted or rejected."
+      },
+      "quotedText": null
+    },
+    {
+      "schemaVersion": "2.0",
+      "claimId": "claim_google_ai_features",
+      "evidenceClass": "official_guidance",
+      "source": {
+        "title": "AI features and your website",
+        "authorsOrPublisher": "Google Search Central",
+        "sourceType": "official",
+        "url": "https://developers.google.cn/search/docs/appearance/ai-features?hl=en",
+        "publicationYear": null,
+        "publicationDateType": "living_document_unknown"
+      },
+      "statement": "Google states that AI Overviews and AI Mode do not require special AI files or special schema beyond established SEO fundamentals and accurate structured data.",
+      "supports": "Keeping AI-search recommendations grounded in crawlability, visible text, internal links, experience, and accurate markup.",
+      "doesNotSupport": "Inventing an AI-only schema, guaranteed citation recipe, or claim that one prompt observation represents persistent visibility.",
+      "applicability": [
+        "Pages evaluated for Google AI-feature eligibility or citations"
+      ],
+      "limitations": [
+        "AI feature appearance and citations vary over time, query, locale, model, and system behavior"
+      ],
+      "productMappings": [
+        {
+          "treeId": "authority_citation_tree_v2",
+          "branchId": "ai_mentions_citations",
+          "module": "ai-visibility-v2.mjs",
+          "function": "evaluateAiCitationGate",
+          "verification": "Prompt fixtures require versioned observations and reject special-schema ranking claims.",
+          "implementationStatus": "specified"
+        }
+      ],
+      "accessedAt": "2026-07-14",
+      "lastReviewedAt": "2026-07-14",
+      "reviewDueAt": "2027-01-14",
+      "owner": "AI visibility research owner",
+      "status": "under_review",
+      "statementType": "paraphrase",
+      "sourceLocator": "Sections 'How to appear in AI features', 'Technical requirements for appearing in AI features', and 'SEO best practices'.",
+      "accuracyReview": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewedAt": null,
+        "rationale": "The source location and bounded interpretation are recorded, but this documentation release has no independent semantic reviewer attestation.",
+        "nextAction": "A named research reviewer must compare the claim with the located source text before changing this status to accepted or rejected."
+      },
+      "quotedText": null
+    },
+    {
+      "schemaVersion": "2.0",
+      "claimId": "claim_google_crawl_budget",
+      "evidenceClass": "official_guidance",
+      "source": {
+        "title": "Crawl budget management for large sites",
+        "authorsOrPublisher": "Google Search Central",
+        "sourceType": "official",
+        "url": "https://developers.google.cn/crawling/docs/crawl-budget?hl=en",
+        "publicationYear": null,
+        "publicationDateType": "living_document_unknown"
+      },
+      "statement": "Google scopes advanced crawl-budget guidance mainly to very large, rapidly changing, or substantially discovered-but-not-indexed sites.",
+      "supports": "Conditioning crawl-budget diagnostics on site scale, change frequency, logs, and indexing evidence.",
+      "doesNotSupport": "Using an arbitrary 10000-URL threshold as a Google rule or claiming crawl budget is every site's main problem.",
+      "applicability": [
+        "Large sites, rapidly changing sites, or sites with material discovery and indexing gaps"
+      ],
+      "limitations": [
+        "Exact crawl allocation is search-system controlled and cannot be inferred from sitemap size alone"
+      ],
+      "productMappings": [
+        {
+          "treeId": "visibility_tree_v2",
+          "branchId": "discovery",
+          "module": "discovery-gates.mjs",
+          "function": "evaluateDiscoveryGate",
+          "verification": "Small-site and large-site fixtures receive different crawl-budget applicability states.",
+          "implementationStatus": "specified"
+        }
+      ],
+      "accessedAt": "2026-07-14",
+      "lastReviewedAt": "2026-07-14",
+      "reviewDueAt": "2027-01-14",
+      "owner": "Technical SEO research owner",
+      "status": "under_review",
+      "statementType": "paraphrase",
+      "sourceLocator": "Sections 'Who this guide is for', 'Crawl capacity limit', 'Crawl demand', and 'Best practices'.",
+      "accuracyReview": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewedAt": null,
+        "rationale": "The source location and bounded interpretation are recorded, but this documentation release has no independent semantic reviewer attestation.",
+        "nextAction": "A named research reviewer must compare the claim with the located source text before changing this status to accepted or rejected."
+      },
+      "quotedText": null
+    },
+    {
+      "schemaVersion": "2.0",
+      "claimId": "claim_google_structured_data",
+      "evidenceClass": "official_guidance",
+      "source": {
+        "title": "General structured data guidelines",
+        "authorsOrPublisher": "Google Search Central",
+        "sourceType": "official",
+        "url": "https://developers.google.cn/search/docs/appearance/structured-data/sd-policies?hl=en",
+        "publicationYear": null,
+        "publicationDateType": "living_document_unknown"
+      },
+      "statement": "Google requires structured data to represent visible page content and says valid markup provides eligibility rather than a guaranteed rich result.",
+      "supports": "Validating schema syntax, visible-content parity, relevance, and supported feature policy separately.",
+      "doesNotSupport": "Adding invisible SEO copy, guaranteeing ranking, or guaranteeing that a rich result will be shown.",
+      "applicability": [
+        "Pages that publish structured data"
+      ],
+      "limitations": [
+        "Eligibility and actual search presentation remain external states"
+      ],
+      "productMappings": [
+        {
+          "treeId": "visibility_tree_v2",
+          "branchId": "interpretation",
+          "module": "interpretation-gates.mjs",
+          "function": "evaluateInterpretationGate",
+          "verification": "Schema fixtures separate parse validity, visible parity, eligibility, and external result state.",
+          "implementationStatus": "specified"
+        }
+      ],
+      "accessedAt": "2026-07-14",
+      "lastReviewedAt": "2026-07-14",
+      "reviewDueAt": "2027-01-14",
+      "owner": "Structured data research owner",
+      "status": "under_review",
+      "statementType": "paraphrase",
+      "sourceLocator": "Sections 'Technical guidelines' and 'Quality guidelines', especially 'Access', 'Content', 'Relevance', and 'Completeness'.",
+      "accuracyReview": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewedAt": null,
+        "rationale": "The source location and bounded interpretation are recorded, but this documentation release has no independent semantic reviewer attestation.",
+        "nextAction": "A named research reviewer must compare the claim with the located source text before changing this status to accepted or rejected."
+      },
+      "quotedText": null
+    },
+    {
+      "schemaVersion": "2.0",
+      "claimId": "claim_google_canonical",
+      "evidenceClass": "official_guidance",
+      "source": {
+        "title": "How to specify a canonical URL with rel=canonical and other methods",
+        "authorsOrPublisher": "Google Search Central",
+        "sourceType": "official",
+        "url": "https://developers.google.cn/search/docs/crawling-indexing/consolidate-duplicate-urls?hl=en",
+        "publicationYear": null,
+        "publicationDateType": "living_document_unknown"
+      },
+      "statement": "Google describes canonical signals as methods for selecting a representative URL among duplicate or very similar pages, with redirects and rel=canonical being stronger signals than sitemap inclusion.",
+      "supports": "Evaluating canonical consistency in duplicate clusters and combining multiple signals.",
+      "doesNotSupport": "Treating every missing canonical element as an indexing blocker or assuming the declared canonical is always selected.",
+      "applicability": [
+        "Duplicate, near-duplicate, parameterized, syndicated, or multi-URL content clusters"
+      ],
+      "limitations": [
+        "Search engines may choose a different canonical; authoritative selection requires external evidence"
+      ],
+      "productMappings": [
+        {
+          "treeId": "visibility_tree_v2",
+          "branchId": "indexability_canonical",
+          "module": "indexability-gates.mjs",
+          "function": "evaluateCanonicalGate",
+          "verification": "Canonical fixtures distinguish absent standalone hints from conflicting duplicate-cluster signals.",
+          "implementationStatus": "specified"
+        }
+      ],
+      "accessedAt": "2026-07-14",
+      "lastReviewedAt": "2026-07-14",
+      "reviewDueAt": "2027-01-14",
+      "owner": "Technical SEO research owner",
+      "status": "under_review",
+      "statementType": "paraphrase",
+      "sourceLocator": "Sections 'Comparison of canonicalization methods', 'Use rel=canonical link annotations', 'Use a sitemap', and 'Use redirects'.",
+      "accuracyReview": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewedAt": null,
+        "rationale": "The source location and bounded interpretation are recorded, but this documentation release has no independent semantic reviewer attestation.",
+        "nextAction": "A named research reviewer must compare the claim with the located source text before changing this status to accepted or rejected."
+      },
+      "quotedText": null
+    },
+    {
+      "schemaVersion": "2.0",
+      "claimId": "claim_google_javascript_seo",
+      "evidenceClass": "official_guidance",
+      "source": {
+        "title": "Understand the JavaScript SEO basics",
+        "authorsOrPublisher": "Google Search Central",
+        "sourceType": "official",
+        "url": "https://developers.google.cn/search/docs/crawling-indexing/javascript/javascript-seo-basics?hl=en",
+        "publicationYear": null,
+        "publicationDateType": "living_document_unknown"
+      },
+      "statement": "Google documents crawling, rendering, and indexing as distinct processing stages for JavaScript pages and recommends making essential content and links discoverable.",
+      "supports": "Comparing raw HTML, rendered DOM, resources, links, and error states before diagnosing rendering risk.",
+      "doesNotSupport": "Declaring client-rendered content unindexable without rendered or indexing evidence.",
+      "applicability": [
+        "JavaScript-rendered or hybrid pages"
+      ],
+      "limitations": [
+        "A local renderer cannot prove Google's rendered output or selected indexed content"
+      ],
+      "productMappings": [
+        {
+          "treeId": "visibility_tree_v2",
+          "branchId": "access",
+          "module": "rendering-gates.mjs",
+          "function": "evaluateRenderingGate",
+          "verification": "SSR, CSR, blocked-resource, and renderer-failure fixtures produce distinct statuses.",
+          "implementationStatus": "specified"
+        }
+      ],
+      "accessedAt": "2026-07-14",
+      "lastReviewedAt": "2026-07-14",
+      "reviewDueAt": "2027-01-14",
+      "owner": "Rendering research owner",
+      "status": "under_review",
+      "statementType": "paraphrase",
+      "sourceLocator": "Section 'How Google processes JavaScript' plus guidance for status codes, canonical injection, robots meta tags, and structured data.",
+      "accuracyReview": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewedAt": null,
+        "rationale": "The source location and bounded interpretation are recorded, but this documentation release has no independent semantic reviewer attestation.",
+        "nextAction": "A named research reviewer must compare the claim with the located source text before changing this status to accepted or rejected."
+      },
+      "quotedText": null
+    },
+    {
+      "schemaVersion": "2.0",
+      "claimId": "claim_google_robots_meta",
+      "evidenceClass": "official_guidance",
+      "source": {
+        "title": "Robots meta tag, data-nosnippet, and X-Robots-Tag specifications",
+        "authorsOrPublisher": "Google Search Central",
+        "sourceType": "official",
+        "url": "https://developers.google.cn/search/docs/crawling-indexing/robots-meta-tag?hl=en",
+        "publicationYear": null,
+        "publicationDateType": "living_document_unknown"
+      },
+      "statementType": "paraphrase",
+      "statement": "Google documents noindex as a robots directive that prevents a page or resource from being shown in Google Search results when the crawler can access and process the directive.",
+      "supports": "Treating a directly observed unintended production noindex or X-Robots-Tag on an explicitly approved indexable page as an indexability blocker.",
+      "doesNotSupport": "Assuming every noindex is accidental, diagnosing noindex from robots.txt alone, or guaranteeing immediate reindexing after removal.",
+      "applicability": [
+        "Production pages with explicit index intent and directly observed meta robots or X-Robots-Tag directives"
+      ],
+      "limitations": [
+        "A crawler must be allowed to access the page to observe the directive; removal changes eligibility but does not prove later indexing or ranking"
+      ],
+      "productMappings": [
+        {
+          "treeId": "visibility_tree_v2",
+          "branchId": "indexability_canonical",
+          "module": "indexability-gates.mjs",
+          "function": "evaluateNoindexGate",
+          "verification": "Fixtures separate approved index intent plus direct noindex evidence from intentional exclusions, inaccessible pages, and post-removal external indexing state.",
+          "implementationStatus": "specified"
+        }
+      ],
+      "accessedAt": "2026-07-14",
+      "lastReviewedAt": "2026-07-14",
+      "reviewDueAt": "2027-01-14",
+      "owner": "Technical SEO research owner",
+      "status": "under_review",
+      "sourceLocator": "Sections 'Using the robots meta tag', 'Using the X-Robots-Tag HTTP header', and directive reference entry 'noindex'.",
+      "accuracyReview": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewedAt": null,
+        "rationale": "The source location and bounded interpretation are recorded, but this documentation release has no independent semantic reviewer attestation.",
+        "nextAction": "A named research reviewer must compare the claim with the located source text before changing this status to accepted or rejected."
+      },
+      "quotedText": null
+    },
+    {
+      "schemaVersion": "2.0",
+      "claimId": "claim_bing_webmaster_guidelines",
+      "evidenceClass": "official_guidance",
+      "source": {
+        "title": "Bing Webmaster Guidelines",
+        "authorsOrPublisher": "Microsoft Bing",
+        "sourceType": "official",
+        "url": "https://www.bing.com/webmasters/help/webmaster-guidelines-30fba23a",
+        "publicationYear": null,
+        "publicationDateType": "living_document_unknown"
+      },
+      "statement": "Bing publishes crawl, index, content-quality, linking, and abuse guidance for sites seeking Bing visibility.",
+      "supports": "Keeping cross-engine protocol and policy checks distinct from Google-only behavior.",
+      "doesNotSupport": "Assuming Bing and Google rank pages identically or that one engine's external state proves the other's.",
+      "applicability": [
+        "Sites targeting Bing discovery or IndexNow workflows"
+      ],
+      "limitations": [
+        "Guidance does not disclose the full ranking system"
+      ],
+      "productMappings": [
+        {
+          "treeId": "governance_research_tree_v2",
+          "branchId": "claim_ledger",
+          "module": "research-registry.mjs",
+          "function": "evaluateClaimLedgerGate",
+          "verification": "Claim fixtures preserve source engine and prevent cross-engine outcome substitution.",
+          "implementationStatus": "specified"
+        }
+      ],
+      "accessedAt": "2026-07-14",
+      "lastReviewedAt": "2026-07-14",
+      "reviewDueAt": "2027-01-14",
+      "owner": "SEO research owner",
+      "status": "under_review",
+      "statementType": "paraphrase",
+      "sourceLocator": "Bing Webmaster Guidelines page subsections covering crawlability, indexability, content quality, links, and abusive practices.",
+      "accuracyReview": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewedAt": null,
+        "rationale": "The source location and bounded interpretation are recorded, but this documentation release has no independent semantic reviewer attestation.",
+        "nextAction": "A named research reviewer must compare the claim with the located source text before changing this status to accepted or rejected."
+      },
+      "quotedText": null
+    },
+    {
+      "schemaVersion": "2.0",
+      "claimId": "claim_indexnow_protocol",
+      "evidenceClass": "protocol_constraint",
+      "source": {
+        "title": "IndexNow Protocol Documentation",
+        "authorsOrPublisher": "IndexNow",
+        "sourceType": "official",
+        "url": "https://www.indexnow.org/documentation",
+        "publicationYear": null,
+        "publicationDateType": "living_document_unknown"
+      },
+      "statement": "IndexNow specifies authenticated URL-change notifications to participating search engines and defines request and key requirements.",
+      "supports": "Validating IndexNow request structure, ownership key handling, response evidence, and retry boundaries.",
+      "doesNotSupport": "Claiming a submitted URL was crawled, indexed, ranked, or shown to users.",
+      "applicability": [
+        "Sites explicitly configured for a participating IndexNow endpoint"
+      ],
+      "limitations": [
+        "Submission is a notification, not an indexing result"
+      ],
+      "productMappings": [
+        {
+          "treeId": "visibility_tree_v2",
+          "branchId": "discovery",
+          "module": "discovery-gates.mjs",
+          "function": "evaluateDiscoveryGate",
+          "verification": "Protocol fixtures distinguish valid submission proof from crawl and index proof.",
+          "implementationStatus": "specified"
+        }
+      ],
+      "accessedAt": "2026-07-14",
+      "lastReviewedAt": "2026-07-14",
+      "reviewDueAt": "2027-01-14",
+      "owner": "Protocol research owner",
+      "status": "under_review",
+      "statementType": "paraphrase",
+      "sourceLocator": "Sections 'Submitting One URL', 'Submitting set of URLs', 'Verifying ownership via the key', and 'Response format'.",
+      "accuracyReview": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewedAt": null,
+        "rationale": "The source location and bounded interpretation are recorded, but this documentation release has no independent semantic reviewer attestation.",
+        "nextAction": "A named research reviewer must compare the claim with the located source text before changing this status to accepted or rejected."
+      },
+      "quotedText": null
+    },
+    {
+      "schemaVersion": "2.0",
+      "claimId": "claim_rfc_9309_robots",
+      "evidenceClass": "protocol_constraint",
+      "source": {
+        "title": "RFC 9309: Robots Exclusion Protocol",
+        "authorsOrPublisher": "IETF",
+        "sourceType": "protocol",
+        "url": "https://datatracker.ietf.org/doc/html/rfc9309",
+        "publicationYear": 2022,
+        "publicationDateType": "published"
+      },
+      "statement": "RFC 9309 standardizes robots.txt parsing, user-agent grouping, allow and disallow matching, encoding, caching, and availability behavior.",
+      "supports": "Deterministic parser conformance and direct robots access diagnostics.",
+      "doesNotSupport": "Treating robots exclusion as authentication, removal from an index, or a guarantee that every crawler complies.",
+      "applicability": [
+        "HTTP robots.txt resources and standards-compliant crawlers"
+      ],
+      "limitations": [
+        "Crawler-specific extensions and historical behavior may differ and must be labeled separately"
+      ],
+      "productMappings": [
+        {
+          "treeId": "visibility_tree_v2",
+          "branchId": "access",
+          "module": "robots-rfc9309.mjs",
+          "function": "parseRobotsRfc9309",
+          "verification": "RFC examples and adversarial grouping fixtures pass deterministic parser tests.",
+          "implementationStatus": "specified"
+        }
+      ],
+      "accessedAt": "2026-07-14",
+      "lastReviewedAt": "2026-07-14",
+      "reviewDueAt": "2027-01-14",
+      "owner": "Protocol research owner",
+      "status": "under_review",
+      "statementType": "paraphrase",
+      "sourceLocator": "RFC 9309 Sections 2.2.1 through 2.2.4 for protocol definition, group matching, rule parsing, and file access results.",
+      "accuracyReview": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewedAt": null,
+        "rationale": "The source location and bounded interpretation are recorded, but this documentation release has no independent semantic reviewer attestation.",
+        "nextAction": "A named research reviewer must compare the claim with the located source text before changing this status to accepted or rejected."
+      },
+      "quotedText": null
+    },
+    {
+      "schemaVersion": "2.0",
+      "claimId": "claim_rfc_9110_http",
+      "evidenceClass": "protocol_constraint",
+      "source": {
+        "title": "RFC 9110: HTTP Semantics",
+        "authorsOrPublisher": "IETF",
+        "sourceType": "protocol",
+        "url": "https://datatracker.ietf.org/doc/html/rfc9110",
+        "publicationYear": 2022,
+        "publicationDateType": "published"
+      },
+      "statement": "RFC 9110 defines HTTP method, status-code, representation, caching-related, and header semantics used to interpret page responses.",
+      "supports": "Classifying direct HTTP failures, redirects, representation metadata, and response evidence without inventing search state.",
+      "doesNotSupport": "Equating a 200 response with indexability, quality, ranking, or successful rendering.",
+      "applicability": [
+        "HTTP resources evaluated by the crawler or page auditor"
+      ],
+      "limitations": [
+        "Search-system treatment requires additional robots, rendering, canonical, and external evidence"
+      ],
+      "productMappings": [
+        {
+          "treeId": "visibility_tree_v2",
+          "branchId": "access",
+          "module": "visibility-gates.mjs",
+          "function": "evaluateAccessGate",
+          "verification": "HTTP fixtures preserve status, redirect, header, and body evidence as separate fields.",
+          "implementationStatus": "specified"
+        }
+      ],
+      "accessedAt": "2026-07-14",
+      "lastReviewedAt": "2026-07-14",
+      "reviewDueAt": "2027-01-14",
+      "owner": "Protocol research owner",
+      "status": "under_review",
+      "statementType": "paraphrase",
+      "sourceLocator": "RFC 9110 Sections 6 through 10 for message semantics, methods, status codes, fields, and representation metadata.",
+      "accuracyReview": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewedAt": null,
+        "rationale": "The source location and bounded interpretation are recorded, but this documentation release has no independent semantic reviewer attestation.",
+        "nextAction": "A named research reviewer must compare the claim with the located source text before changing this status to accepted or rejected."
+      },
+      "quotedText": null
+    },
+    {
+      "schemaVersion": "2.0",
+      "claimId": "claim_rfc_6596_canonical",
+      "evidenceClass": "protocol_constraint",
+      "source": {
+        "title": "RFC 6596: The Canonical Link Relation",
+        "authorsOrPublisher": "IETF",
+        "sourceType": "protocol",
+        "url": "https://datatracker.ietf.org/doc/html/rfc6596",
+        "publicationYear": 2012,
+        "publicationDateType": "published"
+      },
+      "statement": "RFC 6596 defines the canonical link relation as identifying the preferred version among duplicative resources and documents usage constraints.",
+      "supports": "Checking link-relation syntax, URI resolution, and obvious contradictory canonical declarations.",
+      "doesNotSupport": "Calling a missing canonical universally invalid or proving a search engine selected the declared target.",
+      "applicability": [
+        "Resources using HTTP or HTML canonical link relations"
+      ],
+      "limitations": [
+        "Canonical preference and search-engine selection remain separate concepts"
+      ],
+      "productMappings": [
+        {
+          "treeId": "visibility_tree_v2",
+          "branchId": "indexability_canonical",
+          "module": "indexability-gates.mjs",
+          "function": "evaluateCanonicalGate",
+          "verification": "Canonical syntax fixtures separate protocol errors from search-engine selection.",
+          "implementationStatus": "specified"
+        }
+      ],
+      "accessedAt": "2026-07-14",
+      "lastReviewedAt": "2026-07-14",
+      "reviewDueAt": "2027-01-14",
+      "owner": "Protocol research owner",
+      "status": "under_review",
+      "statementType": "paraphrase",
+      "sourceLocator": "RFC 6596 Sections 3 through 5 for the canonical relation definition, examples, and usage recommendations.",
+      "accuracyReview": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewedAt": null,
+        "rationale": "The source location and bounded interpretation are recorded, but this documentation release has no independent semantic reviewer attestation.",
+        "nextAction": "A named research reviewer must compare the claim with the located source text before changing this status to accepted or rejected."
+      },
+      "quotedText": null
+    },
+    {
+      "schemaVersion": "2.0",
+      "claimId": "claim_sitemaps_protocol",
+      "evidenceClass": "protocol_constraint",
+      "source": {
+        "title": "Sitemaps XML format",
+        "authorsOrPublisher": "Sitemaps.org",
+        "sourceType": "protocol",
+        "url": "https://www.sitemaps.org/protocol.html",
+        "publicationYear": null,
+        "publicationDateType": "living_document_unknown"
+      },
+      "statement": "The Sitemaps protocol defines XML structure, URL and sitemap-index limits, encoding, location constraints, and optional metadata.",
+      "supports": "Validating sitemap syntax, scope, limits, final URLs, and diagnostics against crawl evidence.",
+      "doesNotSupport": "Treating sitemap inclusion or submission as proof that a URL was crawled or indexed.",
+      "applicability": [
+        "XML sitemaps and sitemap indexes"
+      ],
+      "limitations": [
+        "Index coverage requires external search-console or inspection evidence"
+      ],
+      "productMappings": [
+        {
+          "treeId": "visibility_tree_v2",
+          "branchId": "discovery",
+          "module": "sitemap-diagnostics-v2.mjs",
+          "function": "evaluateSitemapProtocol",
+          "verification": "Sitemap fixtures test protocol limits while keeping submitted, discovered, crawled, and indexed states separate.",
+          "implementationStatus": "specified"
+        }
+      ],
+      "accessedAt": "2026-07-14",
+      "lastReviewedAt": "2026-07-14",
+      "reviewDueAt": "2027-01-14",
+      "owner": "Protocol research owner",
+      "status": "under_review",
+      "statementType": "paraphrase",
+      "sourceLocator": "Sections 'XML tag definitions', 'Using Sitemap index files', 'Sitemap file location', and 'Validating your Sitemap'.",
+      "accuracyReview": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewedAt": null,
+        "rationale": "The source location and bounded interpretation are recorded, but this documentation release has no independent semantic reviewer attestation.",
+        "nextAction": "A named research reviewer must compare the claim with the located source text before changing this status to accepted or rejected."
+      },
+      "quotedText": null
+    },
+    {
+      "schemaVersion": "2.0",
+      "claimId": "claim_wcag_22",
+      "evidenceClass": "protocol_constraint",
+      "source": {
+        "title": "Web Content Accessibility Guidelines 2.2",
+        "authorsOrPublisher": "W3C",
+        "sourceType": "protocol",
+        "url": "https://www.w3.org/TR/WCAG22/",
+        "publicationYear": 2024,
+        "publicationDateType": "published"
+      },
+      "statement": "WCAG 2.2 defines testable accessibility success criteria across perceivable, operable, understandable, and robust content.",
+      "supports": "Using automated checks plus keyboard, focus, text-fit, landmark, and screen-reader smoke tests as UX guard evidence.",
+      "doesNotSupport": "Claiming full accessibility conformance from automated scanning alone.",
+      "applicability": [
+        "SEO Copilot surfaces and target-site changes reviewed by UX Guard"
+      ],
+      "limitations": [
+        "Some success criteria require human judgment and assistive-technology testing"
+      ],
+      "productMappings": [
+        {
+          "treeId": "experience_conversion_tree_v2",
+          "branchId": "mobile_accessibility_cwv",
+          "module": "ux-guard.mjs",
+          "function": "evaluateAccessibilityExperienceGate",
+          "verification": "Keyboard, landmark, screen-reader summary, overlap, and manual-review fixtures are recorded separately.",
+          "implementationStatus": "specified"
+        }
+      ],
+      "accessedAt": "2026-07-14",
+      "lastReviewedAt": "2026-07-14",
+      "reviewDueAt": "2027-01-14",
+      "owner": "Accessibility owner",
+      "status": "under_review",
+      "statementType": "paraphrase",
+      "sourceLocator": "WCAG 2.2 principles 1 through 4 and their normative success criteria; conformance requirements are in 'Conformance to WCAG 2.2'.",
+      "accuracyReview": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewedAt": null,
+        "rationale": "The source location and bounded interpretation are recorded, but this documentation release has no independent semantic reviewer attestation.",
+        "nextAction": "A named research reviewer must compare the claim with the located source text before changing this status to accepted or rejected."
+      },
+      "quotedText": null
+    },
+    {
+      "schemaVersion": "2.0",
+      "claimId": "claim_pagerank",
+      "evidenceClass": "research_supported_mechanism",
+      "source": {
+        "title": "The PageRank Citation Ranking: Bringing Order to the Web",
+        "authorsOrPublisher": "Page, Brin, Motwani, and Winograd",
+        "sourceType": "paper",
+        "url": "http://ilpubs.stanford.edu:8090/422/",
+        "publicationYear": 1999,
+        "publicationDateType": "published"
+      },
+      "statement": "The paper models global importance through the directed web-link graph and recursive endorsement.",
+      "supports": "Computing transparent graph centrality and identifying isolated or weakly connected pages as structural evidence.",
+      "doesNotSupport": "Claiming modern Google uses the original formula unchanged or that adding internal links guarantees ranking gains.",
+      "applicability": [
+        "Crawled internal-link graphs with explicit source and target edges"
+      ],
+      "limitations": [
+        "Centrality is one structural feature and should be combined with relevance, placement, and user cost"
+      ],
+      "productMappings": [
+        {
+          "treeId": "authority_citation_tree_v2",
+          "branchId": "internal_graph",
+          "module": "internal-link-graph-v2.mjs",
+          "function": "evaluateInternalGraphGate",
+          "verification": "Synthetic graphs produce expected centrality while recommendations remain non-causal.",
+          "implementationStatus": "specified"
+        }
+      ],
+      "accessedAt": "2026-07-14",
+      "lastReviewedAt": "2026-07-14",
+      "reviewDueAt": "2027-07-14",
+      "owner": "IR research owner",
+      "status": "under_review",
+      "statementType": "paraphrase",
+      "sourceLocator": "Technical report abstract and Sections 2 through 4 defining PageRank, the random-surfer interpretation, and convergence/computation.",
+      "accuracyReview": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewedAt": null,
+        "rationale": "The source location and bounded interpretation are recorded, but this documentation release has no independent semantic reviewer attestation.",
+        "nextAction": "A named research reviewer must compare the claim with the located source text before changing this status to accepted or rejected."
+      },
+      "quotedText": null
+    },
+    {
+      "schemaVersion": "2.0",
+      "claimId": "claim_simrank",
+      "evidenceClass": "research_supported_mechanism",
+      "source": {
+        "title": "SimRank: A Measure of Structural-Context Similarity",
+        "authorsOrPublisher": "Jeh and Widom",
+        "sourceType": "paper",
+        "url": "https://doi.org/10.1145/775047.775126",
+        "doi": "10.1145/775047.775126",
+        "publicationYear": 2002,
+        "publicationDateType": "published"
+      },
+      "statement": "SimRank formalizes similarity from structural context: objects are similar when related to similar objects.",
+      "supports": "Finding structurally similar page roles, hubs, spokes, and anomalous link communities.",
+      "doesNotSupport": "Equating structural similarity with semantic relevance or search-engine authority.",
+      "applicability": [
+        "Internal-link graphs large enough to contain repeated structural roles"
+      ],
+      "limitations": [
+        "Computational cost and graph sparsity require bounded or approximate implementations"
+      ],
+      "productMappings": [
+        {
+          "treeId": "authority_citation_tree_v2",
+          "branchId": "internal_graph",
+          "module": "internal-link-graph-v2.mjs",
+          "function": "evaluateInternalGraphGate",
+          "verification": "Graph-community fixtures compare known page roles and flag similarity as evidence, not ranking truth.",
+          "implementationStatus": "specified"
+        }
+      ],
+      "accessedAt": "2026-07-14",
+      "lastReviewedAt": "2026-07-14",
+      "reviewDueAt": "2027-07-14",
+      "owner": "IR research owner",
+      "status": "under_review",
+      "statementType": "paraphrase",
+      "sourceLocator": "KDD 2002 paper abstract and Sections 2 through 4 defining the recursive SimRank equation and graph-domain examples.",
+      "accuracyReview": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewedAt": null,
+        "rationale": "The source location and bounded interpretation are recorded, but this documentation release has no independent semantic reviewer attestation.",
+        "nextAction": "A named research reviewer must compare the claim with the located source text before changing this status to accepted or rejected."
+      },
+      "quotedText": null
+    },
+    {
+      "schemaVersion": "2.0",
+      "claimId": "claim_near_duplicate",
+      "evidenceClass": "research_supported_mechanism",
+      "source": {
+        "title": "Detecting Near-Duplicates for Web Crawling",
+        "authorsOrPublisher": "Manku, Jain, and Das Sarma",
+        "sourceType": "paper",
+        "url": "https://doi.org/10.1145/1242572.1242592",
+        "doi": "10.1145/1242572.1242592",
+        "publicationYear": 2007,
+        "publicationDateType": "published"
+      },
+      "statement": "The paper presents scalable fingerprinting for identifying near-duplicate web documents during crawling.",
+      "supports": "Using normalized content, DOM boilerplate, template, and locale-aware fingerprints to form reviewable duplicate clusters.",
+      "doesNotSupport": "Automatically noindexing, deleting, or canonicalizing every similar page.",
+      "applicability": [
+        "Sites with repeated templates, parameter pages, UGC, localization, or scaled inventories"
+      ],
+      "limitations": [
+        "Thresholds require local calibration and human review for legitimate variants"
+      ],
+      "productMappings": [
+        {
+          "treeId": "demand_relevance_tree_v2",
+          "branchId": "topic_coverage",
+          "module": "near-duplicate-v2.mjs",
+          "function": "evaluateNearDuplicateClusters",
+          "verification": "Exact, near, template-only, and translated fixtures form distinct clusters.",
+          "implementationStatus": "specified"
+        }
+      ],
+      "accessedAt": "2026-07-14",
+      "lastReviewedAt": "2026-07-14",
+      "reviewDueAt": "2027-07-14",
+      "owner": "IR research owner",
+      "status": "under_review",
+      "statementType": "paraphrase",
+      "sourceLocator": "WWW 2007 paper abstract and Sections 2 through 4 describing document fingerprints, Hamming-distance lookup, and crawl-scale evaluation.",
+      "accuracyReview": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewedAt": null,
+        "rationale": "The source location and bounded interpretation are recorded, but this documentation release has no independent semantic reviewer attestation.",
+        "nextAction": "A named research reviewer must compare the claim with the located source text before changing this status to accepted or rejected."
+      },
+      "quotedText": null
+    },
+    {
+      "schemaVersion": "2.0",
+      "claimId": "claim_web_search_taxonomy",
+      "evidenceClass": "research_supported_mechanism",
+      "source": {
+        "title": "A Taxonomy of Web Search",
+        "authorsOrPublisher": "Andrei Broder",
+        "sourceType": "paper",
+        "url": "https://doi.org/10.1145/792550.792552",
+        "doi": "10.1145/792550.792552",
+        "publicationYear": 2002,
+        "publicationDateType": "published"
+      },
+      "statement": "The paper distinguishes navigational, informational, and transactional web-search needs rather than treating every query as one homogeneous task.",
+      "supports": "Representing query intent as a distribution or multi-label observation and matching suitable page types.",
+      "doesNotSupport": "Assuming the three categories exhaust every modern query or that one query always has one stable intent.",
+      "applicability": [
+        "Keyword and SERP evidence used for landing-page ownership"
+      ],
+      "limitations": [
+        "Modern mixed intents and SERP features require direct current evidence"
+      ],
+      "productMappings": [
+        {
+          "treeId": "demand_relevance_tree_v2",
+          "branchId": "multi_intent",
+          "module": "query-intent-v2.mjs",
+          "function": "evaluateMultiIntentGate",
+          "verification": "Mixed-intent fixtures retain multiple labels and uncertainty instead of forcing one value.",
+          "implementationStatus": "specified"
+        }
+      ],
+      "accessedAt": "2026-07-14",
+      "lastReviewedAt": "2026-07-14",
+      "reviewDueAt": "2027-07-14",
+      "owner": "IR research owner",
+      "status": "under_review",
+      "statementType": "paraphrase",
+      "sourceLocator": "SIGIR Forum paper abstract and taxonomy sections defining informational, navigational, and transactional web-query goals.",
+      "accuracyReview": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewedAt": null,
+        "rationale": "The source location and bounded interpretation are recorded, but this documentation release has no independent semantic reviewer attestation.",
+        "nextAction": "A named research reviewer must compare the claim with the located source text before changing this status to accepted or rejected."
+      },
+      "quotedText": null
+    },
+    {
+      "schemaVersion": "2.0",
+      "claimId": "claim_query_difficulty",
+      "evidenceClass": "research_supported_mechanism",
+      "source": {
+        "title": "Learning to Estimate Query Difficulty",
+        "authorsOrPublisher": "Yom-Tov, Fine, Carmel, and Darlow",
+        "sourceType": "paper",
+        "url": "https://doi.org/10.1145/1076034.1076121",
+        "doi": "10.1145/1076034.1076121",
+        "publicationYear": 2005,
+        "publicationDateType": "published"
+      },
+      "statement": "The paper treats query difficulty as an estimable problem using multiple query and result characteristics.",
+      "supports": "Combining external competition evidence, SERP agreement, page type, site inventory, and topical authority into a calibrated difficulty model.",
+      "doesNotSupport": "Treating a vendor KD number as universal truth or transferring one model without calibration.",
+      "applicability": [
+        "Prioritization when query, SERP, site, and content-inventory evidence are available"
+      ],
+      "limitations": [
+        "Predictions require calibration history and uncertainty reporting"
+      ],
+      "productMappings": [
+        {
+          "treeId": "demand_relevance_tree_v2",
+          "branchId": "personalized_difficulty",
+          "module": "personalized-difficulty.mjs",
+          "function": "evaluateDifficultyGate",
+          "verification": "Calibration fixtures expose component features, holdout error, and confidence intervals.",
+          "implementationStatus": "specified"
+        }
+      ],
+      "accessedAt": "2026-07-14",
+      "lastReviewedAt": "2026-07-14",
+      "reviewDueAt": "2027-07-14",
+      "owner": "IR research owner",
+      "status": "under_review",
+      "statementType": "paraphrase",
+      "sourceLocator": "SIGIR 2005 paper abstract plus feature, learning-method, and experimental-evaluation sections for query-difficulty estimation.",
+      "accuracyReview": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewedAt": null,
+        "rationale": "The source location and bounded interpretation are recorded, but this documentation release has no independent semantic reviewer attestation.",
+        "nextAction": "A named research reviewer must compare the claim with the located source text before changing this status to accepted or rejected."
+      },
+      "quotedText": null
+    },
+    {
+      "schemaVersion": "2.0",
+      "claimId": "claim_unbiased_ltr",
+      "evidenceClass": "research_supported_mechanism",
+      "source": {
+        "title": "Unbiased Learning-to-Rank with Biased Feedback",
+        "authorsOrPublisher": "Joachims, Swaminathan, and Schnabel",
+        "sourceType": "paper",
+        "url": "https://doi.org/10.1145/3018661.3018699",
+        "doi": "10.1145/3018661.3018699",
+        "publicationYear": 2017,
+        "publicationDateType": "published"
+      },
+      "statement": "The paper shows that observed clicks are affected by presentation and position bias and develops counterfactual methods for learning from biased feedback.",
+      "supports": "Segmenting CTR evidence by position, query class, device, country, SERP shape, and brand status with uncertainty.",
+      "doesNotSupport": "Using raw CTR or clicks as an unbiased quality label or a fixed position-to-CTR curve for every site.",
+      "applicability": [
+        "GSC or ranking observations used for CTR opportunity or outcome inference"
+      ],
+      "limitations": [
+        "Production debiasing needs sufficient samples and explicit assumptions"
+      ],
+      "productMappings": [
+        {
+          "treeId": "experiment_outcome_tree_v2",
+          "branchId": "baseline_sample",
+          "module": "segmented-ctr-model.mjs",
+          "function": "evaluateSegmentedCtrModel",
+          "verification": "Low-sample and position-shift fixtures return intervals or uncertainty, never precise lost-click claims.",
+          "implementationStatus": "specified"
+        }
+      ],
+      "accessedAt": "2026-07-14",
+      "lastReviewedAt": "2026-07-14",
+      "reviewDueAt": "2027-07-14",
+      "owner": "Measurement research owner",
+      "status": "under_review",
+      "statementType": "paraphrase",
+      "sourceLocator": "WSDM 2017 paper abstract and Sections 2 through 4 on examination bias, inverse propensity weighting, and empirical evaluation.",
+      "accuracyReview": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewedAt": null,
+        "rationale": "The source location and bounded interpretation are recorded, but this documentation release has no independent semantic reviewer attestation.",
+        "nextAction": "A named research reviewer must compare the claim with the located source text before changing this status to accepted or rejected."
+      },
+      "quotedText": null
+    },
+    {
+      "schemaVersion": "2.0",
+      "claimId": "claim_temporal_ir",
+      "evidenceClass": "research_supported_mechanism",
+      "source": {
+        "title": "Survey of Temporal Information Retrieval and Related Applications",
+        "authorsOrPublisher": "Campos, Dias, Jorge, and Jatowt",
+        "sourceType": "paper",
+        "url": "https://doi.org/10.1145/2619088",
+        "doi": "10.1145/2619088",
+        "publicationYear": 2014,
+        "publicationDateType": "published"
+      },
+      "statement": "The survey describes temporal information needs as depending on both query and document time rather than on document age alone.",
+      "supports": "Classifying temporal query intent before proposing refresh cadence or decay remediation.",
+      "doesNotSupport": "Awarding freshness for inserting a year or flagging every page after a universal 180-day interval.",
+      "applicability": [
+        "Queries and pages with time-sensitive facts, events, availability, prices, or recurring updates"
+      ],
+      "limitations": [
+        "Temporal classes and lifecycle thresholds require domain-specific validation"
+      ],
+      "productMappings": [
+        {
+          "treeId": "demand_relevance_tree_v2",
+          "branchId": "serp_shape",
+          "module": "temporal-intent.mjs",
+          "function": "evaluateSerpTemporalGate",
+          "verification": "Evergreen, recurring, breaking, and stale-fact fixtures receive different refresh recommendations.",
+          "implementationStatus": "specified"
+        }
+      ],
+      "accessedAt": "2026-07-14",
+      "lastReviewedAt": "2026-07-14",
+      "reviewDueAt": "2027-07-14",
+      "owner": "IR research owner",
+      "status": "under_review",
+      "statementType": "paraphrase",
+      "sourceLocator": "ACM Computing Surveys article abstract and taxonomy sections on temporal queries, document time, temporal ranking, and evaluation.",
+      "accuracyReview": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewedAt": null,
+        "rationale": "The source location and bounded interpretation are recorded, but this documentation release has no independent semantic reviewer attestation.",
+        "nextAction": "A named research reviewer must compare the claim with the located source text before changing this status to accepted or rejected."
+      },
+      "quotedText": null
+    },
+    {
+      "schemaVersion": "2.0",
+      "claimId": "claim_causal_impact",
+      "evidenceClass": "research_supported_mechanism",
+      "source": {
+        "title": "Inferring causal impact using Bayesian structural time-series models",
+        "authorsOrPublisher": "Brodersen et al.",
+        "sourceType": "paper",
+        "url": "https://doi.org/10.1214/14-AOAS788",
+        "doi": "10.1214/14-AOAS788",
+        "publicationYear": 2015,
+        "publicationDateType": "published"
+      },
+      "statement": "The paper estimates a counterfactual time series using Bayesian structural models and suitable controls for interventions where randomization is unavailable.",
+      "supports": "Separating observed change from causal estimates and requiring controls, pre-period fit, intervals, and model diagnostics.",
+      "doesNotSupport": "Calling any positive before-and-after delta causal or using an unsuitable control as proof.",
+      "applicability": [
+        "SEO interventions with sufficient time series and credible unaffected covariates or controls"
+      ],
+      "limitations": [
+        "Causal validity depends on stable relationships, no concurrent treatment of controls, and model fit"
+      ],
+      "productMappings": [
+        {
+          "treeId": "experiment_outcome_tree_v2",
+          "branchId": "observed_vs_causal",
+          "module": "outcome-validation-v2.mjs",
+          "function": "classifyOutcome",
+          "verification": "Synthetic treatment and placebo fixtures gate causal labels on control and interval diagnostics.",
+          "implementationStatus": "specified"
+        }
+      ],
+      "accessedAt": "2026-07-14",
+      "lastReviewedAt": "2026-07-14",
+      "reviewDueAt": "2027-07-14",
+      "owner": "Measurement research owner",
+      "status": "under_review",
+      "statementType": "paraphrase",
+      "sourceLocator": "Annals of Applied Statistics article Sections 2 through 4 on BSTS counterfactual construction, posterior inference, and empirical validation.",
+      "accuracyReview": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewedAt": null,
+        "rationale": "The source location and bounded interpretation are recorded, but this documentation release has no independent semantic reviewer attestation.",
+        "nextAction": "A named research reviewer must compare the claim with the located source text before changing this status to accepted or rejected."
+      },
+      "quotedText": null
+    },
+    {
+      "schemaVersion": "2.0",
+      "claimId": "claim_geo",
+      "evidenceClass": "research_supported_mechanism",
+      "source": {
+        "title": "GEO: Generative Engine Optimization",
+        "authorsOrPublisher": "Aggarwal et al.",
+        "sourceType": "paper",
+        "url": "https://doi.org/10.1145/3637528.3671900",
+        "doi": "10.1145/3637528.3671900",
+        "publicationYear": 2024,
+        "publicationDateType": "published"
+      },
+      "statement": "The paper evaluates content interventions on a benchmark of generative-engine responses and reports effects that vary by domain and method.",
+      "supports": "Versioned prompt benchmarks, repeated observations, citation-level evidence, and domain-stratified experiments.",
+      "doesNotSupport": "A universal GEO checklist, guaranteed citations, or extrapolation from one answer, engine, domain, or benchmark.",
+      "applicability": [
+        "Controlled AI visibility benchmarks with recorded prompts, systems, dates, locales, answers, and citations"
+      ],
+      "limitations": [
+        "Generative systems change rapidly and benchmark effects require local replication"
+      ],
+      "productMappings": [
+        {
+          "treeId": "authority_citation_tree_v2",
+          "branchId": "ai_mentions_citations",
+          "module": "ai-visibility-v2.mjs",
+          "function": "evaluateAiCitationGate",
+          "verification": "Repeated prompt fixtures preserve variance and prohibit single-observation generalization.",
+          "implementationStatus": "specified"
+        }
+      ],
+      "accessedAt": "2026-07-14",
+      "lastReviewedAt": "2026-07-14",
+      "reviewDueAt": "2027-07-14",
+      "owner": "AI visibility research owner",
+      "status": "under_review",
+      "statementType": "paraphrase",
+      "sourceLocator": "KDD 2024 paper abstract and methodology/evaluation sections defining GEO interventions, GEO-bench, citation metrics, and domain variation.",
+      "accuracyReview": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewedAt": null,
+        "rationale": "The source location and bounded interpretation are recorded, but this documentation release has no independent semantic reviewer attestation.",
+        "nextAction": "A named research reviewer must compare the claim with the located source text before changing this status to accepted or rejected."
+      },
+      "quotedText": null
+    },
+    {
+      "schemaVersion": "2.0",
+      "claimId": "claim_react",
+      "evidenceClass": "research_supported_mechanism",
+      "source": {
+        "title": "ReAct: Synergizing Reasoning and Acting in Language Models",
+        "authorsOrPublisher": "Yao et al.",
+        "sourceType": "paper",
+        "url": "https://arxiv.org/abs/2210.03629",
+        "publicationYear": 2022,
+        "publicationDateType": "published"
+      },
+      "statement": "ReAct interleaves reasoning traces and environment actions so observations can update subsequent decisions.",
+      "supports": "An observe-diagnose-propose-preview-verify Agent loop with traceable tool results.",
+      "doesNotSupport": "Granting an Agent unrestricted publishing rights or treating generated reasoning as external evidence.",
+      "applicability": [
+        "Agent workflows that inspect evidence and call bounded SEO tools"
+      ],
+      "limitations": [
+        "Reasoning traces and actions still require permission, verification, and data-integrity boundaries"
+      ],
+      "productMappings": [
+        {
+          "treeId": "governance_research_tree_v2",
+          "branchId": "permissions_approval",
+          "module": "agent-permissions.mjs",
+          "function": "evaluatePermissionGate",
+          "verification": "Permission fixtures record every observation and reject unapproved mutations.",
+          "implementationStatus": "specified"
+        }
+      ],
+      "accessedAt": "2026-07-14",
+      "lastReviewedAt": "2026-07-14",
+      "reviewDueAt": "2027-07-14",
+      "owner": "Agent governance owner",
+      "status": "under_review",
+      "statementType": "paraphrase",
+      "sourceLocator": "arXiv abstract and Sections 2 through 4 defining interleaved reasoning/actions and reporting knowledge-task and interactive-task experiments.",
+      "accuracyReview": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewedAt": null,
+        "rationale": "The source location and bounded interpretation are recorded, but this documentation release has no independent semantic reviewer attestation.",
+        "nextAction": "A named research reviewer must compare the claim with the located source text before changing this status to accepted or rejected."
+      },
+      "quotedText": null
+    },
+    {
+      "schemaVersion": "2.0",
+      "claimId": "claim_reflexion",
+      "evidenceClass": "research_supported_mechanism",
+      "source": {
+        "title": "Reflexion: Language Agents with Verbal Reinforcement Learning",
+        "authorsOrPublisher": "Shinn et al.",
+        "sourceType": "paper",
+        "url": "https://arxiv.org/abs/2303.11366",
+        "publicationYear": 2023,
+        "publicationDateType": "published"
+      },
+      "statement": "Reflexion uses feedback and stored verbal reflections to improve later attempts without updating model weights.",
+      "supports": "Recording failed recommendations, verifier feedback, repair outcomes, and rule-version learning history.",
+      "doesNotSupport": "Treating self-reflection as verified truth or allowing memory to override current evidence and policy.",
+      "applicability": [
+        "Repeated SEO task generation and verifier-repair workflows"
+      ],
+      "limitations": [
+        "Stored reflections can propagate errors and require provenance, expiry, and review"
+      ],
+      "productMappings": [
+        {
+          "treeId": "experiment_outcome_tree_v2",
+          "branchId": "rollback_learning",
+          "module": "rule-learning-ledger.mjs",
+          "function": "evaluateRollbackLearningGate",
+          "verification": "Replay fixtures use prior failure evidence only when provenance and rule versions match.",
+          "implementationStatus": "specified"
+        }
+      ],
+      "accessedAt": "2026-07-14",
+      "lastReviewedAt": "2026-07-14",
+      "reviewDueAt": "2027-07-14",
+      "owner": "Agent governance owner",
+      "status": "under_review",
+      "statementType": "paraphrase",
+      "sourceLocator": "arXiv abstract and method/evaluation sections describing the Actor, Evaluator, Self-Reflection model and episodic memory.",
+      "accuracyReview": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewedAt": null,
+        "rationale": "The source location and bounded interpretation are recorded, but this documentation release has no independent semantic reviewer attestation.",
+        "nextAction": "A named research reviewer must compare the claim with the located source text before changing this status to accepted or rejected."
+      },
+      "quotedText": null
+    },
+    {
+      "schemaVersion": "2.0",
+      "claimId": "claim_toolformer",
+      "evidenceClass": "research_supported_mechanism",
+      "source": {
+        "title": "Toolformer: Language Models Can Teach Themselves to Use Tools",
+        "authorsOrPublisher": "Schick et al.",
+        "sourceType": "paper",
+        "url": "https://arxiv.org/abs/2302.04761",
+        "publicationYear": 2023,
+        "publicationDateType": "published"
+      },
+      "statement": "Toolformer studies models learning when and how to invoke external tools instead of relying only on internal generation.",
+      "supports": "Requiring dedicated parsers, validators, crawlers, statistics, and evidence imports for factual SEO state.",
+      "doesNotSupport": "Assuming a tool call is correct, successful, authorized, or sufficient without validating its result.",
+      "applicability": [
+        "Agent recommendations that depend on page, search, analytics, schema, or repository state"
+      ],
+      "limitations": [
+        "Tool selection and outputs remain fallible and need deterministic contracts"
+      ],
+      "productMappings": [
+        {
+          "treeId": "governance_research_tree_v2",
+          "branchId": "verifier_integrity",
+          "module": "verifier-manifest.mjs",
+          "function": "evaluateVerifierIntegrityGate",
+          "verification": "Fixtures reject guessed metrics and require a traceable tool or imported evidence reference.",
+          "implementationStatus": "specified"
+        }
+      ],
+      "accessedAt": "2026-07-14",
+      "lastReviewedAt": "2026-07-14",
+      "reviewDueAt": "2027-07-14",
+      "owner": "Agent governance owner",
+      "status": "under_review",
+      "statementType": "paraphrase",
+      "sourceLocator": "arXiv abstract and Sections 2 through 4 describing API-call sampling/filtering, self-supervised training, and downstream evaluation.",
+      "accuracyReview": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewedAt": null,
+        "rationale": "The source location and bounded interpretation are recorded, but this documentation release has no independent semantic reviewer attestation.",
+        "nextAction": "A named research reviewer must compare the claim with the located source text before changing this status to accepted or rejected."
+      },
+      "quotedText": null
+    },
+    {
+      "schemaVersion": "2.0",
+      "claimId": "claim_webarena",
+      "evidenceClass": "research_supported_mechanism",
+      "source": {
+        "title": "WebArena: A Realistic Web Environment for Building Autonomous Agents",
+        "authorsOrPublisher": "Zhou et al.",
+        "sourceType": "paper",
+        "url": "https://arxiv.org/abs/2307.13854",
+        "publicationYear": 2023,
+        "publicationDateType": "published"
+      },
+      "statement": "WebArena demonstrates a substantial gap between Agent and human end-to-end success on realistic web tasks.",
+      "supports": "Treating execution as untrusted until functional postconditions, screenshots, DOM state, and human approval are verified.",
+      "doesNotSupport": "Using an Agent-completed message or action log as proof that a target-site task succeeded.",
+      "applicability": [
+        "Agent-driven repository, browser, CMS, analytics, or publishing workflows"
+      ],
+      "limitations": [
+        "Benchmark tasks and systems differ from the local SEO environment"
+      ],
+      "productMappings": [
+        {
+          "treeId": "governance_research_tree_v2",
+          "branchId": "diff_rollback",
+          "module": "change-governance.mjs",
+          "function": "evaluateChangeStateGate",
+          "verification": "Mutation fixtures require independent postconditions and rollback evidence before verified state.",
+          "implementationStatus": "specified"
+        }
+      ],
+      "accessedAt": "2026-07-14",
+      "lastReviewedAt": "2026-07-14",
+      "reviewDueAt": "2027-07-14",
+      "owner": "Agent governance owner",
+      "status": "under_review",
+      "statementType": "paraphrase",
+      "sourceLocator": "arXiv abstract and benchmark/task/evaluation sections defining realistic self-hosted websites, functional correctness, and human-agent gap.",
+      "accuracyReview": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewedAt": null,
+        "rationale": "The source location and bounded interpretation are recorded, but this documentation release has no independent semantic reviewer attestation.",
+        "nextAction": "A named research reviewer must compare the claim with the located source text before changing this status to accepted or rejected."
+      },
+      "quotedText": null
+    },
+    {
+      "schemaVersion": "2.0",
+      "claimId": "claim_webvoyager",
+      "evidenceClass": "research_supported_mechanism",
+      "source": {
+        "title": "WebVoyager: Building an End-to-End Web Agent with Large Multimodal Models",
+        "authorsOrPublisher": "He et al.",
+        "sourceType": "paper",
+        "url": "https://doi.org/10.18653/v1/2024.acl-long.371",
+        "doi": "10.18653/v1/2024.acl-long.371",
+        "publicationYear": 2024,
+        "publicationDateType": "published"
+      },
+      "statement": "WebVoyager evaluates real-site multimodal Agent tasks and combines automated and human assessment while retaining non-perfect task success and evaluator agreement.",
+      "supports": "Combining screenshot, DOM landmark, functional assertion, and human review for target-site changes.",
+      "doesNotSupport": "Replacing human review with visual similarity alone or assuming automated evaluation is infallible.",
+      "applicability": [
+        "Target-site preview, browser validation, and publish verification"
+      ],
+      "limitations": [
+        "Visual and functional evaluators can disagree and require explicit failure handling"
+      ],
+      "productMappings": [
+        {
+          "treeId": "experience_conversion_tree_v2",
+          "branchId": "visual_baseline",
+          "module": "ux-guard.mjs",
+          "function": "evaluateVisualBaselineGate",
+          "verification": "Before and after fixtures combine pixel, landmark, CTA, interaction, and human approval evidence.",
+          "implementationStatus": "specified"
+        }
+      ],
+      "accessedAt": "2026-07-14",
+      "lastReviewedAt": "2026-07-14",
+      "reviewDueAt": "2027-07-14",
+      "owner": "UX guard owner",
+      "status": "under_review",
+      "statementType": "paraphrase",
+      "sourceLocator": "ACL 2024 paper abstract and Sections 2 through 4 on multimodal web interaction, benchmark construction, and automatic/human evaluation.",
+      "accuracyReview": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewedAt": null,
+        "rationale": "The source location and bounded interpretation are recorded, but this documentation release has no independent semantic reviewer attestation.",
+        "nextAction": "A named research reviewer must compare the claim with the located source text before changing this status to accepted or rejected."
+      },
+      "quotedText": null
+    },
+    {
+      "schemaVersion": "2.0",
+      "claimId": "claim_semrush_pattern",
+      "evidenceClass": "vendor_claim",
+      "source": {
+        "title": "Semrush Features",
+        "authorsOrPublisher": "Semrush",
+        "sourceType": "vendor",
+        "url": "https://www.semrush.com/features/",
+        "publicationYear": null,
+        "publicationDateType": "living_document_unknown"
+      },
+      "statement": "Semrush presents an integrated product workflow across site audit, keyword research, competitor evidence, position tracking, content, and links.",
+      "supports": "A product hypothesis that cross-module evidence should converge into prioritized actions and proof routes.",
+      "doesNotSupport": "Treating Semrush metrics, scores, marketing claims, or recommendations as independent causal evidence.",
+      "applicability": [
+        "Workbench information architecture and task orchestration comparisons"
+      ],
+      "limitations": [
+        "The source is a vendor product page and requires local user testing"
+      ],
+      "productMappings": [
+        {
+          "treeId": "governance_research_tree_v2",
+          "branchId": "proof_acceptance",
+          "module": "workflow-tree-v2.mjs",
+          "function": "buildSeoWorkflowTreeV2",
+          "verification": "Golden workflows test whether one evidence chain yields a bounded top action without adopting vendor scores.",
+          "implementationStatus": "specified"
+        }
+      ],
+      "accessedAt": "2026-07-14",
+      "lastReviewedAt": "2026-07-14",
+      "reviewDueAt": "2026-10-14",
+      "owner": "Product research owner",
+      "status": "under_review",
+      "statementType": "paraphrase",
+      "sourceLocator": "Semrush Features page sections 'Keyword Research', 'Content Optimization', 'Rank Tracking', 'Technical SEO', and 'Link Building'.",
+      "accuracyReview": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewedAt": null,
+        "rationale": "The source location and bounded interpretation are recorded, but this documentation release has no independent semantic reviewer attestation.",
+        "nextAction": "A named research reviewer must compare the claim with the located source text before changing this status to accepted or rejected."
+      },
+      "quotedText": null
+    },
+    {
+      "schemaVersion": "2.0",
+      "claimId": "claim_ahrefs_pattern",
+      "evidenceClass": "vendor_claim",
+      "source": {
+        "title": "Ahrefs AI Content Helper",
+        "authorsOrPublisher": "Ahrefs",
+        "sourceType": "vendor",
+        "url": "https://ahrefs.com/ai-content-helper",
+        "publicationYear": null,
+        "publicationDateType": "living_document_unknown"
+      },
+      "statement": "Ahrefs presents content assistance around search intent, competing pages, topic coverage, and gaps rather than keyword repetition alone.",
+      "supports": "A product hypothesis for multi-intent analysis and evidence-backed topic-gap views.",
+      "doesNotSupport": "Treating topic coverage as a Google score or copying competing-page language and length.",
+      "applicability": [
+        "Content brief and topic-gap UX comparisons"
+      ],
+      "limitations": [
+        "The source is a vendor description, not an independent ranking study"
+      ],
+      "productMappings": [
+        {
+          "treeId": "demand_relevance_tree_v2",
+          "branchId": "multi_intent",
+          "module": "query-intent-v2.mjs",
+          "function": "evaluateMultiIntentGate",
+          "verification": "User tests compare multi-intent output with single-label output without treating the vendor model as ground truth.",
+          "implementationStatus": "specified"
+        }
+      ],
+      "accessedAt": "2026-07-14",
+      "lastReviewedAt": "2026-07-14",
+      "reviewDueAt": "2026-10-14",
+      "owner": "Product research owner",
+      "status": "under_review",
+      "statementType": "paraphrase",
+      "sourceLocator": "AI Content Helper page sections 'Match search intent with confidence', 'Cover every angle that matters', and 'Boost content relevance'.",
+      "accuracyReview": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewedAt": null,
+        "rationale": "The source location and bounded interpretation are recorded, but this documentation release has no independent semantic reviewer attestation.",
+        "nextAction": "A named research reviewer must compare the claim with the located source text before changing this status to accepted or rejected."
+      },
+      "quotedText": null
+    },
+    {
+      "schemaVersion": "2.0",
+      "claimId": "claim_surfer_pattern",
+      "evidenceClass": "vendor_claim",
+      "source": {
+        "title": "Surfer Content Editor",
+        "authorsOrPublisher": "Surfer",
+        "sourceType": "vendor",
+        "url": "https://surferseo.com/content-editor/",
+        "publicationYear": null,
+        "publicationDateType": "living_document_unknown"
+      },
+      "statement": "Surfer presents content editing through competitor-derived structure, terms, content scoring, and optimization suggestions.",
+      "supports": "A comparison hypothesis for presenting evidence and editing guidance in one workflow.",
+      "doesNotSupport": "Equating a proprietary content score, term count, or competitor average with ranking probability.",
+      "applicability": [
+        "Content editor and brief UX comparisons"
+      ],
+      "limitations": [
+        "Vendor methodology and claims require independent local evaluation"
+      ],
+      "productMappings": [
+        {
+          "treeId": "demand_relevance_tree_v2",
+          "branchId": "topic_coverage",
+          "module": "content-quality-v2.mjs",
+          "function": "evaluateTopicCoverageGate",
+          "verification": "Adversarial fixtures reject repetitive term insertion and universal competitor-length targets.",
+          "implementationStatus": "specified"
+        }
+      ],
+      "accessedAt": "2026-07-14",
+      "lastReviewedAt": "2026-07-14",
+      "reviewDueAt": "2026-10-14",
+      "owner": "Product research owner",
+      "status": "under_review",
+      "statementType": "paraphrase",
+      "sourceLocator": "Surfer Content Editor product-page sections describing competitor-derived outlines, term suggestions, Content Score, and in-editor guidance.",
+      "accuracyReview": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewedAt": null,
+        "rationale": "The source location and bounded interpretation are recorded, but this documentation release has no independent semantic reviewer attestation.",
+        "nextAction": "A named research reviewer must compare the claim with the located source text before changing this status to accepted or rejected."
+      },
+      "quotedText": null
+    },
+    {
+      "schemaVersion": "2.0",
+      "claimId": "claim_clearscope_pattern",
+      "evidenceClass": "vendor_claim",
+      "source": {
+        "title": "Clearscope Content Optimization Platform",
+        "authorsOrPublisher": "Clearscope",
+        "sourceType": "vendor",
+        "url": "https://www.clearscope.io/",
+        "publicationYear": null,
+        "publicationDateType": "living_document_unknown"
+      },
+      "statement": "Clearscope presents discovery, optimization, monitoring, and content-inventory workflows across pre- and post-publish stages.",
+      "supports": "A product hypothesis that post-publish monitoring and decay evidence belong in the same workflow as briefs.",
+      "doesNotSupport": "Assuming a vendor grade proves content quality or future ranking performance.",
+      "applicability": [
+        "Content lifecycle and monitoring workflow comparisons"
+      ],
+      "limitations": [
+        "The source is a vendor product page and outcome claims require independent evidence"
+      ],
+      "productMappings": [
+        {
+          "treeId": "experiment_outcome_tree_v2",
+          "branchId": "rollback_learning",
+          "module": "outcome-validation-v2.mjs",
+          "function": "evaluateBaselineSampleGate",
+          "verification": "Lifecycle fixtures require later evidence and do not convert content grades into outcomes.",
+          "implementationStatus": "specified"
+        }
+      ],
+      "accessedAt": "2026-07-14",
+      "lastReviewedAt": "2026-07-14",
+      "reviewDueAt": "2026-10-14",
+      "owner": "Product research owner",
+      "status": "under_review",
+      "statementType": "paraphrase",
+      "sourceLocator": "Homepage product sections 'Discover Your Next High-Impact Topic', 'Edit and Optimize Content', and 'Monitor and Improve Your Published Content'.",
+      "accuracyReview": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewedAt": null,
+        "rationale": "The source location and bounded interpretation are recorded, but this documentation release has no independent semantic reviewer attestation.",
+        "nextAction": "A named research reviewer must compare the claim with the located source text before changing this status to accepted or rejected."
+      },
+      "quotedText": null
+    },
+    {
+      "schemaVersion": "2.0",
+      "claimId": "claim_marketmuse_pattern",
+      "evidenceClass": "vendor_claim",
+      "source": {
+        "title": "MarketMuse Content Strategy Platform",
+        "authorsOrPublisher": "MarketMuse",
+        "sourceType": "vendor",
+        "url": "https://www.marketmuse.com/",
+        "publicationYear": null,
+        "publicationDateType": "living_document_unknown"
+      },
+      "statement": "MarketMuse presents content inventory, topical authority, personalized difficulty, clusters, and briefs as connected planning concepts.",
+      "supports": "A product hypothesis for site-specific difficulty and inventory-aware prioritization.",
+      "doesNotSupport": "Treating proprietary authority or difficulty scores as search-engine facts.",
+      "applicability": [
+        "Personalized difficulty and content-inventory UX comparisons"
+      ],
+      "limitations": [
+        "Vendor features and claims require local calibration and evaluation"
+      ],
+      "productMappings": [
+        {
+          "treeId": "demand_relevance_tree_v2",
+          "branchId": "personalized_difficulty",
+          "module": "personalized-difficulty.mjs",
+          "function": "evaluateDifficultyGate",
+          "verification": "Holdout fixtures compare site-specific and generic prioritization without importing vendor scores as truth.",
+          "implementationStatus": "specified"
+        }
+      ],
+      "accessedAt": "2026-07-14",
+      "lastReviewedAt": "2026-07-14",
+      "reviewDueAt": "2026-10-14",
+      "owner": "Product research owner",
+      "status": "under_review",
+      "statementType": "paraphrase",
+      "sourceLocator": "Homepage sections 'Identify and expand the authority you already have', overlooked opportunities, personalized difficulty, and roadmap generation.",
+      "accuracyReview": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewedAt": null,
+        "rationale": "The source location and bounded interpretation are recorded, but this documentation release has no independent semantic reviewer attestation.",
+        "nextAction": "A named research reviewer must compare the claim with the located source text before changing this status to accepted or rejected."
+      },
+      "quotedText": null
+    },
+    {
+      "schemaVersion": "2.0",
+      "claimId": "claim_airops_pattern",
+      "evidenceClass": "vendor_claim",
+      "source": {
+        "title": "AirOps AI Content Operations",
+        "authorsOrPublisher": "AirOps",
+        "sourceType": "vendor",
+        "url": "https://www.airops.com/",
+        "publicationYear": null,
+        "publicationDateType": "living_document_unknown"
+      },
+      "statement": "AirOps presents repeatable content workflows, brand governance, evidence gathering, refresh operations, and expert review.",
+      "supports": "A product hypothesis for automating bounded repetitive work while retaining final expert review and brand policy.",
+      "doesNotSupport": "Unreviewed mass publishing or a claim that workflow automation itself improves organic outcomes.",
+      "applicability": [
+        "Agent workflow and approval-mode product comparisons"
+      ],
+      "limitations": [
+        "Vendor outcomes and workflow fit require local evaluation"
+      ],
+      "productMappings": [
+        {
+          "treeId": "governance_research_tree_v2",
+          "branchId": "permissions_approval",
+          "module": "agent-permissions.mjs",
+          "function": "evaluatePermissionGate",
+          "verification": "Permission fixtures allow read, propose, and preview while blocking unapproved persistence and publishing.",
+          "implementationStatus": "specified"
+        }
+      ],
+      "accessedAt": "2026-07-14",
+      "lastReviewedAt": "2026-07-14",
+      "reviewDueAt": "2026-10-14",
+      "owner": "Product research owner",
+      "status": "under_review",
+      "statementType": "paraphrase",
+      "sourceLocator": "Homepage sections 'See it. Ship it. Measure it', Content Refresh, Content Creation, Offsite, Brand Governance, and expert-review testimonial.",
+      "accuracyReview": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewedAt": null,
+        "rationale": "The source location and bounded interpretation are recorded, but this documentation release has no independent semantic reviewer attestation.",
+        "nextAction": "A named research reviewer must compare the claim with the located source text before changing this status to accepted or rejected."
+      },
+      "quotedText": null
+    },
+    {
+      "schemaVersion": "2.0",
+      "claimId": "claim_otto_pattern",
+      "evidenceClass": "vendor_claim",
+      "source": {
+        "title": "OTTO SEO",
+        "authorsOrPublisher": "Search Atlas",
+        "sourceType": "vendor",
+        "url": "https://searchatlas.com/otto-seo/",
+        "publicationYear": null,
+        "publicationDateType": "living_document_unknown"
+      },
+      "statement": "OTTO SEO presents automated technical, on-page, content, and link changes with an approval mode.",
+      "supports": "A product hypothesis for previewable patches, explicit approvals, and reversible deployment packages.",
+      "doesNotSupport": "Adopting aggressive automatic deployment, link creation, or claimed SEO outcomes without independent validation.",
+      "applicability": [
+        "Change-preview, approval, deployment, and rollback workflow comparisons"
+      ],
+      "limitations": [
+        "The source is a vendor product page; deployment claims and SEO effects are not independent evidence"
+      ],
+      "productMappings": [
+        {
+          "treeId": "governance_research_tree_v2",
+          "branchId": "diff_rollback",
+          "module": "change-governance.mjs",
+          "function": "evaluateChangeStateGate",
+          "verification": "Approval fixtures prove preview and rollback are available while apply and publish remain separately authorized.",
+          "implementationStatus": "specified"
+        }
+      ],
+      "accessedAt": "2026-07-14",
+      "lastReviewedAt": "2026-07-14",
+      "reviewDueAt": "2026-10-14",
+      "owner": "Product research owner",
+      "status": "under_review",
+      "statementType": "paraphrase",
+      "sourceLocator": "OTTO SEO page sections 'Fix Technical SEO and Indexing', 'Optimize On-Page SEO', 'Create and Optimize Content', and approval/control workflow copy.",
+      "accuracyReview": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewedAt": null,
+        "rationale": "The source location and bounded interpretation are recorded, but this documentation release has no independent semantic reviewer attestation.",
+        "nextAction": "A named research reviewer must compare the claim with the located source text before changing this status to accepted or rejected."
+      },
+      "quotedText": null
+    }
+  ]
+}

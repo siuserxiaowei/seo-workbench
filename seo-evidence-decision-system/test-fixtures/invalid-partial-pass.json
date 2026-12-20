@@ -1,0 +1,111 @@
+{
+  "schemaVersion": "2.3",
+  "mode": "target_site",
+  "modeContext": {
+    "site": "example.com",
+    "locales": [
+      "en"
+    ],
+    "pageTemplates": [
+      "generic"
+    ],
+    "conversionPaths": [
+      "primary product task"
+    ],
+    "evidenceWindow": {
+      "from": null,
+      "to": null
+    },
+    "allowNewPages": false,
+    "uiFrozen": false,
+    "authorizedChangeScope": "patch_preview"
+  },
+  "reportSummary": {
+    "collection": {
+      "state": "partial",
+      "window": {
+        "from": null,
+        "to": null
+      },
+      "coverage": "Only part of the declared decision evidence scope was observed; remaining rows are unknown.",
+      "observedCount": 5,
+      "expectedCount": 10,
+      "failedCount": 5
+    },
+    "strongestPermittedConclusion": "Only an observed subset is supported; unobserved scope remains unknown.",
+    "topRiskOrGap": "The top evidence gap is unobserved scope outside the observed subset.",
+    "nextAction": "Review decision decision_partial_green only within its declared scope. This summary does not authorize apply, publish, deploy, runtime claims, or new pages.",
+    "approval": {
+      "apply": "not_requested",
+      "publish": "not_requested"
+    },
+    "decisionIds": [
+      "decision_partial_green"
+    ],
+    "projection": {
+      "strongestKind": "observed_subset",
+      "topRiskKind": "observed_subset",
+      "nextActionKind": "review_bounded_scope",
+      "nextActionDecisionId": "decision_partial_green"
+    }
+  },
+  "decisions": [
+    {
+      "decisionId": "decision_partial_green",
+      "status": "pass",
+      "ruleIds": [
+        "rule_visibility_discovery_evidence"
+      ],
+      "scope": {
+        "site": "example.com",
+        "environment": "production",
+        "observedAt": "2026-07-30T12:00:00Z",
+        "affectedCount": 0,
+        "totalCount": 10
+      },
+      "collection": {
+        "state": "partial",
+        "valueState": "observed_subset",
+        "value": {
+          "issues": 0
+        },
+        "observedCount": 5,
+        "expectedCount": 10,
+        "failedCount": 5,
+        "scopeComplete": false
+      },
+      "observationRefs": [
+        {
+          "id": "crawl_partial",
+          "sourceType": "crawl",
+          "artifactHash": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+          "direct": true
+        }
+      ],
+      "ruleSupportRefs": [],
+      "implementationProofRefs": [],
+      "technicalVerificationRefs": [],
+      "outcomeMetricRefs": [],
+      "reason": "No issue occurred in the observed subset.",
+      "nextAction": "Call the site healthy.",
+      "confidence": "low",
+      "automationPermission": "read",
+      "technicalVerification": {
+        "state": "not_run",
+        "receipts": []
+      },
+      "outcomeEvaluation": {
+        "state": "awaiting_followup",
+        "causalLanguageAllowed": false
+      },
+      "decisionDomain": "seo_site",
+      "priorities": {
+        "seoImpactPriority": "P3",
+        "operationalPriority": "none",
+        "reviewPriority": "P3",
+        "releaseBlocking": false,
+        "releaseBlockReason": null
+      }
+    }
+  ]
+}

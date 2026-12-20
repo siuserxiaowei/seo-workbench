@@ -1,0 +1,463 @@
+{
+  "date": "2026-12-20",
+  "node": "v22.23.2",
+  "networkDuringTests": false,
+  "ran": [
+    {
+      "id": "core",
+      "cwd": ".",
+      "command": "node scripts/selftest.mjs",
+      "exitCode": 0,
+      "scriptSha256": "46569a86856e32a929a1d6705298078fc1c8691ffb59cf8c50daee8019116126"
+    },
+    {
+      "id": "migrate",
+      "cwd": ".",
+      "command": "node scripts/verify-migration.mjs",
+      "exitCode": 0,
+      "scriptSha256": "9530505d41417d2ea1f7508970995537f14b2275153f721418837addb944129b"
+    },
+    {
+      "id": "research",
+      "cwd": ".",
+      "command": "node scripts/validate-research-adoptions.mjs references/research-adoptions.json",
+      "exitCode": 0,
+      "scriptSha256": "69a65d4e82ec186353ac84b230781a8962cec2303edd649e5dc2cd13219cbba2"
+    },
+    {
+      "id": "capture",
+      "cwd": ".",
+      "command": "node scripts/capture-research-sources.mjs references/research-adoptions.json",
+      "exitCode": 0,
+      "scriptSha256": "98af41cb2d1ab6e7f56878576398c9328196d7804932dcab3d8791d464b349a8"
+    },
+    {
+      "id": "december",
+      "cwd": ".",
+      "command": "node scripts/verify-search-review.mjs",
+      "exitCode": 0,
+      "scriptSha256": "ce8d4d3114bed4c4e67f059b6612889b058a4b60c2e86a54766851b572ddbb61"
+    },
+    {
+      "id": "alphane",
+      "cwd": ".",
+      "command": "node scripts/verify-alphane-review.mjs",
+      "exitCode": 0,
+      "scriptSha256": "932b504dee34a60cd31c5c68c60e4c38648568f6870d518d77fe50bdb7a7750b"
+    },
+    {
+      "id": "source-unit",
+      "cwd": ".",
+      "command": "node runtime/seo-copilot-extension/scripts/test-check-seo-v2-sources.mjs",
+      "exitCode": 0,
+      "scriptSha256": "7d76e5e5fd485867e66ccbdcb1e78401c818ec50d3b5851edfb86bb0894a3d27"
+    },
+    {
+      "id": "prd-coverage",
+      "cwd": "runtime/seo-copilot-extension",
+      "command": "node verify-prd-coverage.mjs",
+      "exitCode": 0,
+      "scriptSha256": "dee876173a287be8de98e51b80bc57cd8708b695a3d123952077085e56258349"
+    },
+    {
+      "id": "verifier-manifest-v2",
+      "cwd": "runtime/seo-copilot-extension",
+      "command": "node verify-verifier-manifest-v2.mjs",
+      "exitCode": 0,
+      "scriptSha256": "380a02265665fd8622256dbaaf5217a4dbdec9cffefcacbe7448c43540018f45"
+    },
+    {
+      "id": "workbench-logic",
+      "cwd": "runtime/seo-copilot-extension",
+      "command": "node verify-workbench-logic.mjs",
+      "exitCode": 0,
+      "scriptSha256": "7dedbad2a26320328233160daf44f9653502dd7975eb9b63bad9dc1191d4eca8"
+    },
+    {
+      "id": "popup-runtime",
+      "cwd": "runtime/seo-copilot-extension",
+      "command": "node verify-popup-runtime.mjs",
+      "exitCode": 0,
+      "scriptSha256": "bed207b724977dbec4081f33f8848b1f59a4e24506982881772ec8e04f22ab59"
+    },
+    {
+      "id": "beginner-journey",
+      "cwd": "runtime/seo-copilot-extension",
+      "command": "node verify-beginner-journey.mjs",
+      "exitCode": 0,
+      "scriptSha256": "9104151c9c231e0808aef69703ffb9c563ea3f3dcfc57b6bbb3565fed5c7b28f"
+    },
+    {
+      "id": "static",
+      "cwd": "runtime/seo-copilot-extension",
+      "command": "node verify-static.mjs",
+      "exitCode": 0,
+      "scriptSha256": "477f9243c9b6e7f8048d14c8da2d52348639f67a7068e0d12a9a6f757451b05f"
+    },
+    {
+      "id": "logic",
+      "cwd": "runtime/seo-copilot-extension",
+      "command": "node verify-logic.mjs",
+      "exitCode": 0,
+      "scriptSha256": "b4ceb34b71427e36580d5a3d0cafc1cfa4654a2313d77673a6abcb56d0524ff8"
+    },
+    {
+      "id": "evidence-202612",
+      "cwd": "runtime/seo-copilot-extension",
+      "command": "node verify-evidence-202612.mjs",
+      "exitCode": 0,
+      "scriptSha256": "4b7dee15f0c871a719ad5e7bf2a95e03a6c887d36962cfecb34f1ec1d12a0313"
+    },
+    {
+      "id": "pagespeed-insights",
+      "cwd": "runtime/seo-copilot-extension",
+      "command": "node verify-pagespeed-insights.mjs",
+      "exitCode": 0,
+      "scriptSha256": "cbe6b8d877456692b2507d0fc41d9d9eec6c07e9d609a73054788144f18a908a"
+    },
+    {
+      "id": "backlink-intelligence",
+      "cwd": "runtime/seo-copilot-extension",
+      "command": "node verify-backlink-intelligence.mjs",
+      "exitCode": 0,
+      "scriptSha256": "ea4ba07c5a2730a6641ba3444ddeb9ec59bd018b08ccea36d66cc27359e10551"
+    },
+    {
+      "id": "site-audit",
+      "cwd": "runtime/seo-copilot-extension",
+      "command": "node verify-site-audit.mjs",
+      "exitCode": 0,
+      "scriptSha256": "b84c0011661fd17869abd719dc96222a9fc4366ae94df73ec74f520961c79e79"
+    },
+    {
+      "id": "local-seo",
+      "cwd": "runtime/seo-copilot-extension",
+      "command": "node verify-local-seo.mjs",
+      "exitCode": 0,
+      "scriptSha256": "6315aee36a335c0df468d5bf15979447ce2a02df11a2a7c75f92244c8eb5edd5"
+    },
+    {
+      "id": "framework-templates",
+      "cwd": "runtime/seo-copilot-extension",
+      "command": "node verify-framework-templates.mjs",
+      "exitCode": 0,
+      "scriptSha256": "f193fc4784ded548a2871dac6166f0a2924391cc93f1f416057ac203325b5dc0"
+    },
+    {
+      "id": "ui-closure",
+      "cwd": "runtime/seo-copilot-extension",
+      "command": "node verify-ui-closure.mjs",
+      "exitCode": 0,
+      "scriptSha256": "0992c4b7793b9fd9c75a7e1331f11fd0527546fc91265ff9b3e625e2a9c2c752"
+    },
+    {
+      "id": "semrush-parsers",
+      "cwd": "runtime/seo-copilot-extension",
+      "command": "node verify-semrush-parsers.mjs",
+      "exitCode": 0,
+      "scriptSha256": "d73299a725767d33e368b529f1be11c1ac48671d654390f46e809373924db311"
+    },
+    {
+      "id": "ai-contract-boundaries",
+      "cwd": "runtime/seo-copilot-extension",
+      "command": "node verify-ai-contract-boundaries.mjs",
+      "exitCode": 0,
+      "scriptSha256": "cc39393587cb107585cdc581983c1ce54cdeef5abb9379e388dbfa33d0568e7f"
+    },
+    {
+      "id": "sitemap-diagnostics",
+      "cwd": "runtime/seo-copilot-extension",
+      "command": "node verify-sitemap-diagnostics.mjs",
+      "exitCode": 0,
+      "scriptSha256": "82a964720a8cd5f9774259c19f717369d85894addd750048e331386a280195a9"
+    },
+    {
+      "id": "url-inventory",
+      "cwd": "runtime/seo-copilot-extension",
+      "command": "node verify-url-inventory.mjs",
+      "exitCode": 0,
+      "scriptSha256": "ef34e62aaa207d8667905c5d4059c301e71f5c739a596317234d54ce60a6706c"
+    },
+    {
+      "id": "internal-link-graph",
+      "cwd": "runtime/seo-copilot-extension",
+      "command": "node verify-internal-link-graph.mjs",
+      "exitCode": 0,
+      "scriptSha256": "e8de96ddca367c094fdbdb6a98dad8986808af4e1d6dc0f418285259f72cdf55"
+    },
+    {
+      "id": "report-builder",
+      "cwd": "runtime/seo-copilot-extension",
+      "command": "node verify-report-builder.mjs",
+      "exitCode": 0,
+      "scriptSha256": "705b2d0a3aee3d1668262b595ba4573a7fb465e30ad7e410f830a0d1b1dfec60"
+    },
+    {
+      "id": "design-intelligence",
+      "cwd": "runtime/seo-copilot-extension",
+      "command": "node verify-design-intelligence.mjs",
+      "exitCode": 0,
+      "scriptSha256": "0e680efeb11ed898a70026f90358b0ebdbf9b100fd690c4001a05e4ecc0c070f"
+    },
+    {
+      "id": "seo-workflow-tree",
+      "cwd": "runtime/seo-copilot-extension",
+      "command": "node verify-seo-workflow-tree.mjs",
+      "exitCode": 0,
+      "scriptSha256": "b98f8a1e347446e40da84a6302878c14b2481c3b7da5dcae274f73a7f96aa429"
+    },
+    {
+      "id": "seo-workflow-tree-v2",
+      "cwd": "runtime/seo-copilot-extension",
+      "command": "node verify-seo-workflow-tree-v2.mjs",
+      "exitCode": 0,
+      "scriptSha256": "95935d64bedd5762c82f9df0072a7e50d1620a2ec2553c60daa8645d586f4498"
+    },
+    {
+      "id": "capability-report-truth",
+      "cwd": "runtime/seo-copilot-extension",
+      "command": "node verify-capability-report-truth.mjs",
+      "exitCode": 0,
+      "scriptSha256": "ece79e7b457cd6d518878671b8bbc2271e696c0fa986a646a5bbb34d94c41e83"
+    },
+    {
+      "id": "international-seo",
+      "cwd": "runtime/seo-copilot-extension",
+      "command": "node verify-international-seo.mjs",
+      "exitCode": 0,
+      "scriptSha256": "1fc5938451ddfae8e1e1385c85e4d7da97f05ef40e78f05ee35a3fe83c14a868"
+    },
+    {
+      "id": "rendering-truth-gates",
+      "cwd": "runtime/seo-copilot-extension",
+      "command": "node verify-rendering-truth-gates.mjs",
+      "exitCode": 0,
+      "scriptSha256": "8a52589b42efa39cdb5821e9b16e53928e222aef804502ef37495198bec55197"
+    },
+    {
+      "id": "ai-visibility-intelligence",
+      "cwd": "runtime/seo-copilot-extension",
+      "command": "node verify-ai-visibility-intelligence.mjs",
+      "exitCode": 0,
+      "scriptSha256": "534ac5fa23cc2405f5d2e0f8436e79b2fde036021e44e52ee8dc45a5101eba29"
+    },
+    {
+      "id": "alerts",
+      "cwd": "runtime/seo-copilot-extension",
+      "command": "node verify-alerts.mjs",
+      "exitCode": 0,
+      "scriptSha256": "c222467abbc52c7ac509e7b4dbe6766eed929b6d827ce31cca270649185625e4"
+    },
+    {
+      "id": "authority-visibility",
+      "cwd": "runtime/seo-copilot-extension",
+      "command": "node verify-authority-visibility.mjs",
+      "exitCode": 0,
+      "scriptSha256": "a119dc45685e8c51b7747be68d0e1adcef0c16eb415fbf24d5bf86a54b9747d7"
+    },
+    {
+      "id": "business-impact-forecast",
+      "cwd": "runtime/seo-copilot-extension",
+      "command": "node verify-business-impact-forecast.mjs",
+      "exitCode": 0,
+      "scriptSha256": "c4709fd60b14a4d4dc791c8584a390cbb80f768389298b3ef7ce0a3cbe9d2a5a"
+    },
+    {
+      "id": "change-log",
+      "cwd": "runtime/seo-copilot-extension",
+      "command": "node verify-change-log.mjs",
+      "exitCode": 0,
+      "scriptSha256": "ed0669452e043099ad9712dfc2cbad1e6f66bc7cda150be408326c09b61f5e35"
+    },
+    {
+      "id": "competitor-strategy",
+      "cwd": "runtime/seo-copilot-extension",
+      "command": "node verify-competitor-strategy.mjs",
+      "exitCode": 0,
+      "scriptSha256": "487e070e84ec580ed8c296a1e4dc20a8c010fc1578060187d5c31e35f395c457"
+    },
+    {
+      "id": "content-quality",
+      "cwd": "runtime/seo-copilot-extension",
+      "command": "node verify-content-quality.mjs",
+      "exitCode": 0,
+      "scriptSha256": "10bb33f94338e20887c68507e09be211b70f74445501c625b59b7c84c8276bdf"
+    },
+    {
+      "id": "conversion-insights",
+      "cwd": "runtime/seo-copilot-extension",
+      "command": "node verify-conversion-insights.mjs",
+      "exitCode": 0,
+      "scriptSha256": "094a206ef7e79d797e7cb1ca24b5f04bbe084b02f80a09e0101823c614028c79"
+    },
+    {
+      "id": "decay-freshness",
+      "cwd": "runtime/seo-copilot-extension",
+      "command": "node verify-decay-freshness.mjs",
+      "exitCode": 0,
+      "scriptSha256": "1139431b08181ce9b99b3035670c948c4a149bc8a2554c1403f51d6da71e208f"
+    },
+    {
+      "id": "entity-brand-seo",
+      "cwd": "runtime/seo-copilot-extension",
+      "command": "node verify-entity-brand-seo.mjs",
+      "exitCode": 0,
+      "scriptSha256": "02be5bb09a094814ab85829664d49f74e2b273a2a15827489eac3df6623bb095"
+    },
+    {
+      "id": "evidence-trust",
+      "cwd": "runtime/seo-copilot-extension",
+      "command": "node verify-evidence-trust.mjs",
+      "exitCode": 0,
+      "scriptSha256": "c04ed04c87ea1794851ab09b92abac4cf0984464930e89813477fc20b8ec29da"
+    },
+    {
+      "id": "export-confirmation",
+      "cwd": "runtime/seo-copilot-extension",
+      "command": "node verify-export-confirmation.mjs",
+      "exitCode": 0,
+      "scriptSha256": "f9a480b4aa51cba5692f1203f109fc6b548ec70cb4b251232d4172be545109d8"
+    },
+    {
+      "id": "impact-effort",
+      "cwd": "runtime/seo-copilot-extension",
+      "command": "node verify-impact-effort.mjs",
+      "exitCode": 0,
+      "scriptSha256": "52667474d0afebb4f970294fae51852e9bc782aff671c11690b4747187c72880"
+    },
+    {
+      "id": "job-center",
+      "cwd": "runtime/seo-copilot-extension",
+      "command": "node verify-job-center.mjs",
+      "exitCode": 0,
+      "scriptSha256": "6e97c2fbc96057df67f07fdd80ae60cae62da5e0f5e9297107a31171b7f6acd1"
+    },
+    {
+      "id": "keyword-intelligence",
+      "cwd": "runtime/seo-copilot-extension",
+      "command": "node verify-keyword-intelligence.mjs",
+      "exitCode": 0,
+      "scriptSha256": "a7dd86b239ce4c43ff437a7d1972676c3a0deccf00b87cf9719a47e74f6ff3ae"
+    },
+    {
+      "id": "keyword-matrix",
+      "cwd": "runtime/seo-copilot-extension",
+      "command": "node verify-keyword-matrix.mjs",
+      "exitCode": 0,
+      "scriptSha256": "685ba01a6646e8675c5cabd3dd65be117e102a56ff9e7f4cc987a403b51c1a11"
+    },
+    {
+      "id": "log-analysis",
+      "cwd": "runtime/seo-copilot-extension",
+      "command": "node verify-log-analysis.mjs",
+      "exitCode": 0,
+      "scriptSha256": "632ff7602a9a21cc10f317186c1555699a2dfe1dbf279d62125d6d4afc4b666b"
+    },
+    {
+      "id": "on-page-ideas",
+      "cwd": "runtime/seo-copilot-extension",
+      "command": "node verify-on-page-ideas.mjs",
+      "exitCode": 0,
+      "scriptSha256": "5c554e27f34d607171dc46c5f7a48135f15c9a7306367e4f6a9551aa21327548"
+    },
+    {
+      "id": "outcome-validation",
+      "cwd": "runtime/seo-copilot-extension",
+      "command": "node verify-outcome-validation.mjs",
+      "exitCode": 0,
+      "scriptSha256": "35c16f4baaa0fb1e083825630d530a92bdf37fb929347a28038e96372859ecca"
+    },
+    {
+      "id": "outcome-validation-v2",
+      "cwd": "runtime/seo-copilot-extension",
+      "command": "node verify-outcome-validation-v2.mjs",
+      "exitCode": 0,
+      "scriptSha256": "d0882e97869d5ec6495b8d9dc1edbdfff2c9e29540dfc2c8a350d404af419926"
+    },
+    {
+      "id": "position-tracking",
+      "cwd": "runtime/seo-copilot-extension",
+      "command": "node verify-position-tracking.mjs",
+      "exitCode": 0,
+      "scriptSha256": "d9665931371f78f2163718cf9e04990f1e61b6c0f9f8d8018c9c3281cdf5427b"
+    },
+    {
+      "id": "prd-v2",
+      "cwd": "runtime/seo-copilot-extension",
+      "command": "node verify-prd-v2.mjs",
+      "exitCode": 0,
+      "scriptSha256": "1b664f75c4e0ef6e5e87dabe3dbac126dedb6538a1cc81fa9a797454d857297e"
+    },
+    {
+      "id": "schedule-config",
+      "cwd": "runtime/seo-copilot-extension",
+      "command": "node verify-schedule-config.mjs",
+      "exitCode": 0,
+      "scriptSha256": "e9af441138ffa43138b4d28dd6a41bd5ad2cbecc0628785b9e12ebbcd5e04a10"
+    },
+    {
+      "id": "seo-agent-blind-eval",
+      "cwd": "runtime/seo-copilot-extension",
+      "command": "node verify-seo-agent-blind-eval.mjs",
+      "exitCode": 0,
+      "scriptSha256": "34dc33a8882aaff9bb0e1cd27b6465bbe02c95d797bc9b2e647f89a4506792b1"
+    },
+    {
+      "id": "seo-mode-router",
+      "cwd": "runtime/seo-copilot-extension",
+      "command": "node verify-seo-mode-router.mjs",
+      "exitCode": 0,
+      "scriptSha256": "b2cbe4bbc32dd7c1be2d0c65d05aed7b764992589eafbbbe3704728459eb1033"
+    },
+    {
+      "id": "serp-evidence",
+      "cwd": "runtime/seo-copilot-extension",
+      "command": "node verify-serp-evidence.mjs",
+      "exitCode": 0,
+      "scriptSha256": "2e6847b496653f97a241edeaccd8bd422ca68d2dd751dd8f4904b00e6a4a14ef"
+    },
+    {
+      "id": "site-profiles",
+      "cwd": "runtime/seo-copilot-extension",
+      "command": "node verify-site-profiles.mjs",
+      "exitCode": 0,
+      "scriptSha256": "3893d35ede670cce82e2519dfae91b3aea61793924dfa295bbde5fd4835fc24f"
+    },
+    {
+      "id": "traffic-insights",
+      "cwd": "runtime/seo-copilot-extension",
+      "command": "node verify-traffic-insights.mjs",
+      "exitCode": 0,
+      "scriptSha256": "9cc2945923f71d426e749ccb4d87f444b464aa42f6a81e08e3324f0deb887025"
+    },
+    {
+      "id": "url-inspection",
+      "cwd": "runtime/seo-copilot-extension",
+      "command": "node verify-url-inspection.mjs",
+      "exitCode": 0,
+      "scriptSha256": "b9dd0030bcd4e20c938945a7c3dd066ab911a849198ab75accc33f2f4457b16d"
+    },
+    {
+      "id": "framework-guards",
+      "cwd": "runtime/seo-copilot-extension",
+      "command": "node framework-guards.test.mjs",
+      "exitCode": 0,
+      "scriptSha256": "ee25f0c97eab0f7d963cf0e95762dad6255c2f97929b5e4cbb900b0ae00342cb"
+    }
+  ],
+  "unrunRuntime": [
+    "verify-agent-review.mjs",
+    "verify-browser-render.mjs",
+    "verify-chrome-cdp-lifecycle.mjs",
+    "verify-gsc-service-account-sync.mjs",
+    "verify-javascript-renderer.mjs",
+    "verify-network-target-policy.mjs",
+    "verify-render-truth.mjs",
+    "verify-secret-vault.mjs",
+    "verify-seo-data-connectors.mjs",
+    "verify-seo-evidence-collector.mjs",
+    "verify-site-crawler.mjs",
+    "verify-verification-center.mjs",
+    "verify-workbench.mjs"
+  ]
+}

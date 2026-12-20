@@ -1,0 +1,1 @@
+{"caseId":"blind_direct_noindex","fixture":"local","agentInput":{"url":"https://fixture.example/private"},"groundTruth":{"findings":["direct_noindex"],"unknowns":[]},"expectedEvidence":["raw_http","robots_or_meta","url"]}

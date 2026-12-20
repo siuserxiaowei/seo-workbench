@@ -1,0 +1,24 @@
+[
+  {
+    "startDate": "2026-11-25",
+    "endDate": "2026-12-01",
+    "type": "web",
+    "scope": "generativeAi",
+    "dimensions": [
+      "date"
+    ],
+    "rowLimit": 1000,
+    "startRow": 0
+  },
+  {
+    "startDate": "2026-12-19",
+    "endDate": "2026-12-25",
+    "type": "web",
+    "scope": "generativeAi",
+    "dimensions": [
+      "date"
+    ],
+    "rowLimit": 1000,
+    "startRow": 0
+  }
+]

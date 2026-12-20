@@ -1,0 +1,11 @@
+{
+  "schemaVersion": "1.0",
+  "sourceId": "seoprocheck_browser_tools",
+  "url": "https://seoprocheck.github.io/",
+  "revision": "2658542e4026d5794d71f8f1d1fe838bf24e69fa",
+  "accessedAt": "2026-07-30",
+  "observedBodySha256": "04cb4d9a17ddeb5e87921c41a4da76d6eac4e4107eba9e0131d054c843d18fa7",
+  "redistribution": "remote_body_not_bundled",
+  "supports": "Observation of a short input, preview, copy or download interaction pattern and a collection of browser-based SEO utilities at the pinned revision.",
+  "doesNotSupport": "A Google ranking rule, a universal SEO or AI-readiness score, outcome improvement, code reuse, UI reuse, or automated target-site mutation."
+}

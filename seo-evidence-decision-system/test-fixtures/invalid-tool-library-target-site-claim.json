@@ -1,0 +1,102 @@
+{
+  "schemaVersion": "2.3",
+  "mode": "tool_library",
+  "modeContext": {
+    "repository": "/workspace/seo-library",
+    "entrypoint": "verify-library.mjs",
+    "dependencyConsumerSurface": [
+      "crawler",
+      "report"
+    ],
+    "fixtureScope": "golden fixtures",
+    "verificationScope": "contract behavior",
+    "siteMutationInScope": false,
+    "seoOutcomeInScope": false
+  },
+  "reportSummary": {
+    "collection": {
+      "state": "unavailable",
+      "window": {
+        "from": null,
+        "to": null
+      },
+      "coverage": "No usable decision evidence rows are available for the declared mode scope.",
+      "observedCount": 0,
+      "expectedCount": 1,
+      "failedCount": 1
+    },
+    "strongestPermittedConclusion": "Required evidence is unknown or unavailable; only the unresolved needs-data or manual-review state is supported.",
+    "topRiskOrGap": "The top evidence gap is unknown or unavailable required evidence.",
+    "nextAction": "Collect and validate the evidence required by decision decision_tool_library_contract. This summary does not authorize apply, publish, deploy, runtime claims, or new pages.",
+    "approval": {
+      "apply": "not_requested",
+      "publish": "not_requested"
+    },
+    "decisionIds": [
+      "decision_tool_library_contract"
+    ],
+    "projection": {
+      "strongestKind": "evidence_unknown",
+      "topRiskKind": "evidence_unknown",
+      "nextActionKind": "collect_evidence",
+      "nextActionDecisionId": "decision_tool_library_contract"
+    }
+  },
+  "decisions": [
+    {
+      "decisionId": "decision_tool_library_contract",
+      "status": "needs_data",
+      "ruleIds": [
+        "rule_visibility_discovery_evidence"
+      ],
+      "scope": {
+        "site": "fake-target.example",
+        "environment": "production",
+        "observedAt": null,
+        "affectedCount": null,
+        "totalCount": null
+      },
+      "collection": {
+        "state": "unavailable",
+        "valueState": "unknown",
+        "value": null,
+        "observedCount": 0,
+        "expectedCount": 1,
+        "failedCount": 1,
+        "scopeComplete": false
+      },
+      "observationRefs": [
+        {
+          "id": "fake-site-observation",
+          "sourceType": "manual_observation",
+          "artifactHash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "direct": true
+        }
+      ],
+      "ruleSupportRefs": [],
+      "implementationProofRefs": [],
+      "technicalVerificationRefs": [],
+      "outcomeMetricRefs": [],
+      "reason": "The sitemap request did not yield usable evidence, so membership and coverage are unknown.",
+      "nextAction": "Collect a successful root and child sitemap inventory before evaluating coverage.",
+      "confidence": "unknown",
+      "automationPermission": "read",
+      "technicalVerification": {
+        "state": "not_run",
+        "receipts": []
+      },
+      "outcomeEvaluation": {
+        "state": "not_measured",
+        "causalLanguageAllowed": false
+      },
+      "decisionDomain": "seo_site",
+      "priorities": {
+        "seoImpactPriority": "P2",
+        "operationalPriority": "none",
+        "reviewPriority": "P2",
+        "releaseBlocking": false,
+        "releaseBlockReason": null
+      }
+    }
+  ]
+}

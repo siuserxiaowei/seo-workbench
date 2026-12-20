@@ -1,0 +1,37 @@
+{
+  "mode": "tool_library",
+  "modeContext": {
+    "repository": "/workspace/seo-library",
+    "entrypoint": "verify-library.mjs",
+    "dependencyConsumerSurface": [
+      "crawler"
+    ],
+    "fixtureScope": "migration fixture",
+    "verificationScope": "decision migration",
+    "siteMutationInScope": false,
+    "seoOutcomeInScope": false
+  },
+  "reportSummary": {
+    "collection": {
+      "state": "unavailable",
+      "window": {
+        "from": null,
+        "to": null
+      },
+      "coverage": "No usable decision evidence rows are available for the declared mode scope.",
+      "observedCount": 0,
+      "expectedCount": 1,
+      "failedCount": 1
+    },
+    "strongestPermittedConclusion": "No tool-library conclusion is supported.",
+    "topRiskOrGap": "The source record contains a target-site SEO decision.",
+    "nextAction": "Classify the source record manually instead of relabeling it.",
+    "approval": {
+      "apply": "not_requested",
+      "publish": "not_requested"
+    },
+    "decisionIds": [
+      "decision_sitemap_unavailable"
+    ]
+  }
+}

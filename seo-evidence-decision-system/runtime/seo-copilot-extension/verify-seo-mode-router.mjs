@@ -1,0 +1,11 @@
+import { routeSeoMode, sourceFreshnessState } from "./seo-mode-router.mjs";
+const checks = []; const check = (name, ok) => checks.push([name, Boolean(ok)]);
+check("quick router preserves missing evidence", routeSeoMode({ mode: "quick_page_review", evidenceTypes: [] }).status === "needs_data");
+check("router requires collected evidence as well as configured connector", routeSeoMode({ mode: "outcome_review", evidenceTypes: ["intervention", "baseline", "metric_window"], configuredConnectors: ["gsc_service_account"] }).missingEvidence.includes("gsc_search_analytics"));
+check("router rejects caller-declared surfaces without collection receipt", routeSeoMode({ mode: "outcome_review", evidenceTypes: ["intervention", "baseline", "metric_window"], availableSurfaces: ["gsc_search_analytics"] }).status === "needs_data");
+check("router permits trusted collected surface only with explicit receipt flag", routeSeoMode({ mode: "outcome_review", evidenceTypes: ["intervention", "baseline", "metric_window"], availableSurfaces: ["gsc_search_analytics"], collectedEvidence: true }).status === "ready");
+check("international router requires locale evidence", routeSeoMode({ mode: "international", evidenceTypes: ["locale_profile"] }).missingEvidence.includes("hreflang_observations"));
+check("specialty router does not invent ecommerce evaluator", routeSeoMode({ mode: "specialty", specialty: "ecommerce", evidenceTypes: ["page_type_assignment", "product_or_category_inventory"] }).existingModule === null);
+check("unknown mode fails closed", routeSeoMode({ mode: "made_up" }).status === "blocked");
+check("freshness lifecycle marks stale source", sourceFreshnessState({ reviewDueAt: "2026-01-01T00:00:00Z" }, "2026-08-03T00:00:00Z").status === "stale");
+let failed = 0; for (const [name, ok] of checks) { console.log(`${ok ? "PASS" : "FAIL"} ${name}`); if (!ok) failed += 1; } process.exitCode = failed ? 1 : 0;

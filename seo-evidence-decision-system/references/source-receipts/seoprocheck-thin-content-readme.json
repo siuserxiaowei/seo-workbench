@@ -1,0 +1,11 @@
+{
+  "schemaVersion": "1.0",
+  "sourceId": "seoprocheck_thin_content_readme",
+  "url": "https://github.com/seoprocheck/thin-content-enrich/blob/32ed32f616f3167547308e402269171d10108bf0/README.md",
+  "revision": "32ed32f616f3167547308e402269171d10108bf0",
+  "accessedAt": "2026-07-30",
+  "observedBodySha256": "dbcd307d24901ff6847a620f3980a266ed178c608ea0164b110b2f06d62c3645",
+  "redistribution": "remote_body_not_bundled",
+  "supports": "Research observation of boilerplate subtraction, corpus-relative comparison, near-duplicate candidates, fixtures, and selftest-oriented CLI design.",
+  "doesNotSupport": "Fixed word thresholds as search-engine rules, automatic pruning, ranking improvement, causal impact, or reuse of remote prose or code."
+}

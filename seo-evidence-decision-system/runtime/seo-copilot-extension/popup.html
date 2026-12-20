@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SEO Copilot</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#overview">跳过导航，直接到主要内容</a>
+    <main id="app">
+      <section class="loading">
+        <div class="spinner"></div>
+        <p>正在读取当前页面...</p>
+      </section>
+    </main>
+
+    <template id="readyTemplate">
+      <section class="copilot-shell">
+        <aside class="sidebar">
+          <div class="brand">
+            <strong>SEO</strong>
+            <span>Copilot</span>
+          </div>
+
+          <nav class="tabs" role="tablist" aria-label="SEO 模块">
+            <button class="tab active" data-tab="overview"><span>⌁</span> Overview</button>
+            <button class="tab" data-tab="traffic"><span>↗</span> Traffic</button>
+            <button class="tab" data-tab="issues"><span>△</span> Issues</button>
+            <button class="tab secondary-tab" data-tab="serp"><span>☰</span> SERP</button>
+            <button class="tab secondary-tab" data-tab="density"><span>▦</span> Density</button>
+            <button class="tab secondary-tab" data-tab="headings"><span>H</span> Headings</button>
+            <button class="tab secondary-tab" data-tab="images"><span>▧</span> Images</button>
+            <button class="tab secondary-tab" data-tab="links"><span>⇄</span> Links</button>
+            <button class="tab secondary-tab" data-tab="social"><span>◇</span> Social</button>
+            <button class="tab secondary-tab" data-tab="hreflangs"><span>◎</span> Hreflangs</button>
+            <button class="tab secondary-tab" data-tab="structured"><span>{}</span> Structured</button>
+            <button class="tab secondary-tab" data-tab="geo"><span>AI</span> GEO</button>
+            <button class="tab" data-tab="workbench"><span>▣</span> Workbench</button>
+            <button class="tab secondary-tab" data-tab="design"><span>◫</span> Design</button>
+          </nav>
+
+          <div class="side-sep"></div>
+          <nav class="tabs utility-tabs secondary-tabs" aria-label="工具">
+            <button class="tab secondary-tab" data-tab="history"><span>▥</span> Archive</button>
+            <button class="tab secondary-tab" data-tab="tools"><span>⚙</span> Tools</button>
+          </nav>
+        </aside>
+
+        <section class="workspace">
+          <header class="topbar">
+            <button id="refreshBtn" class="icon-btn" title="重新检查">↻</button>
+            <div class="site-line">
+              <span id="hostName">当前页面</span>
+              <small id="pageUrl" class="url"></small>
+            </div>
+            <button id="copyReportTopBtn" class="icon-btn" title="复制报告">⧉</button>
+          </header>
+
+          <section class="modebar" aria-label="显示模式">
+            <button class="mode active" data-mode="beginner">小白</button>
+            <button class="mode" data-mode="expert">专家</button>
+            <button class="mode" data-mode="developer">开发</button>
+            <button class="mode" data-mode="manager">管理</button>
+          </section>
+
+          <div id="actionStatus" class="action-status" role="status" aria-live="polite" aria-atomic="true"></div>
+          <section id="screenReaderSummary" class="screen-reader-summary" aria-live="polite" aria-atomic="true"></section>
+
+          <section id="overview" class="panel active">
+            <div class="hero">
+              <div class="decision-ring" id="decisionState" aria-label="当前证据决策状态">
+                <strong id="decisionCount">--</strong>
+                <span id="decisionLabel">evidence</span>
+              </div>
+              <div class="hero-copy">
+                <p class="eyebrow">Page SEO Snapshot</p>
+                <h1 id="summaryTitle"></h1>
+                <p id="summaryText"></p>
+              </div>
+            </div>
+            <div id="executiveGrid" class="kpi-grid"></div>
+            <div id="workflowGuidePanel" class="workflow-guide"></div>
+            <div id="moduleStatusGrid" class="module-status-grid"></div>
+            <div id="plainCards" class="cards"></div>
+          </section>
+
+          <section id="traffic" class="panel">
+            <div class="toolbar">
+              <button id="refreshTrafficBtn">刷新真实点击</button>
+              <button id="connectGscBtn">连接本机 GSC</button>
+              <button id="importTrafficBtn">导入 GSC CSV</button>
+              <button id="importEstimateBtn">导入估算 CSV（可选）</button>
+              <button id="copyTrafficTemplateBtn">复制 GSC 模板</button>
+              <button id="copyEstimateTemplateBtn">复制估算模板（可选）</button>
+              <button id="createTrafficTasksBtn">生成 Traffic 任务</button>
+            </div>
+            <input id="trafficFileInput" class="hidden-file" type="file" accept=".csv,text/csv">
+            <input id="estimateFileInput" class="hidden-file" type="file" accept=".csv,text/csv">
+            <div id="trafficPanel"></div>
+          </section>
+
+          <section id="issues" class="panel">
+            <div class="toolbar">
+              <button id="createTasksBtn">创建工作台任务</button>
+              <button id="copyFixesBtn">复制修复清单</button>
+              <button id="copyReportBtn">复制完整报告</button>
+            </div>
+            <div id="impactSummary" class="impact-summary"></div>
+            <div id="fixList" class="fix-list"></div>
+          </section>
+
+          <section id="serp" class="panel">
+            <div id="serpPreview" class="serp-preview"></div>
+            <div id="snippetIdeas" class="snippet-ideas"></div>
+          </section>
+
+          <section id="density" class="panel">
+            <div id="densityPanel"></div>
+          </section>
+
+          <section id="headings" class="panel">
+            <div class="toolbar">
+              <button id="markHeadingsBtn">页面标出 H 标签</button>
+              <button id="clearMarksBtn">清除标记</button>
+            </div>
+            <div id="headingsPanel"></div>
+          </section>
+
+          <section id="images" class="panel">
+            <div class="toolbar">
+              <button id="markAltBtn">标出缺 alt 图片</button>
+              <button id="captureShotBtn">复制截图</button>
+            </div>
+            <div id="imagesPanel"></div>
+          </section>
+
+          <section id="links" class="panel">
+            <div class="toolbar">
+              <button id="markNofollowBtn">标出 nofollow 链接</button>
+              <button id="clearMarksLinksBtn">清除标记</button>
+            </div>
+            <div id="linksPanel"></div>
+          </section>
+
+          <section id="social" class="panel">
+            <div id="socialPanel"></div>
+          </section>
+
+          <section id="hreflangs" class="panel">
+            <div id="hreflangsPanel"></div>
+          </section>
+
+          <section id="structured" class="panel">
+            <div id="structuredPanel"></div>
+          </section>
+
+          <section id="geo" class="panel">
+            <div class="toolbar">
+              <button id="refreshGeoBtn">刷新 GEO 数据</button>
+              <button id="importGeoBtn">导入 AI CSV</button>
+              <button id="copyGeoTemplateBtn">复制 AI 模板</button>
+              <button id="sendGeoScoreBtn">保存可提取性观察</button>
+            </div>
+            <input id="geoFileInput" class="hidden-file" type="file" accept=".csv,text/csv">
+            <div id="geoPanel"></div>
+          </section>
+
+          <section id="workbench" class="panel">
+            <div id="projectDashboardPanel"></div>
+            <div id="workbenchStatus" class="workbench-card"></div>
+            <div id="securityStatus" class="workbench-card"></div>
+            <div id="workbenchSettingsPanel" class="workbench-card"></div>
+            <div id="closurePanel"></div>
+            <div id="workbenchActionCenter"></div>
+            <div id="dataReadinessPanel"></div>
+            <div id="importDiagnosticPanel"></div>
+            <section class="workbench-command-finder" aria-labelledby="workbenchCommandFinderTitle">
+              <div>
+                <h3 id="workbenchCommandFinderTitle">操作搜索</h3>
+                <p>输入 GSC、Semrush、任务、报告、外链、索引等关键词，直接定位到对应按钮。</p>
+              </div>
+              <label class="sr-only" for="workbenchCommandSearch">搜索 Workbench 操作</label>
+              <input id="workbenchCommandSearch" type="search" placeholder="搜索操作，例如 GSC、Semrush、任务、报告" autocomplete="off" aria-describedby="workbenchCommandHelp">
+              <p id="workbenchCommandHelp">搜索只定位现有功能，不会执行操作，也不会生成任何数据。</p>
+              <div id="workbenchCommandResults" class="workbench-command-results" role="list" aria-live="polite"></div>
+            </section>
+            <details class="advanced-workbench-controls">
+              <summary>展开高级 Workbench 控制</summary>
+              <p>日常先按上方行动中心执行；这里保留导入、验证、报告、备份和工程维护按钮。</p>
+            <div class="workbench-control-board" aria-label="Workbench 操作分组">
+              <section class="workbench-control-group" aria-labelledby="workbenchGroupSite">
+                <h3 id="workbenchGroupSite">站点与系统</h3>
+                <p>先保存站点、刷新后台状态、开启网页端提醒和计划。</p>
+                <div class="workbench-control-actions">
+                  <button id="saveSiteProfileBtn">保存当前站点</button>
+                  <button id="refreshSitesBtn">刷新站点</button>
+                  <button id="refreshWorkbenchAllBtn">刷新工作台全部数据</button>
+                  <button id="generateAlertsBtn">生成提醒</button>
+                  <button id="refreshAlertsBtn">刷新提醒</button>
+                  <button id="refreshJobsBtn">刷新 Jobs</button>
+                  <button id="refreshChangeLogBtn">刷新 Change Log</button>
+                  <button id="initSchedulesBtn">初始化计划</button>
+                  <button id="refreshSchedulesBtn">刷新计划</button>
+                  <button id="refreshPrdCoverageBtn">刷新 PRD 覆盖</button>
+                  <button id="runVerifierQuickBtn">运行 Quick Verifiers</button>
+                  <button id="refreshVerifierRunsBtn">刷新验证运行</button>
+                </div>
+              </section>
+
+              <section class="workbench-control-group" aria-labelledby="workbenchGroupImports">
+                <h3 id="workbenchGroupImports">导入真实数据</h3>
+                <p>先预检 CSV 字段，再确认入库；缺失数据保持未知，不补假数。</p>
+                <div class="workbench-control-actions">
+                  <select id="semrushKindSelect" class="toolbar-select" aria-label="选择 Semrush CSV 类型">
+                    <option value="keyword_magic">Keyword Magic</option>
+                    <option value="keyword_overview">Keyword Overview</option>
+                    <option value="keyword_gap">Keyword Gap</option>
+                    <option value="position_tracking">Position Tracking</option>
+                    <option value="on_page_ideas">On Page Ideas</option>
+                    <option value="backlink_analytics">Backlink Analytics</option>
+                    <option value="backlink_audit">Backlink Audit</option>
+                    <option value="ai_visibility">AI Visibility</option>
+                  </select>
+                  <button id="importSemrushBtn">导入 Semrush CSV</button>
+                  <button id="copySemrushTemplateBtn">复制 Semrush 模板</button>
+                  <button id="confirmImportBtn" disabled>确认导入预检文件</button>
+                  <button id="importSerpBtn">导入 SERP CSV</button>
+                  <button id="copySerpTemplateBtn">复制 SERP 模板</button>
+                  <button id="refreshSerpBtn">刷新 SERP</button>
+                  <button id="importConversionBtn">导入 GA4/转化 CSV</button>
+                  <button id="copyConversionTemplateBtn">复制转化模板</button>
+                  <button id="refreshConversionBtn">刷新转化</button>
+                  <button id="importLogBtn">导入 Log CSV</button>
+                  <button id="copyLogTemplateBtn">复制 Log 模板</button>
+                  <button id="refreshLogBtn">刷新 Log</button>
+                  <button id="importPageSpeedBtn">导入 PageSpeed/CrUX</button>
+                  <button id="copyPageSpeedTemplateBtn">复制 CWV 模板</button>
+                  <button id="refreshPageSpeedBtn">刷新 CWV</button>
+                </div>
+              </section>
+
+              <section class="workbench-control-group" aria-labelledby="workbenchGroupKeywords">
+                <h3 id="workbenchGroupKeywords">关键词、排名与落地页</h3>
+                <p>把关键词、排名、缺口、结构词和承接页任务串起来。</p>
+                <div class="workbench-control-actions">
+                  <button id="buildKeywordIntelligenceBtn">构建 Keyword Intelligence</button>
+                  <button id="refreshKeywordIntelligenceBtn">刷新 Keyword Intelligence</button>
+                  <button id="buildPositionTrackingBtn">构建 Position Tracking</button>
+                  <button id="refreshPositionTrackingBtn">刷新 Position Tracking</button>
+                  <button id="buildMatrixBtn">构建关键词矩阵</button>
+                  <button id="refreshMatrixBtn">刷新矩阵</button>
+                  <button id="buildKeywordStructureBtn">构建结构词地图</button>
+                  <button id="refreshKeywordStructureBtn">刷新结构词地图</button>
+                </div>
+              </section>
+
+              <section class="workbench-control-group" aria-labelledby="workbenchGroupPage">
+                <h3 id="workbenchGroupPage">技术、内容与框架修复</h3>
+                <p>处理抓取、索引、页面建议、内容质量、内链和框架级修复。</p>
+                <div class="workbench-control-actions">
+                  <button id="crawlSiteBtn" title="用服务器 HTML 和本机 Chrome 渲染证据抓取当前站点">抓取站点（含 JS）</button>
+                  <button id="importSiteAuditBtn">导入 Site Audit CSV</button>
+                  <button id="copySiteAuditTemplateBtn">复制 Site Audit 模板</button>
+                  <button id="refreshSiteAuditBtn">刷新 Site Audit</button>
+                  <button id="importUrlInspectionBtn">导入 URL Inspection CSV</button>
+                  <button id="copyUrlInspectionTemplateBtn">复制 URL Inspection 模板</button>
+                  <button id="buildUrlInventoryBtn">构建 URL Inventory</button>
+                  <button id="refreshUrlInventoryBtn">刷新 URL Inventory</button>
+                  <button id="buildSitemapDiagnosticsBtn">构建 Sitemap Diagnostics</button>
+                  <button id="refreshSitemapDiagnosticsBtn">刷新 Sitemap Diagnostics</button>
+                  <button id="buildInternationalSeoBtn">构建 International SEO</button>
+                  <button id="refreshInternationalSeoBtn">刷新 International SEO</button>
+                  <button id="buildOnPageIdeasBtn">构建 On Page Ideas</button>
+                  <button id="refreshOnPageIdeasBtn">刷新 On Page Ideas</button>
+                  <button id="runQualityBtn">运行质量评分</button>
+                  <button id="refreshQualityBtn">刷新质量</button>
+                  <button id="buildDecayFreshnessBtn">构建 Decay/Freshness</button>
+                  <button id="refreshDecayFreshnessBtn">刷新 Decay/Freshness</button>
+                  <button id="buildInternalLinksBtn">构建内链图谱</button>
+                  <button id="refreshInternalLinksBtn">刷新内链图谱</button>
+                  <button id="buildFrameworkTemplatesBtn">构建框架模板</button>
+                  <button id="refreshFrameworkTemplatesBtn">刷新框架模板</button>
+                  <button id="buildFrameworkPatchBtn">生成 Patch Plan</button>
+                </div>
+              </section>
+
+              <section class="workbench-control-group" aria-labelledby="workbenchGroupAuthority">
+                <h3 id="workbenchGroupAuthority">竞品、权威与 AI 可见性</h3>
+                <p>看竞品结构词、外链、品牌实体和 AI mention/citation。</p>
+                <div class="workbench-control-actions">
+                  <button id="refreshCompetitorBtn">刷新竞品策略</button>
+                  <button id="refreshAuthorityBtn">刷新外链/AI</button>
+                  <button id="buildBacklinkIntelligenceBtn">构建 Backlink Intelligence</button>
+                  <button id="refreshBacklinkIntelligenceBtn">刷新 Backlink Intelligence</button>
+                  <button id="buildAiVisibilityIntelligenceBtn">构建 AI Visibility Intelligence</button>
+                  <button id="refreshAiVisibilityIntelligenceBtn">刷新 AI Visibility Intelligence</button>
+                  <button id="buildEntityBrandBtn">构建 Entity/Brand</button>
+                  <button id="refreshEntityBrandBtn">刷新 Entity/Brand</button>
+                  <button id="buildLocalSeoBtn">构建 Local SEO</button>
+                  <button id="refreshLocalSeoBtn">刷新 Local SEO</button>
+                  <button id="buildAgentReviewBtn">构建 Agent Review</button>
+                  <button id="refreshAgentReviewBtn">刷新 Agent Review</button>
+                </div>
+              </section>
+
+              <section class="workbench-control-group" aria-labelledby="workbenchGroupTasks">
+                <h3 id="workbenchGroupTasks">任务、验证与影响评估</h3>
+                <p>生成任务、补 proof、评估业务影响，再做结果复盘。</p>
+                <div class="workbench-control-actions">
+                  <button id="refreshTasksBtn">刷新任务</button>
+                  <button id="refreshVerificationBtn">刷新验证</button>
+                  <button id="buildBusinessImpactBtn">构建 Business Impact</button>
+                  <button id="refreshBusinessImpactBtn">刷新 Business Impact</button>
+                  <button id="buildImpactEffortBtn">构建 Impact/Effort</button>
+                  <button id="refreshImpactEffortBtn">刷新 Impact/Effort</button>
+                  <button id="buildOutcomeValidationBtn">构建 Outcome Validation</button>
+                  <button id="refreshOutcomeValidationBtn">刷新 Outcome Validation</button>
+                  <select id="externalIssueProviderSelect" class="toolbar-select" aria-label="选择 Issue dry-run 平台">
+                    <option value="github">GitHub</option>
+                    <option value="jira">Jira</option>
+                    <option value="linear">Linear</option>
+                  </select>
+                  <button id="dryRunIssuesBtn">Issue Dry Run</button>
+                  <input id="externalIssueLiveConfirmInput" class="toolbar-input" type="text" placeholder="CREATE EXTERNAL ISSUES" aria-label="输入 Issue live create 确认短语">
+                  <button id="liveCreateIssuesBtn">Issue Live Create</button>
+                </div>
+              </section>
+
+              <section class="workbench-control-group" aria-labelledby="workbenchGroupReports">
+                <h3 id="workbenchGroupReports">报告、历史与备份</h3>
+                <p>导出前会提示敏感数据；备份恢复先预检再确认。</p>
+                <div class="workbench-control-actions">
+                  <button id="copyWorkbenchReportBtn">复制工作台报告</button>
+                  <button id="copyVerificationReportBtn">复制验证报告</button>
+                  <button id="copyExcelReportBtn">复制 Excel 报告</button>
+                  <button id="copyPdfReportBtn">复制 PDF 报告</button>
+                  <button id="copyPrintReportBtn">复制打印 HTML</button>
+                  <button id="copyTaskReportBtn">复制任务报告</button>
+                  <button id="copyBriefReportBtn">复制 Brief 报告</button>
+                  <button id="copyTaskCsvBtn">复制任务 CSV</button>
+                  <button id="copyDbBackupBtn">复制 DB 备份</button>
+                  <select id="restoreDbModeSelect" class="toolbar-select" aria-label="选择 DB 恢复模式">
+                    <option value="merge">Restore merge</option>
+                    <option value="replace">Restore replace</option>
+                  </select>
+                  <button id="restoreDbPreviewBtn">预检恢复备份</button>
+                  <input id="restoreDbConfirmPhraseInput" class="toolbar-input" type="text" placeholder="RESTORE MERGE" aria-label="输入 DB 恢复确认短语">
+                  <button id="restoreDbConfirmBtn" disabled>确认恢复备份</button>
+                  <button id="buildSqliteMirrorBtn">生成 SQLite 镜像</button>
+                  <button id="exportJsonBtn">导出 JSON</button>
+                  <button id="loadHistoryBtn">刷新历史</button>
+                </div>
+              </section>
+            </div>
+            </details>
+            <input id="semrushFileInput" class="hidden-file" type="file" accept=".csv,text/csv">
+            <input id="siteAuditFileInput" class="hidden-file" type="file" accept=".csv,text/csv">
+            <input id="urlInspectionFileInput" class="hidden-file" type="file" accept=".csv,text/csv">
+            <input id="serpFileInput" class="hidden-file" type="file" accept=".csv,text/csv">
+            <input id="conversionFileInput" class="hidden-file" type="file" accept=".csv,text/csv">
+            <input id="logFileInput" class="hidden-file" type="file" accept=".csv,text/csv">
+            <input id="pageSpeedFileInput" class="hidden-file" type="file" accept=".csv,.json,application/json,text/csv">
+            <input id="dbRestoreFileInput" class="hidden-file" type="file" accept=".json,application/json">
+            <div id="siteProfilePanel"></div>
+            <div id="jobPanel"></div>
+            <div id="changeLogPanel"></div>
+            <div id="schedulePanel"></div>
+            <div id="agentReviewPanel"></div>
+            <div id="keywordIntelligencePanel"></div>
+            <div id="positionTrackingPanel"></div>
+            <div id="onPageIdeasPanel"></div>
+            <div id="backlinkIntelligencePanel"></div>
+            <div id="aiVisibilityIntelligencePanel"></div>
+            <div id="decayFreshnessPanel"></div>
+            <div id="frameworkTemplatePanel"></div>
+            <div id="frameworkPatchPanel"></div>
+            <div id="alertPanel"></div>
+            <div id="importWizardPanel"></div>
+            <div id="semrushImportPanel"></div>
+            <div id="keywordStructurePanel"></div>
+            <div id="competitorPanel"></div>
+            <div id="verificationPanel"></div>
+            <div id="outcomeValidationPanel"></div>
+            <div id="prdCoveragePanel"></div>
+            <div id="verifierRunPanel"></div>
+            <div id="qualityPanel"></div>
+            <div id="authorityPanel"></div>
+            <div id="serpEvidencePanel"></div>
+            <div id="conversionPanel"></div>
+            <div id="logAnalysisPanel"></div>
+            <div id="internalLinkGraphPanel"></div>
+            <div id="pageSpeedPanel"></div>
+            <div id="businessImpactPanel"></div>
+            <div id="impactEffortPanel"></div>
+            <div id="entityBrandPanel"></div>
+            <div id="localSeoPanel"></div>
+            <div id="siteAuditPanel"></div>
+            <div id="urlInspectionPanel"></div>
+            <div id="urlInventoryPanel"></div>
+            <div id="sitemapDiagnosticsPanel"></div>
+            <div id="internationalSeoPanel"></div>
+            <div id="matrixPanel"></div>
+            <div id="briefPanel"></div>
+            <div id="taskPanel"></div>
+            <div id="exportConfirmPanel"></div>
+            <div id="dbRestorePanel"></div>
+            <div id="externalIssuePanel"></div>
+            <div id="evidenceDrawer" class="evidence-drawer" aria-live="polite"></div>
+          </section>
+
+          <section id="design" class="panel">
+            <section class="design-intelligence-shell" aria-labelledby="designIntelligenceTitle">
+              <header class="design-intelligence-hero">
+                <p class="eyebrow">GLOBAL-02 × SEO</p>
+                <h2 id="designIntelligenceTitle">Design Intelligence</h2>
+                <p>用来源登记、有限队列、hash 回执、去重与质量复核管理设计参考。默认只做本地规划与记录，不联网采集、不保存创意素材。</p>
+              </header>
+              <div class="toolbar design-toolbar">
+                <button id="refreshDesignIntelligenceBtn">刷新来源状态</button>
+                <button id="createDesignPlanBtn">生成限量采集计划</button>
+              </div>
+              <div id="designIntelligencePanel"></div>
+            </section>
+          </section>
+
+          <section id="history" class="panel">
+            <div id="historyList" class="history-list"></div>
+          </section>
+
+          <section id="tools" class="panel">
+            <div id="toolGrid" class="tool-grid"></div>
+          </section>
+        </section>
+      </section>
+    </template>
+
+    <template id="errorTemplate">
+      <section class="error">
+        <h2>这个页面暂时检查不了</h2>
+        <p id="errorText"></p>
+        <button id="retryBtn">再试一次</button>
+      </section>
+    </template>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

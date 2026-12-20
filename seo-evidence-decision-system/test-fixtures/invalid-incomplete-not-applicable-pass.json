@@ -1,0 +1,108 @@
+{
+  "schemaVersion": "2.3",
+  "mode": "target_site",
+  "modeContext": {
+    "site": "example.com",
+    "locales": [
+      "en"
+    ],
+    "pageTemplates": [
+      "generic"
+    ],
+    "conversionPaths": [
+      "primary product task"
+    ],
+    "evidenceWindow": {
+      "from": null,
+      "to": null
+    },
+    "allowNewPages": false,
+    "uiFrozen": false,
+    "authorizedChangeScope": "patch_preview"
+  },
+  "reportSummary": {
+    "collection": {
+      "state": "available",
+      "window": {
+        "from": null,
+        "to": null
+      },
+      "coverage": "All declared decision evidence rows are available for the declared mode scope.",
+      "observedCount": 0,
+      "expectedCount": 100,
+      "failedCount": 100
+    },
+    "strongestPermittedConclusion": "The decisions are limited by low or unknown confidence; only their explicitly declared scope is supported.",
+    "topRiskOrGap": "The top evidence gap is low or unknown decision confidence.",
+    "nextAction": "Review decision incomplete_not_applicable only within its declared scope. This summary does not authorize apply, publish, deploy, runtime claims, or new pages.",
+    "approval": {
+      "apply": "not_requested",
+      "publish": "not_requested"
+    },
+    "decisionIds": [
+      "incomplete_not_applicable"
+    ],
+    "projection": {
+      "strongestKind": "limited_confidence",
+      "topRiskKind": "limited_confidence",
+      "nextActionKind": "review_bounded_scope",
+      "nextActionDecisionId": "incomplete_not_applicable"
+    }
+  },
+  "decisions": [
+    {
+      "decisionId": "incomplete_not_applicable",
+      "decisionDomain": "seo_site",
+      "status": "pass",
+      "priorities": {
+        "seoImpactPriority": "P2",
+        "operationalPriority": "none",
+        "reviewPriority": "P2",
+        "releaseBlocking": false,
+        "releaseBlockReason": null
+      },
+      "ruleIds": [
+        "rule_applicability"
+      ],
+      "scope": {
+        "site": "example.com",
+        "environment": "production",
+        "observedAt": "2026-07-30T12:00:00Z",
+        "affectedCount": 0,
+        "totalCount": 100
+      },
+      "collection": {
+        "state": "available",
+        "valueState": "not_applicable",
+        "value": null,
+        "observedCount": 0,
+        "expectedCount": 100,
+        "failedCount": 100,
+        "scopeComplete": false
+      },
+      "observationRefs": [],
+      "ruleSupportRefs": [
+        {
+          "id": "claim_official",
+          "evidenceClass": "official_guidance",
+          "decisive": false
+        }
+      ],
+      "implementationProofRefs": [],
+      "technicalVerificationRefs": [],
+      "outcomeMetricRefs": [],
+      "reason": "The rule was declared inapplicable despite failed coverage.",
+      "nextAction": "Do nothing.",
+      "confidence": "low",
+      "automationPermission": "read",
+      "technicalVerification": {
+        "state": "not_run",
+        "receipts": []
+      },
+      "outcomeEvaluation": {
+        "state": "awaiting_followup",
+        "causalLanguageAllowed": false
+      }
+    }
+  ]
+}

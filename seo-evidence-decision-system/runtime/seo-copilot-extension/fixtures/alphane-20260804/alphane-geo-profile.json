@@ -1,0 +1,43 @@
+{
+  "site_id": "alphane",
+  "domain": "alphane.ai",
+  "canonical_host": "https://alphane.ai",
+  "default_locale": "en",
+  "supported_locales": ["en", "zh"],
+  "market": "global",
+  "timezone": "Asia/Shanghai",
+  "brand_terms": ["Alphane", "alphane.ai"],
+  "competitors": ["Character.AI", "Janitor AI", "CrushOn AI", "PolyBuzz", "Chub AI", "SpicyChat"],
+  "entity_definitions": {
+    "en_short": "Alphane is an AI roleplay and character chat platform for immersive storytelling, original characters, and long-running interactive conversations.",
+    "en_long": "Alphane is an AI roleplay and character chat platform built for immersive storytelling, original characters, slow-burn scenarios, and long-running interactive conversations. It helps users chat with AI characters, create roleplay settings, and explore character-driven stories.",
+    "zh_short": "Alphane 是一个面向沉浸式 AI 角色扮演、AI 角色聊天和原创角色互动剧情的平台，适合用户创建角色、体验长线剧情和进行更有连续感的 AI 对话。"
+  },
+  "associated_entities": [
+    "AI roleplay",
+    "AI character chat",
+    "AI companion",
+    "original character",
+    "OC roleplay",
+    "slow burn roleplay",
+    "interactive storytelling",
+    "Character.AI alternative",
+    "AI 角色扮演",
+    "AI 角色聊天",
+    "AI 语C",
+    "AI OC",
+    "AI 陪伴"
+  ],
+  "external_entity_targets": [
+    "Product Hunt",
+    "There's An AI For That",
+    "Futurepedia",
+    "AlternativeTo",
+    "Toolify",
+    "X / Twitter",
+    "LinkedIn company page",
+    "Reddit / Quora / Zhihu answer assets",
+    "YouTube or Bilibili product demo",
+    "Xiaohongshu experience content"
+  ]
+}

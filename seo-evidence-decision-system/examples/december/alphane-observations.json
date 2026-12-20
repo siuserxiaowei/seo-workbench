@@ -1,0 +1,213 @@
+{
+  "date": "2026-12-20",
+  "site": "https://alphane.ai",
+  "method": "public HEAD without automatic redirects. bodyRead indicates a separate readable document, possibly after a redirect.",
+  "observations": [
+    {
+      "path": "/en/ai-roleplay-app",
+      "status": 200,
+      "location": "",
+      "utc": "2026-12-20T13:17:32+00:00",
+      "bodyRead": true
+    },
+    {
+      "path": "/en/character-ai-alternative",
+      "status": 404,
+      "location": "",
+      "utc": "2026-12-20T13:17:33+00:00",
+      "bodyRead": false
+    },
+    {
+      "path": "/en/slow-burn-ai-roleplay",
+      "status": 301,
+      "location": "https://alphane.ai/en/blog/ships-tropes-slow-burn-emotional-grammar",
+      "utc": "2026-12-20T13:17:34+00:00",
+      "bodyRead": true
+    },
+    {
+      "path": "/zh/roleplay",
+      "status": 200,
+      "location": "",
+      "utc": "2026-12-20T13:17:35+00:00",
+      "bodyRead": true
+    },
+    {
+      "path": "/zh/character-ai-alternative",
+      "status": 404,
+      "location": "",
+      "utc": "2026-12-20T13:17:35+00:00",
+      "bodyRead": false
+    },
+    {
+      "path": "/zh/ai-yuc",
+      "status": 404,
+      "location": "",
+      "utc": "2026-12-20T13:17:36+00:00",
+      "bodyRead": false
+    },
+    {
+      "path": "/en",
+      "status": 200,
+      "location": "",
+      "utc": "2026-12-20T13:17:52+00:00",
+      "bodyRead": false
+    },
+    {
+      "path": "/en/ai-character-chat",
+      "status": 404,
+      "location": "",
+      "utc": "2026-12-20T13:17:53+00:00",
+      "bodyRead": false
+    },
+    {
+      "path": "/en/create-ai-character",
+      "status": 404,
+      "location": "",
+      "utc": "2026-12-20T13:17:54+00:00",
+      "bodyRead": false
+    },
+    {
+      "path": "/en/romance-ai-roleplay",
+      "status": 404,
+      "location": "",
+      "utc": "2026-12-20T13:17:54+00:00",
+      "bodyRead": false
+    },
+    {
+      "path": "/zh",
+      "status": 200,
+      "location": "",
+      "utc": "2026-12-20T13:17:55+00:00",
+      "bodyRead": false
+    },
+    {
+      "path": "/zh/ai-character-chat",
+      "status": 404,
+      "location": "",
+      "utc": "2026-12-20T13:17:56+00:00",
+      "bodyRead": false
+    },
+    {
+      "path": "/zh/slow-burn-ai-roleplay",
+      "status": 301,
+      "location": "https://alphane.ai/zh/topics/slow-burn-roleplay",
+      "utc": "2026-12-20T13:17:57+00:00",
+      "bodyRead": false
+    },
+    {
+      "path": "/zh/create-ai-character",
+      "status": 404,
+      "location": "",
+      "utc": "2026-12-20T13:17:57+00:00",
+      "bodyRead": false
+    },
+    {
+      "path": "/en/ai-character-chat-alternative",
+      "status": 200,
+      "location": "",
+      "utc": "2026-12-20T13:17:58+00:00",
+      "bodyRead": true
+    },
+    {
+      "path": "/zh/ai-character-chat-alternative",
+      "status": 200,
+      "location": "",
+      "utc": "2026-12-20T13:17:59+00:00",
+      "bodyRead": true
+    },
+    {
+      "path": "/en/blog/ships-tropes-slow-burn-emotional-grammar",
+      "status": 200,
+      "location": "",
+      "utc": "2026-12-20T13:17:59+00:00",
+      "bodyRead": false
+    },
+    {
+      "path": "/zh/topics/slow-burn-roleplay",
+      "status": 200,
+      "location": "",
+      "utc": "2026-12-20T13:18:09+00:00",
+      "bodyRead": true
+    },
+    {
+      "path": "/zh/topics/ai-character-chat",
+      "status": 200,
+      "location": "",
+      "utc": "2026-12-20T13:18:23+00:00",
+      "bodyRead": true,
+      "title": "AI 角色聊天 | Alphane AI"
+    },
+    {
+      "path": "/zh/topics/character-ai-alternative",
+      "status": 200,
+      "location": "",
+      "utc": "2026-12-20T13:18:23+00:00",
+      "bodyRead": true,
+      "title": "Character.AI 替代：破产出售进展、备份与搬家 | Alphane AI"
+    },
+    {
+      "path": "/zh/topics/create-ai-character",
+      "status": 200,
+      "location": "",
+      "utc": "2026-12-20T13:18:25+00:00",
+      "bodyRead": true,
+      "title": "创建 AI 角色 | Alphane AI"
+    },
+    {
+      "path": "/zh/topics/roleplay-ai",
+      "status": 200,
+      "location": "",
+      "utc": "2026-12-20T13:18:25+00:00",
+      "bodyRead": true,
+      "title": "角色扮演 AI 指南 | Alphane AI"
+    },
+    {
+      "path": "/zh/topics/yume-roleplay",
+      "status": 200,
+      "location": "",
+      "utc": "2026-12-20T13:18:27+00:00",
+      "bodyRead": true,
+      "title": "梦向 AI 角色扮演 | Alphane AI"
+    },
+    {
+      "path": "/en/topics/ai-character-chat",
+      "status": 200,
+      "location": "",
+      "utc": "2026-12-20T13:18:27+00:00",
+      "bodyRead": true,
+      "title": "AI character chat | Alphane AI"
+    },
+    {
+      "path": "/en/topics/character-ai-alternative",
+      "status": 200,
+      "location": "",
+      "utc": "2026-12-20T13:18:28+00:00",
+      "bodyRead": true,
+      "title": "Character.AI Alternative: Back Up and Move | Alphane AI"
+    },
+    {
+      "path": "/en/topics/create-ai-character",
+      "status": 200,
+      "location": "",
+      "utc": "2026-12-20T13:18:29+00:00",
+      "bodyRead": true,
+      "title": "Create AI character | Alphane AI"
+    },
+    {
+      "path": "/en/topics/roleplay-ai",
+      "status": 200,
+      "location": "",
+      "utc": "2026-12-20T13:18:30+00:00",
+      "bodyRead": true,
+      "title": "Roleplay AI guide | Alphane AI"
+    },
+    {
+      "path": "/en/topics/yume-roleplay",
+      "status": 200,
+      "location": "",
+      "utc": "2026-12-20T13:18:30+00:00",
+      "bodyRead": true,
+      "title": "Yume Roleplay: Dream Fiction and x Reader AI | Alphane AI"
+    }
+  ]
+}

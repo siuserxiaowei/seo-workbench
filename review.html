@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Search Console 离线核对 · SEO 工作台</title><style>:root{--ink:#122f30;--deep:#165c52;--tone:#e1eee7;--orange:#a84716;--muted:#506662;--line:#d5dfd9;--paper:#f5f6f4;--white:#fff}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}main{max-width:1140px;margin:auto;padding:0 36px 48px}header,footer,.row,.top,.actions,.navline{display:flex;flex-wrap:wrap;gap:12px;align-items:center}header,footer,.top{justify-content:space-between}header{padding:22px 0;border-bottom:1px solid var(--line);margin-bottom:36px}footer{margin-top:40px;border-top:1px solid var(--line);padding-top:22px}.brand{display:flex;align-items:center;gap:12px;color:var(--ink);font-weight:750;text-decoration:none}.logo{display:grid;grid-template-columns:repeat(3,4px);gap:3px;align-items:end;background:var(--deep);border-radius:8px;padding:9px;min-width:36px}.logo i{display:block;background:#fbf7e9;height:8px;border-radius:1px}.logo i:nth-child(2){height:14px}.logo i:nth-child(3){height:19px;background:#fcbe86}a{color:var(--deep);text-underline-offset:4px;text-decoration-thickness:1px}a:hover{color:var(--orange)}button,select,input,textarea{font:inherit;color:inherit}button,.btn,select,.file{display:inline-flex;align-items:center;justify-content:center;background:white;color:var(--deep);border:1px solid #a7bfb2;border-radius:9px;padding:9px 15px;font-weight:640;cursor:pointer;text-decoration:none;font-size:14px;min-height:43px}select{max-width:100%}button:hover,.btn:hover,.file:hover{border-color:var(--deep);background:#edf6ef;color:var(--deep)}.primary,button[aria-pressed=true]{background:var(--deep);color:white;border-color:var(--deep)}.primary:hover,button[aria-pressed=true]:hover{background:#0c463d;color:white}button:disabled{opacity:.45;cursor:default}:focus-visible,.file:focus-within{outline:3px solid #d5833e;outline-offset:3px}h1,h2,h3,p,ul,ol{margin:0 0 14px}h1{font-size:clamp(31px,4.2vw,50px);letter-spacing:-.037em;line-height:1.2;margin:8px 0 17px}h2{font-size:24px;line-height:1.4;margin:34px 0 16px}h3{font-size:19px;line-height:1.45;margin-bottom:10px}p:last-child{margin-bottom:0}.lead{font-size:17px;max-width:49em;color:var(--muted);margin-bottom:25px}.sub,footer,.navline{font-size:14px;color:var(--muted)}.navline{gap:18px}.navline a{text-decoration:none;font-weight:600}.eyebrow,.key{font-weight:720;font-size:12px;color:var(--orange);letter-spacing:.1em}.eyebrow{text-transform:uppercase}.hero{display:grid;grid-template-columns:1.25fr 1fr;gap:32px;align-items:center;padding:8px 0 20px}.card,.panel{background:var(--white);border:1px solid var(--line);border-radius:15px;padding:24px;min-width:0}.panel+.panel{margin-top:18px}.card h2,.panel h2{margin:0 0 14px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.three{grid-template-columns:repeat(3,1fr)}.tile{display:flex;flex-direction:column;gap:10px;text-decoration:none;color:var(--ink);transition:border-color .15s}.tile:hover{border-color:var(--deep)}.tile h3,.tile p{margin:0}.tile .go{margin-top:auto;padding-top:11px;font-size:14px;font-weight:700;color:var(--deep)}.tile .go span{float:right;font-size:18px}.notice{background:#e6efe9;border-radius:12px;padding:17px 20px;font-size:15px;margin:20px 0}.notice a{white-space:normal}.orange{color:var(--orange)}.timeline{position:relative;background:#113f39;color:white;overflow:hidden;padding:26px 28px;border-radius:16px}.timeline .eyebrow{color:#bddecf}.timeline .top strong{font-size:14px;color:#ffcea7}.period{border-bottom:1px solid #ffffff38;display:grid;grid-template-columns:112px 1fr;align-items:center;gap:14px;padding:13px 0}.period:last-child{border:none;padding-bottom:0}.period b{font-variant-numeric:tabular-nums;font-size:15px}.period span{font-size:14px;color:#e3f0e9}.period em{font-style:normal;color:#ffbf86}.timeline .bar{display:flex;gap:3px;margin:17px 0 3px}.bar i{height:8px;background:#8dbfae;flex:7;border-radius:3px}.bar i:nth-child(2){flex:17;background:#faac73}.bar i:nth-child(3){background:repeating-linear-gradient(-60deg,#7da495 0 4px,#447665 4px 8px)}.stat{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0}.stat div{border:1px solid var(--line);border-radius:12px;padding:14px 18px;background:white}.stat strong{display:block;font-size:30px;line-height:1.3;font-variant-numeric:tabular-nums}.stat small{color:var(--muted)}.tag{display:inline-block;font-size:13px;background:var(--tone);color:var(--deep);font-weight:680;padding:3px 9px;border-radius:6px}.warn{background:#fcecdf;color:#933f0e}.wrap{overflow-x:auto;max-width:100%;margin:18px 0}table{width:100%;border-collapse:collapse;text-align:left;background:white;font-size:15px}th{background:#e6eee9}td,th{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}td:first-child{width:23%}.doc{max-width:920px;margin:auto}.doc h1{font-size:clamp(29px,4vw,43px)}.doc h2{padding-top:20px;border-top:1px solid var(--line);scroll-margin:18px}.doc li{margin-bottom:13px}.doc ol,.doc ul{padding-left:22px}.doc .wrap table{min-width:545px}.doc .wrap td:nth-child(2):not(:last-child){width:26%}pre,code,textarea{font:13px/1.65 ui-monospace,Menlo,Consolas,monospace}pre,textarea{background:#f1f5f2;color:#224c42;border:1px solid var(--line);padding:14px;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:9px;max-width:100%}pre{overflow:auto;max-height:420px}textarea{min-height:300px;width:100%;resize:vertical;background:white;margin:14px 0}summary{color:var(--deep);cursor:pointer;font-weight:620}details{margin-top:16px}.actions{gap:9px;margin:12px 0}.actions label{font-size:14px;font-weight:600}.actions label select{display:block;margin-top:5px}.file{position:relative}.file input{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer}.steps{align-items:start}.inputarea .actions{margin-bottom:0}.status{font-weight:720;font-size:21px;line-height:1.4}.rowcard{margin:13px 0;padding:22px 24px}.rowcard h3{margin:11px 0 7px}.route{display:flex;flex-wrap:wrap;gap:4px 11px;align-items:center;font-size:14px}.route a{overflow-wrap:anywhere}.rowcard p{margin-top:9px}.rowcard .candidate{font-size:13px;color:var(--muted);margin-top:4px}.note{font-size:14px;margin-top:14px;color:var(--muted)}[hidden]{display:none!important}
+@media(max-width:830px){.hero,.steps{grid-template-columns:1fr}.hero{gap:12px}.three{grid-template-columns:1fr 1fr}.navline{gap:12px}main{padding:0 22px 32px}.hero h1{font-size:39px}}
+@media(max-width:600px){main{padding:0 16px 30px}.grid{grid-template-columns:1fr}.stat{grid-template-columns:1fr 1fr;gap:9px}header{margin-bottom:25px;padding:18px 0 13px}.navline{font-size:13px}.hero h1{font-size:34px}.hero{padding-top:0}.card,.panel,.timeline{padding:19px}.period{grid-template-columns:101px 1fr;gap:7px}.lead{font-size:16px}.actions button,.actions .btn,.actions .file{padding:8px 12px}.period b{font-size:14px}.rowcard{padding:16px}.stat strong{font-size:25px}h2{font-size:22px}.row{gap:7px}th,td{padding:9px 10px}textarea{font-size:14px}.doc .wrap{background:#fff;border:1px solid var(--line);border-radius:10px}.doc .wrap table{min-width:0}.doc table,.doc tbody,.doc tr,.doc td{display:block;width:100%!important}.doc tr{padding:10px 8px;border-bottom:1px solid var(--line)}.doc tr:last-child{border:0}.doc td{border:0;padding:4px 9px}.doc thead{display:none}.doc td:first-child{font-weight:700}}
+</style></head><body id="top"><main><header><a class="brand" href="index.html"><span class="logo" aria-hidden="true"><i></i><i></i><i></i></span>SEO 工作台　<span class="tag">v2.6 本地版</span></a>
+<nav class="navline" aria-label="导航"><a href="rules.html">搜索规则</a><a href="review.html">数据复核</a><a href="alphane.html">网址清单</a><a href="guide.html">操作教程</a></nav></header>
+<div class="eyebrow">Search Console　/　12 月核心更新</div>
+<h1>两周数据能比较了吗？</h1>
+<p class="lead">按太平洋时间核对 11 月 25 日至 12 月 1 日、12 月 19 日至 25 日两段数据。页面只在本机运算，不登录、不上传。请勿输入令牌、Cookie 或密钥。</p>
+<div class="panel"><h2>1　生成两段请求</h2><p class="sub">选定同一个搜索来源和范围，分别提交两个请求体。实际取数需要你有权使用的 <a href="https://developers.google.com/webmaster-tools/v1/searchanalytics/query?hl=en">Search Analytics 客户端</a>。这里不会发出请求。</p>
+<div class="actions"><label>搜索来源<select id="type"><option value="web">Web 网页搜索</option><option value="webMultimodal">Web 多模态</option><option value="discover">Discover</option></select></label>
+<label>数据范围<select id="scope"><option value="generativeAi">仅生成式 AI</option><option value="overall">总量（已含相应 AI）</option></select></label></div>
+<div class="actions"><button id="saveReq" class="primary">下载两段请求 JSON ↓</button><button id="saveTemplate">下载对应空白模板 ↓</button></div>
+<details><summary>预览请求 · 按日期分组</summary><div class="grid"><div><p class="note">更新前</p><pre id="q1"></pre></div><div><p class="note">更新后</p><pre id="q2"></pre></div></div></details></div>
+<div class="notice">选择器只控制第一步的请求和空白模板。第二步以输入 JSON 为准。加载的是合成示例时，切换选择器不会改写示例。</div>
+<div class="grid steps"><section class="panel inputarea" id="practice"><h2>2　导入两段响应</h2>
+<p class="sub">把按日返回的完整响应分别填入模板的 before、after。可直接编辑下框，或打开填好的本地 JSON。两种示例都使用合成数据。切换示例或模板前，请先保存自己的输入。</p>
+<div class="actions"><button id="sample">缺日示例</button><button id="complete">完整示例</button><button id="blank">填入空模板</button><label class="file">打开 JSON<input type="file" id="file" accept=".json,application/json"></label></div>
+<label for="payload" class="note" id="dataLabel">合成示例 · 无真实站点数据</label>
+<textarea id="payload" autocomplete="off" spellcheck="false" rows="13" aria-describedby="tip"></textarea>
+<div class="actions"><button class="primary" id="run">检查数据 →</button><button id="clear">清空输入</button></div>
+<details id="tip"><summary>如何填写和确认口径</summary><div class="sub"><p>property 填单个资源的代号，asOf 填当前太平洋日期。eventsReviewedThrough 填你实际核对过的 <a href="https://status.search.google.com/summary">官方更新记录</a> 截止日，不能预填未来日期。</p><p>保留两次 responseAggregationType 的实际值。只有同资源、设备、国家、来源、聚合与过滤条件均已核对，才把 confirmedSameFilters 设成 true。工具无法验证账号和真实来源。</p><p>数据来自 API 时 source 填 api。若来自界面导出，先按样例转成相同的 JSON 结构，source 填 ui_export。逐行确认零值真实后，才可在该行加入 zeroConfirmed 并设为 true。缺失、未完结或占位零会阻止比较。</p></div></details></section>
+<section class="card" aria-live="polite" id="result"><div class="eyebrow">核对结果　/　仅作观察</div><p class="status" id="verdict"></p><p class="sub" id="caption"></p><div id="summary"></div>
+<div class="actions"><button id="saveRes" disabled>下载核对结果 ↓</button></div>
+<details id="detail" hidden><summary>查看完整计算结果</summary><pre id="resultJson"></pre></details></section></div>
+<h2>哪些页面有机会出现在 AI 结果里？</h2><div class="panel"><p class="sub">查 URL 检查工具、摘要设置和站点继承后的有效控制。缺证据时保留未知。<a href="https://support.google.com/webmasters/answer/16908024?hl=en">查看 Google 说明 ↗</a></p>
+<div class="actions"><label>已收录<select id="indexed"><option value="unknown">未知</option><option value="yes">是</option><option value="no">否</option></select></label><label>允许摘要<select id="snippetAllowed"><option value="unknown">未知</option><option value="yes">是</option><option value="no">否</option></select></label><label>AI 搜索允许纳入<select id="effectiveSearchAiIncluded"><option value="unknown">未知</option><option value="yes">是</option><option value="no">否</option></select></label></div><p id="conditions" class="note" aria-live="polite"></p></div>
+<footer><span>本地修订于 2026 年 12 月 20 日　·　资料仅供内部使用</span><div class="row"><a href="index.html">工作台首页</a><a href="#top">回到顶部 ↑</a></div></footer></main><script>
+/** Local, pure data transforms. No authentication, requests or mutations. All dates PT. */
+const calendar = Object.freeze({
+  checked:'2026-12-20', released:'2026-12-02', completed:'2026-12-18',
+  spam:['2026-12-08','2026-12-09'], notice:'2026-12-16', january:'preannounced',
+  reference:['2026-11-25','2026-12-01'], followup:['2026-12-19','2026-12-25'], earliestReview:'2026-12-26'
+});
+function ensure(value, why) {if (!value) throw new Error(why);}
+function dateKey(value) {
+  ensure(typeof value==='string' && /^\d{4}-\d\d-\d\d$/.test(value) && Number.isFinite(Date.parse(value)) &&
+    new Date(value).toISOString().slice(0,10)===value,'日期须为真实的 YYYY-MM-DD，按太平洋时间填写');
+  return value;
+}
+function dates(from,to) {
+  const start=Date.parse(dateKey(from)),end=Date.parse(dateKey(to));
+  ensure(end>=start && end-start<=520*86400000,'日期倒置或窗口超过本工具的 521 天限制');
+  return Array.from({length:(end-start)/86400000+1},(_,i)=>new Date(start+86400000*i).toISOString().slice(0,10));
+}
+function request({startDate,endDate,type='web',dimensions=['date'],scope='generativeAi',rowLimit=1000,startRow=0}) {
+  dates(startDate,endDate);
+  ensure(['web','webMultimodal','discover'].includes(type),'仅接受 web、webMultimodal 或 discover');
+  ensure(['overall','generativeAi'].includes(scope),'未知报告范围');
+  if(scope==='generativeAi') ensure(startDate>='2026-05-18','AI 报告历史自 2026-05-18 PT 起');
+  const supported=type==='discover'?['date','page','country']:['date','page','country','device'];
+  ensure(Array.isArray(dimensions) && dimensions.length>0 && new Set(dimensions).size===dimensions.length &&
+    dimensions.every(v=>supported.includes(v)),'该报告不支持所选维度或重复维度。AI 口径没有逐词明细，Discover 不用 device');
+  ensure(Number.isSafeInteger(rowLimit)&&rowLimit>0&&rowLimit<=25000&&Number.isSafeInteger(startRow)&&startRow>=0,'分页参数无效');
+  return {startDate,endDate,type,scope,dimensions,rowLimit,startRow};
+}
+function plan(type='web',scope='generativeAi') {
+  return [calendar.reference,calendar.followup].map(([startDate,endDate])=>request({startDate,endDate,type,scope}));
+}
+function shareBand(impressions, band) {
+  if(!Number.isSafeInteger(impressions)||impressions<=100||!band)return null;
+  const bins=['0–20%','20–40%','40–60%','60–80%','80–100%'];
+  ensure(typeof band==='string'&&bins.includes(band),'请保留 Insights 的五档区间，不能推算精确份额');
+  return band;
+}
+function eligibility(input={}) {
+  const factors=['indexed','snippetAllowed','effectiveSearchAiIncluded'];
+  const missing=factors.filter(k=>typeof input[k]!=='boolean');
+  const blocked=factors.filter(k=>input[k]===false);
+  return {status:blocked.length?'ineligible':missing.length?'needs_data':'prerequisites_met',blocked,missing,guaranteed:false};
+}
+function count(value,source,verified) {
+  if(value==null||['','~','-','—'].includes(value))return null;
+  ensure(Number.isSafeInteger(value)&&value>=0,'点击和展示须为非负整数或未知');
+  return value===0 && source==='ui_export' && verified!==true ? null:value;
+}
+function readRows(query,response,source='api') {
+  const spec=request(query);
+  ensure(['api','ui_export'].includes(source),'未知数据来源');
+  ensure(response && typeof response==='object' && !Array.isArray(response) && !response.error,'报告缺失或含 API 错误');
+  ensure(!Object.keys(query).some(k=>!Object.hasOwn(spec,k)),'此核对器只接受生成器支持的无过滤请求，避免混用不同口径');
+  for (const key of ['scope','type','startDate','endDate']) {
+    if(Object.hasOwn(response,key)) ensure(response[key]===spec[key],'响应标记与请求范围、来源或日期不符');
+  }
+  const rows=response.rows===undefined?[]:response.rows;
+  ensure(Array.isArray(rows)&&rows.length<=spec.rowLimit,'rows 须为数组且不可超出请求行数');
+  const agg=response.responseAggregationType||'unspecified';
+  ensure(['unspecified','byPage','byProperty'].includes(agg),'不支持的聚合方式');
+  ensure(!((spec.type==='discover'||spec.dimensions.includes('page'))&&agg==='byProperty'),'站点与页面聚合口径不匹配');
+  const seen=new Set();
+  const cleaned=rows.map(r=>{
+    ensure(r && Array.isArray(r.keys)&&r.keys.length===spec.dimensions.length&&r.keys.every(v=>typeof v==='string'&&v.trim()),'行维度与请求不匹配');
+    if(spec.scope==='generativeAi') ensure(r.position==null && r.query==null,'请核对报告来源，生成式 AI 不应带逐词数据或平均排名');
+    const d=spec.dimensions.indexOf('date');
+    if(d!==-1){const day=dateKey(r.keys[d]);ensure(day>=spec.startDate&&day<=spec.endDate,'响应含窗口外日期');}
+    const key=JSON.stringify(r.keys);ensure(!seen.has(key),'重复的维度组合，禁止重复计数');seen.add(key);
+    const clicks=count(r.clicks,source,r.zeroConfirmed),impressions=count(r.impressions,source,r.zeroConfirmed);
+    ensure(!(impressions===0 && clicks>0),'展示为零但点击为正，请核对来源');
+    return {keys:r.keys,clicks,impressions,ctr:impressions>0 && clicks!==null? clicks/impressions:null,
+      raw:{clicks:r.clicks??null,impressions:r.impressions??null}};
+  });
+  return {scope:spec.scope,type:spec.type,aggregation:agg,source,rows:cleaned,coverage:cleaned.length?'observed_rows_only':'needs_data',nextPagePossible:rows.length===spec.rowLimit};
+}
+function week(spec,response,source,asOf) {
+  const report=readRows(spec,response,source);
+  const expected=dates(spec.startDate,spec.endDate);
+  const usable=report.rows.filter(r=>r.clicks!==null&&r.impressions!==null&&r.keys[0]<asOf);
+  const missing=expected.filter(d=>!usable.some(r=>r.keys[0]===d));
+  const finalized=!response.metadata?.first_incomplete_date && !response.metadata?.firstIncompleteDate;
+  const observed={start:spec.startDate,end:spec.endDate,missing,complete:!missing.length && finalized,finalized,aggregation:report.aggregation};
+  if(!observed.complete)return {...observed,clicks:null,impressions:null,ctr:null};
+  const sum=k=>usable.reduce((a,r)=>a+r[k],0);
+  const clicks=sum('clicks'),impressions=sum('impressions');
+  ensure(Number.isSafeInteger(clicks)&&Number.isSafeInteger(impressions),'汇总超出整数精度');
+  return {...observed,clicks,impressions,ctr:impressions?clicks/impressions:null};
+}
+function compare(input){
+  const {asOf,type,scope,property,source,before,after,confirmedSameFilters,eventsReviewedThrough}=input;
+  dateKey(asOf);
+  ensure(typeof property==='string'&&property.trim() && property.length<=256 && !/[\r\n@?#]/.test(property),'请提供单个无凭据的站点标识');
+  ensure(['api','ui_export'].includes(source)&&type&&scope,'请明确数据来源、搜索类型与范围');
+  for(const block of [before,after]) {
+    if(block?.property!==undefined) ensure(block.property===property,'检测到不同的站点标识');
+    if(block?.source!==undefined) ensure(block.source===source,'不允许混用 API 和界面导出');
+  }
+  const [q1,q2]=plan(type,scope);
+  const a=week(q1,before,source,asOf),b=week(q2,after,source,asOf);
+  const reasons=[];
+  if(asOf<calendar.earliestReview)reasons.push('12 月 25 日 PT 尚未完整结束，先观察');
+  if(!a.complete||!b.complete)reasons.push('缺日、占位零、采集未结束或指标缺失，请补证据');
+  if(confirmedSameFilters!==true||a.aggregation!==b.aggregation||a.aggregation==='unspecified')reasons.push('同一资源、设备、国家、聚合和过滤条件尚未核对');
+  if(asOf>calendar.checked && (!eventsReviewedThrough || dateKey(eventsReviewedThrough)<calendar.followup[1] || eventsReviewedThrough>asOf))
+    reasons.push('请核对 12 月 20 日以后的官方事件记录，并填入实际复核日期');
+  const delta=reasons.length?null:{clicks:b.clicks-a.clicks,impressions:b.impressions-a.impressions,
+    ctrPoints:a.ctr===null||b.ctr===null?null:(b.ctr-a.ctr)*100};
+  return {property,asOf,type,scope,source,timeZone:'America/Los_Angeles',status:reasons.length?'awaiting_followup':'observed_change',
+    reasons,before:a,after:b,delta,context:['11 月核心更新刚结束','感恩节、黑五与圣诞周','12 月反垃圾与核心更新重叠','复核同期部署、站点事件和追踪变动'],
+    interpretation:'仅比较同口径的观测值。总量已包含对应 AI 数据，禁止相加。缺失不补零，不推断因果。',
+    permission:'read_only',causality:'not_established'};
+}
+
+const el = id => document.getElementById(id), pretty=obj=>JSON.stringify(obj,null,2);
+const template = {
+  "property": "",
+  "asOf": "2026-12-20",
+  "type": "web",
+  "scope": "generativeAi",
+  "source": "api",
+  "confirmedSameFilters": false,
+  "eventsReviewedThrough": "2026-12-20",
+  "before": {
+    "rows": []
+  },
+  "after": {
+    "rows": []
+  }
+}, fixture = {
+  "property": "example.org",
+  "asOf": "2026-12-20",
+  "type": "web",
+  "scope": "generativeAi",
+  "source": "api",
+  "confirmedSameFilters": true,
+  "eventsReviewedThrough": "2026-12-20",
+  "before": {
+    "responseAggregationType": "byProperty",
+    "rows": [
+      {
+        "keys": [
+          "2026-11-25"
+        ],
+        "clicks": 3,
+        "impressions": 90
+      },
+      {
+        "keys": [
+          "2026-11-26"
+        ],
+        "clicks": 4,
+        "impressions": 100
+      },
+      {
+        "keys": [
+          "2026-11-27"
+        ],
+        "clicks": 5,
+        "impressions": 110
+      },
+      {
+        "keys": [
+          "2026-11-28"
+        ],
+        "clicks": 6,
+        "impressions": 120
+      },
+      {
+        "keys": [
+          "2026-11-29"
+        ],
+        "clicks": 7,
+        "impressions": 130
+      },
+      {
+        "keys": [
+          "2026-11-30"
+        ],
+        "clicks": 8,
+        "impressions": 140
+      },
+      {
+        "keys": [
+          "2026-12-01"
+        ],
+        "clicks": 9,
+        "impressions": 150
+      }
+    ]
+  },
+  "after": {
+    "responseAggregationType": "byProperty",
+    "rows": [
+      {
+        "keys": [
+          "2026-12-19"
+        ],
+        "clicks": 3,
+        "impressions": 90
+      }
+    ]
+  }
+};
+let result=null, demo=false;
+function save(name,obj){
+ const a=document.createElement('a'),link=URL.createObjectURL(new Blob([pretty(obj)+'\n'],{type:'application/json'}));a.download=name;a.href=link;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(link),4000)
+}
+const getPlan=()=>plan(el('type').value,el('scope').value);
+const blankInput=()=>({...template,type:el('type').value,scope:el('scope').value});
+function refresh(){const [a,b]=getPlan();el('q1').textContent=pretty(a);el('q2').textContent=pretty(b)}
+function reset(label='输入已变更，请重新检查'){
+ result=null;el('verdict').textContent=label;el('summary').replaceChildren();el('resultJson').textContent='';el('detail').hidden=true;el('saveRes').disabled=true;el('caption').textContent='';
+}
+function fill(text,tag,isDemo=false){demo=isDemo;el('payload').value=text;el('dataLabel').textContent=tag;reset('待检查')}
+function block(tag,txt,parent=el('summary'),cls=''){const e=document.createElement(tag);e.textContent=txt;if(cls)e.className=cls;parent.appendChild(e);return e}
+const num=n=>n===null?'—':n.toLocaleString('zh-CN'), ratio=n=>n===null?'—':(n*100).toFixed(2)+'%';
+function checkData(){
+ reset();try{
+ const input=JSON.parse(el('payload').value);if(!input||typeof input!=='object'||Array.isArray(input))throw Error('请导入一个填写完整的对象');
+ const r=compare(input);result={...r,inputKind:demo?'synthetic_example':'user_supplied_unverified'};
+ el('verdict').textContent=r.delta?'数据已齐，可看观测差值':'先补证据，暂缓比较';
+ el('caption').textContent=(demo?'合成示例 · ':'自行提供 · ')+r.property+' · '+r.type+' / '+r.scope+' · '+r.asOf+' PT';
+ const table=block('table',''),head=block('thead','',table),h=block('tr','',head);['指标','更新前','更新后'].forEach(x=>block('th',x,h));
+ const tbody=block('tbody','',table);
+ for(const [k,fn] of [['完整日',x=>(7-x.missing.length)+'/7'],['点击',x=>num(x.clicks)],['展示',x=>num(x.impressions)],['CTR',x=>ratio(x.ctr)]]){const row=block('tr','',tbody);block('td',k,row);for(const item of [r.before,r.after])block('td',fn(item),row)}
+ if(r.delta){const d=r.delta;block('p','点击变化 '+num(d.clicks)+'，展示变化 '+num(d.impressions)+'，CTR 变化 '+(d.ctrPoints===null?'未知':d.ctrPoints.toFixed(2)+' 个百分点')+'。',el('summary'),'notice')}
+ if(r.reasons.length){const ul=block('ul','');for(const s of r.reasons)block('li',s,ul,'note')}
+ block('p','先排查节假日、反垃圾更新、页面改动和追踪变更。缺失值以 — 表示。即便数据完整，也无法单凭两周差值判断原因。',el('summary'),'note');
+ el('detail').hidden=false;el('resultJson').textContent=pretty(result);el('saveRes').disabled=false;
+ }catch(e){reset('暂时无法检查');el('caption').textContent=e instanceof SyntaxError?'JSON 格式有误，请对照示例检查引号和逗号。':e.message}
+}
+el('type').onchange=el('scope').onchange=refresh;
+el('saveReq').onclick=()=>save('gsc-'+el('type').value+'-'+el('scope').value+'-requests.json',getPlan());
+el('saveTemplate').onclick=()=>save('gsc-blank.json',blankInput());
+el('sample').onclick=()=>{fill(pretty(fixture),'合成示例 · 无真实站点数据',true);checkData()};
+el('blank').onclick=()=>fill(pretty(blankInput()),'空模板 · 按第一步所选范围生成');
+el('clear').onclick=()=>fill('','输入已清空');
+el('run').onclick=checkData;
+el('saveRes').onclick=()=>{if(result)save('gsc-observation.json',result)};
+el('payload').oninput=()=>{demo=false;el('dataLabel').textContent='自填内容 · 未验证来源';reset()};
+el('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;e.target.value='';if(f.size>1500000){reset('文件超过本页 1.5 MB 上限，请提取两周按日数据');return}try{fill((await f.text()).replace(/^\uFEFF/,''),'本地文件 · '+f.name);checkData()}catch{reset('无法读取该文件')}};
+const labels={indexed:'已收录',snippetAllowed:'允许摘要',effectiveSearchAiIncluded:'AI 搜索允许纳入'};
+function eligibilityText(){const data={};for(const k in labels){const v=el(k).value;if(v!=='unknown')data[k]=v==='yes'}const r=eligibility(data);el('conditions').textContent=r.status==='prerequisites_met'?'三项前提已满足，仍不保证展示或引用。':r.blocked.length?'以下前提未满足，请先核对站点意图。'+r.blocked.map(k=>labels[k]).join('、'):'仍需核实 '+r.missing.map(k=>labels[k]).join('、')+'。'}
+for(const k in labels)el(k).onchange=eligibilityText;eligibilityText();refresh();
+el('complete').onclick=()=>{fill(pretty({"property":"practice.example","asOf":"2026-12-26","type":"web","scope":"generativeAi","source":"api","confirmedSameFilters":true,"eventsReviewedThrough":"2026-12-25","before":{"responseAggregationType":"byProperty","rows":[{"keys":["2026-11-25"],"clicks":3,"impressions":90},{"keys":["2026-11-26"],"clicks":4,"impressions":100},{"keys":["2026-11-27"],"clicks":5,"impressions":110},{"keys":["2026-11-28"],"clicks":6,"impressions":120},{"keys":["2026-11-29"],"clicks":7,"impressions":130},{"keys":["2026-11-30"],"clicks":8,"impressions":140},{"keys":["2026-12-01"],"clicks":9,"impressions":150}]},"after":{"responseAggregationType":"byProperty","rows":[{"keys":["2026-12-19"],"clicks":5,"impressions":100},{"keys":["2026-12-20"],"clicks":5,"impressions":100},{"keys":["2026-12-21"],"clicks":5,"impressions":100},{"keys":["2026-12-22"],"clicks":5,"impressions":100},{"keys":["2026-12-23"],"clicks":5,"impressions":100},{"keys":["2026-12-24"],"clicks":5,"impressions":100},{"keys":["2026-12-25"],"clicks":5,"impressions":100}]}}),'合成示例 · 模拟 12 月 26 日，日期与数字均为练习',true);checkData()};
+el(location.hash==='#practice'?'complete':'sample').click();
+
+</script></body></html>

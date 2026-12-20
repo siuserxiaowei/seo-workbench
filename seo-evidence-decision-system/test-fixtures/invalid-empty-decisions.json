@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "2.3",
+  "mode": "target_site",
+  "modeContext": {
+    "site": "example.com",
+    "locales": [
+      "en"
+    ],
+    "pageTemplates": [
+      "generic"
+    ],
+    "conversionPaths": [
+      "primary product task"
+    ],
+    "evidenceWindow": {
+      "from": null,
+      "to": null
+    },
+    "allowNewPages": false,
+    "uiFrozen": false,
+    "authorizedChangeScope": "patch_preview"
+  },
+  "reportSummary": {
+    "collection": {
+      "state": "unavailable",
+      "window": {
+        "from": null,
+        "to": null
+      },
+      "coverage": "unavailable evidence for the declared target_site scope",
+      "observedCount": 0,
+      "expectedCount": null,
+      "failedCount": 1
+    },
+    "strongestPermittedConclusion": "Only the bounded decision state shown in this record is supported.",
+    "topRiskOrGap": "The largest gap is stated in the linked decision.",
+    "nextAction": "Review the decision record.",
+    "approval": {
+      "apply": "not_requested",
+      "publish": "not_requested"
+    },
+    "decisionIds": [
+      "missing_material_decision"
+    ]
+  },
+  "decisions": []
+}

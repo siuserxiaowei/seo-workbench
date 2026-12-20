@@ -1,0 +1,11 @@
+{
+  "schemaVersion": "1.0",
+  "sourceId": "seoprocheck_answer_block_readme",
+  "url": "https://github.com/seoprocheck/answer-block-auditor/blob/4bdfd90fcdde9dc59bc9601513908509f2115586/README.md",
+  "revision": "4bdfd90fcdde9dc59bc9601513908509f2115586",
+  "accessedAt": "2026-07-30",
+  "observedBodySha256": "eef2ba7f16c3f4fb19f367b17bda17c0ac36948d19779e913297665d99fb615f",
+  "redistribution": "remote_body_not_bundled",
+  "supports": "Research observation of passage-level answer-block diagnostics and deterministic fixtures as a proposal pattern.",
+  "doesNotSupport": "AI citation, featured-snippet eligibility, ranking improvement, a universal answer score, or reuse of remote prose or code."
+}

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>修订与验证 · SEO 工作台</title><style>:root{--ink:#122f30;--deep:#165c52;--tone:#e1eee7;--orange:#a84716;--muted:#506662;--line:#d5dfd9;--paper:#f5f6f4;--white:#fff}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}main{max-width:1140px;margin:auto;padding:0 36px 48px}header,footer,.row,.top,.actions,.navline{display:flex;flex-wrap:wrap;gap:12px;align-items:center}header,footer,.top{justify-content:space-between}header{padding:22px 0;border-bottom:1px solid var(--line);margin-bottom:36px}footer{margin-top:40px;border-top:1px solid var(--line);padding-top:22px}.brand{display:flex;align-items:center;gap:12px;color:var(--ink);font-weight:750;text-decoration:none}.logo{display:grid;grid-template-columns:repeat(3,4px);gap:3px;align-items:end;background:var(--deep);border-radius:8px;padding:9px;min-width:36px}.logo i{display:block;background:#fbf7e9;height:8px;border-radius:1px}.logo i:nth-child(2){height:14px}.logo i:nth-child(3){height:19px;background:#fcbe86}a{color:var(--deep);text-underline-offset:4px;text-decoration-thickness:1px}a:hover{color:var(--orange)}button,select,input,textarea{font:inherit;color:inherit}button,.btn,select,.file{display:inline-flex;align-items:center;justify-content:center;background:white;color:var(--deep);border:1px solid #a7bfb2;border-radius:9px;padding:9px 15px;font-weight:640;cursor:pointer;text-decoration:none;font-size:14px;min-height:43px}select{max-width:100%}button:hover,.btn:hover,.file:hover{border-color:var(--deep);background:#edf6ef;color:var(--deep)}.primary,button[aria-pressed=true]{background:var(--deep);color:white;border-color:var(--deep)}.primary:hover,button[aria-pressed=true]:hover{background:#0c463d;color:white}button:disabled{opacity:.45;cursor:default}:focus-visible,.file:focus-within{outline:3px solid #d5833e;outline-offset:3px}h1,h2,h3,p,ul,ol{margin:0 0 14px}h1{font-size:clamp(31px,4.2vw,50px);letter-spacing:-.037em;line-height:1.2;margin:8px 0 17px}h2{font-size:24px;line-height:1.4;margin:34px 0 16px}h3{font-size:19px;line-height:1.45;margin-bottom:10px}p:last-child{margin-bottom:0}.lead{font-size:17px;max-width:49em;color:var(--muted);margin-bottom:25px}.sub,footer,.navline{font-size:14px;color:var(--muted)}.navline{gap:18px}.navline a{text-decoration:none;font-weight:600}.eyebrow,.key{font-weight:720;font-size:12px;color:var(--orange);letter-spacing:.1em}.eyebrow{text-transform:uppercase}.hero{display:grid;grid-template-columns:1.25fr 1fr;gap:32px;align-items:center;padding:8px 0 20px}.card,.panel{background:var(--white);border:1px solid var(--line);border-radius:15px;padding:24px;min-width:0}.panel+.panel{margin-top:18px}.card h2,.panel h2{margin:0 0 14px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.three{grid-template-columns:repeat(3,1fr)}.tile{display:flex;flex-direction:column;gap:10px;text-decoration:none;color:var(--ink);transition:border-color .15s}.tile:hover{border-color:var(--deep)}.tile h3,.tile p{margin:0}.tile .go{margin-top:auto;padding-top:11px;font-size:14px;font-weight:700;color:var(--deep)}.tile .go span{float:right;font-size:18px}.notice{background:#e6efe9;border-radius:12px;padding:17px 20px;font-size:15px;margin:20px 0}.notice a{white-space:normal}.orange{color:var(--orange)}.timeline{position:relative;background:#113f39;color:white;overflow:hidden;padding:26px 28px;border-radius:16px}.timeline .eyebrow{color:#bddecf}.timeline .top strong{font-size:14px;color:#ffcea7}.period{border-bottom:1px solid #ffffff38;display:grid;grid-template-columns:112px 1fr;align-items:center;gap:14px;padding:13px 0}.period:last-child{border:none;padding-bottom:0}.period b{font-variant-numeric:tabular-nums;font-size:15px}.period span{font-size:14px;color:#e3f0e9}.period em{font-style:normal;color:#ffbf86}.timeline .bar{display:flex;gap:3px;margin:17px 0 3px}.bar i{height:8px;background:#8dbfae;flex:7;border-radius:3px}.bar i:nth-child(2){flex:17;background:#faac73}.bar i:nth-child(3){background:repeating-linear-gradient(-60deg,#7da495 0 4px,#447665 4px 8px)}.stat{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0}.stat div{border:1px solid var(--line);border-radius:12px;padding:14px 18px;background:white}.stat strong{display:block;font-size:30px;line-height:1.3;font-variant-numeric:tabular-nums}.stat small{color:var(--muted)}.tag{display:inline-block;font-size:13px;background:var(--tone);color:var(--deep);font-weight:680;padding:3px 9px;border-radius:6px}.warn{background:#fcecdf;color:#933f0e}.wrap{overflow-x:auto;max-width:100%;margin:18px 0}table{width:100%;border-collapse:collapse;text-align:left;background:white;font-size:15px}th{background:#e6eee9}td,th{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}td:first-child{width:23%}.doc{max-width:920px;margin:auto}.doc h1{font-size:clamp(29px,4vw,43px)}.doc h2{padding-top:20px;border-top:1px solid var(--line);scroll-margin:18px}.doc li{margin-bottom:13px}.doc ol,.doc ul{padding-left:22px}.doc .wrap table{min-width:545px}.doc .wrap td:nth-child(2):not(:last-child){width:26%}pre,code,textarea{font:13px/1.65 ui-monospace,Menlo,Consolas,monospace}pre,textarea{background:#f1f5f2;color:#224c42;border:1px solid var(--line);padding:14px;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:9px;max-width:100%}pre{overflow:auto;max-height:420px}textarea{min-height:300px;width:100%;resize:vertical;background:white;margin:14px 0}summary{color:var(--deep);cursor:pointer;font-weight:620}details{margin-top:16px}.actions{gap:9px;margin:12px 0}.actions label{font-size:14px;font-weight:600}.actions label select{display:block;margin-top:5px}.file{position:relative}.file input{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer}.steps{align-items:start}.inputarea .actions{margin-bottom:0}.status{font-weight:720;font-size:21px;line-height:1.4}.rowcard{margin:13px 0;padding:22px 24px}.rowcard h3{margin:11px 0 7px}.route{display:flex;flex-wrap:wrap;gap:4px 11px;align-items:center;font-size:14px}.route a{overflow-wrap:anywhere}.rowcard p{margin-top:9px}.rowcard .candidate{font-size:13px;color:var(--muted);margin-top:4px}.note{font-size:14px;margin-top:14px;color:var(--muted)}[hidden]{display:none!important}
+@media(max-width:830px){.hero,.steps{grid-template-columns:1fr}.hero{gap:12px}.three{grid-template-columns:1fr 1fr}.navline{gap:12px}main{padding:0 22px 32px}.hero h1{font-size:39px}}
+@media(max-width:600px){main{padding:0 16px 30px}.grid{grid-template-columns:1fr}.stat{grid-template-columns:1fr 1fr;gap:9px}header{margin-bottom:25px;padding:18px 0 13px}.navline{font-size:13px}.hero h1{font-size:34px}.hero{padding-top:0}.card,.panel,.timeline{padding:19px}.period{grid-template-columns:101px 1fr;gap:7px}.lead{font-size:16px}.actions button,.actions .btn,.actions .file{padding:8px 12px}.period b{font-size:14px}.rowcard{padding:16px}.stat strong{font-size:25px}h2{font-size:22px}.row{gap:7px}th,td{padding:9px 10px}textarea{font-size:14px}.doc .wrap{background:#fff;border:1px solid var(--line);border-radius:10px}.doc .wrap table{min-width:0}.doc table,.doc tbody,.doc tr,.doc td{display:block;width:100%!important}.doc tr{padding:10px 8px;border-bottom:1px solid var(--line)}.doc tr:last-child{border:0}.doc td{border:0;padding:4px 9px}.doc thead{display:none}.doc td:first-child{font-weight:700}}
+</style></head><body id="top"><main><header><a class="brand" href="index.html"><span class="logo" aria-hidden="true"><i></i><i></i><i></i></span>SEO 工作台　<span class="tag">v2.6 本地版</span></a>
+<nav class="navline" aria-label="导航"><a href="rules.html">搜索规则</a><a href="review.html">数据复核</a><a href="alphane.html">网址清单</a><a href="guide.html">操作教程</a></nav></header>
+<article class="doc"><h1 id="v26-本地修订说明">v2.6 本地修订说明</h1>
+<p>2026 年 12 月 20 日，以 8 月 4 日的 SEO Evidence Decision System v2.5 为底本。保留原有 Decision Record 2.3、审核约束、研究台账和第三方归属。v2.6 是本地版本号，未获原作者发布背书。原有第三方项目的署名和授权说明随相应目录保留。</p>
+<h2 id="哪些决策会改变">哪些决策会改变</h2>
+<div class="wrap"><table>
+<thead>
+<tr>
+<th>场景</th>
+<th>本轮处理</th>
+<th>复核依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>核心更新后出现短期波动</td>
+<td>本次选择完整两周，复核重叠的反垃圾更新、节假日与部署。未结束或缺数据时暂停计算差额</td>
+<td><a href="seo-evidence-decision-system/references/search-202612.md">事件、规则与一手来源</a></td>
+</tr>
+<tr>
+<td>想分析 AI 搜索流量</td>
+<td>分开查询来源和范围。用总点击与总展示计算 CTR，拦截重复日期、混合来源、未确认的零和缺失聚合方式</td>
+<td><a href="seo-evidence-decision-system/scripts/search-review.mjs">离线计算</a> 与 <a href="seo-evidence-decision-system/scripts/review-cli.mjs">请求入口</a></td>
+</tr>
+<tr>
+<td>依靠字数、标题长度或多个 H1 判定失败</td>
+<td>转为用户任务与内容审阅。先核对语言、页面角色、可见证据和真实问题。FAQ 与 HowTo 不再作为 Google 富结果交付项</td>
+<td><a href="seo-evidence-decision-system/runtime/seo-copilot-extension/site-audit.mjs">站点审计</a> 与 <a href="seo-evidence-decision-system/runtime/seo-copilot-extension/local-seo.mjs">本地搜索</a></td>
+</tr>
+<tr>
+<td>发现 404、跳转、noindex 或规范地址不一致</td>
+<td>单次观测仅进入人工复核。核对主动下线、私有范围、抓取规则及等价落地页，不自动批改</td>
+<td><a href="seo-evidence-decision-system/runtime/seo-copilot-extension/framework-fix-templates.mjs">修复模板</a> 与 <a href="seo-evidence-decision-system/runtime/seo-copilot-extension/internal-link-graph.mjs">内链检查</a></td>
+</tr>
+<tr>
+<td>地图请求失败、截断或页面还没抓</td>
+<td>分开展示总量、已观测数量与未知项。缺少证据时工作流不能判为通过。报告补入待核验的 P2 和 5xx 情况</td>
+<td><a href="seo-evidence-decision-system/runtime/seo-copilot-extension/sitemap-diagnostics.mjs">地图诊断</a>、<a href="seo-evidence-decision-system/runtime/seo-copilot-extension/seo-workflow-tree.mjs">工作流</a>、<a href="seo-evidence-decision-system/runtime/seo-copilot-extension/report-builder.mjs">报告</a></td>
+</tr>
+<tr>
+<td>体验分或外链风险分较差</td>
+<td>区分 URL、来源域和实验室测量。供应商分数只用于筛查，拒绝外链需要人工复核操控行为、处置风险和移除尝试</td>
+<td><a href="seo-evidence-decision-system/runtime/seo-copilot-extension/pagespeed-insights.mjs">性能</a> 与 <a href="seo-evidence-decision-system/runtime/seo-copilot-extension/backlink-intelligence.mjs">外链</a></td>
+</tr>
+<tr>
+<td>旧问题指向过时网址</td>
+<td>用 15 条原问题核对 14 个网址，补回 3 份历史样本，重写 6 份页面简报。8 个旧址返回 404，其中 6 个有候选页，2 个未确认。另有 2 个 301、4 个 200</td>
+<td><a href="seo-evidence-decision-system/examples/december/alphane-review.json">旧问题对照表</a>、<a href="seo-evidence-decision-system/examples/december/alphane-briefs-v26.json">简报</a> 与 <a href="seo-evidence-decision-system/references/alphane-policy.md">站点约束</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>以上调整限定在相应模块。没有修改 Google 的排名逻辑，也没有把报告和文档变更当作算法信号。新接口通过离线工具核对，旧工作台的账号同步器仍保留原有范围。Chrome 扩展沿用原有版本字段，源码修改随本地 Skill 包标注。</p>
+<h2 id="如何使用整套资料">如何使用整套资料</h2>
+<ul>
+<li><strong>做选题</strong>　整套工作台中的 Toolify 页面保留 7 月表格的 201 个实际产品，可按赛道和类型筛选。用近期需求、产品测试和成本复核，历史流量估算不能当作当前市场份额。</li>
+<li><strong>做交付</strong>　获客与交付手册把 3 份服务材料整理成待核验的承诺、交付节奏和验收单。保留公开课程与 GitHub 索引。没有逐篇重审外部文章，也未修改第三方仓库。</li>
+<li><strong>做站点复盘</strong>　先读取<a href="seo-evidence-decision-system/QUICKSTART.md">快速开始</a>，按目标网站、工具审查、研究资料或效果复核选择模式。请求、响应、限制条件和审批分别保存。仅使用 Skill 包时，这些命令和示例可以独立运行。</li>
+<li><strong>核对版本</strong>　<a href="seo-evidence-decision-system/TESTS-2.6.md">测试说明</a>列出验证范围。SUMMARY、DESCRIPTION、VERIFICATION 中已标出的历史记录用于追溯旧版。涉及搜索时效、权限和本轮判断时，以此处和本版入口为准。</li>
+</ul>
+<h2 id="可直接给助手的任务">可直接给助手的任务</h2>
+<blockquote>
+<p>读取本目录的 SKILL.md 和 references/search-202612.md。对我给出的现有页面做只读复核，按用户任务分组，逐页写出支持证据、缺失数据、建议保留或修复的原因、如何复测和何时停止。对更新前后的变化先核对时区、完整性、搜索来源、节假日和同期上线记录。缺乏对照时仅描述变化。保留可见界面和转化路径，未经单独批准不改站、不发布。</p>
+</blockquote>
+<p>本仓库保留可运行的衍生版本和离线样例。原始附件不入库。沿用各自的版权与授权限制，未向仓库授权任何站点或分析账号。</p>
+<hr><h1 id="本轮验证记录">本轮验证记录</h1>
+<p>2026 年 12 月 20 日在 macOS 与 Node.js v22.23.2 上运行。63 组指定的离线命令全部返回 0。每个命令算一组，不按日志行数叠加。完整命令、工作目录、退出码和脚本 SHA-256 见<a href="seo-evidence-decision-system/verification-2.6.json">机器可读回执</a>。</p>
+<div class="wrap"><table>
+<thead>
+<tr>
+<th>范围</th>
+<th>实际检查</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Skill 和样例</td>
+<td>自检、旧记录迁移、研究台账和采集回执。历史来源采用离线校验，不代表重新访问了历史文献</td>
+</tr>
+<tr>
+<td>12 月数据</td>
+<td>57 项核对覆盖窗口、范围、请求维度、占位零、空数据、重复行、聚合、未确认条件、站点控制和 CTR。用合成数据覆盖尚未到来的完整窗口</td>
+</tr>
+<tr>
+<td>旧页面</td>
+<td>对照 15 条历史问题和 6 份简报，核对 14 个旧址、候选页、语言、响应存档和审批限制。测试本身不联网，公开页面观测另见 <a href="seo-evidence-decision-system/examples/december/alphane-observations.json">12 月 20 日快照</a></td>
+</tr>
+<tr>
+<td>运行时</td>
+<td>55 个登记的验证脚本，以及框架保护和来源校验 2 组独立测试。覆盖抓取与地图、缺数处理、站点用途、内链、性能、外链、内容、工作流、报告与导出等</td>
+</tr>
+<tr>
+<td>整套工作台</td>
+<td>网页另用本地 Chrome 的 1280 和 390 像素宽视口检查，验证网址筛选、示例、错误输入、文件导入、模板与报告下载。这部分不计入 63 组命令</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="未覆盖的范围">未覆盖的范围</h2>
+<p>原运行时登记了 68 个验证入口。本轮没有运行全部入口，以下 13 个未纳入上述 63 组。</p>
+<p><code>verify-agent-review.mjs</code>, <code>verify-browser-render.mjs</code>, <code>verify-chrome-cdp-lifecycle.mjs</code>, <code>verify-gsc-service-account-sync.mjs</code>, <code>verify-javascript-renderer.mjs</code>, <code>verify-network-target-policy.mjs</code>, <code>verify-render-truth.mjs</code>, <code>verify-secret-vault.mjs</code>, <code>verify-seo-data-connectors.mjs</code>, <code>verify-seo-evidence-collector.mjs</code>, <code>verify-site-crawler.mjs</code>, <code>verify-verification-center.mjs</code>, <code>verify-workbench.mjs</code></p>
+<p>没有加载真实扩展、启动长期后台服务或使用真实账号取数。没有验证任何网站的排名、点击、引用、转化或营收改善。旧测试中的演示数字不得视为线上结果。离线检查期间禁用网络，写入范围限定在临时目录。仅在独立的公开页面检查中访问了站点和官方资料。</p>
+<h2 id="快速复验">快速复验</h2>
+<p>从本目录运行以下命令，第一项检查搜索数据，第二项对照网址存档，第三项显示待观察结果。</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">node</span> scripts/verify-search-review.mjs</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">node</span> scripts/verify-alphane-review.mjs</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">node</span> scripts/review-cli.mjs compare examples/december/synthetic.json</span></code></pre></div>
+</article><footer><span>本地修订于 2026 年 12 月 20 日　·　资料仅供内部使用</span><div class="row"><a href="index.html">工作台首页</a><a href="#top">回到顶部 ↑</a></div></footer></main></body></html>

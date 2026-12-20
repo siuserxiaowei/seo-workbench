@@ -1,0 +1,179 @@
+{
+  "schemaVersion": "2.3",
+  "mode": "target_site",
+  "modeContext": {
+    "site": "example.com",
+    "locales": [
+      "en"
+    ],
+    "pageTemplates": [
+      "generic"
+    ],
+    "conversionPaths": [
+      "primary product task"
+    ],
+    "evidenceWindow": {
+      "from": null,
+      "to": null
+    },
+    "allowNewPages": false,
+    "uiFrozen": false,
+    "authorizedChangeScope": "patch_preview"
+  },
+  "reportSummary": {
+    "collection": {
+      "state": "available",
+      "window": {
+        "from": null,
+        "to": null
+      },
+      "coverage": "All declared decision evidence rows are available for the declared mode scope.",
+      "observedCount": 1,
+      "expectedCount": 1,
+      "failedCount": 0
+    },
+    "strongestPermittedConclusion": "At least one decision requires manual review; this record does not authorize apply, publish, deploy, or a positive outcome conclusion.",
+    "topRiskOrGap": "The top risk is an unresolved manual-review decision.",
+    "nextAction": "Complete the manual review required by decision fake_ux_receipt. This summary does not authorize apply, publish, deploy, runtime claims, or new pages.",
+    "approval": {
+      "apply": "not_requested",
+      "publish": "not_requested"
+    },
+    "decisionIds": [
+      "fake_ux_receipt"
+    ],
+    "projection": {
+      "strongestKind": "manual_review",
+      "topRiskKind": "manual_review",
+      "nextActionKind": "complete_manual_review",
+      "nextActionDecisionId": "fake_ux_receipt"
+    }
+  },
+  "evidenceLedgerRef": {
+    "id": "fake-ux-ledger",
+    "sourceType": "evidence_ledger",
+    "artifactHash": "sha256:20b036561094967d3b66da8ebc0bd72056382b158bdb124a4c9d9a3c8dd9e54a",
+    "locator": "artifacts/visible-user-benefit/evidence-ledger.json"
+  },
+  "decisions": [
+    {
+      "decisionId": "fake_ux_receipt",
+      "decisionDomain": "seo_site",
+      "status": "manual_review",
+      "priorities": {
+        "seoImpactPriority": "P2",
+        "operationalPriority": "none",
+        "reviewPriority": "P1",
+        "releaseBlocking": false,
+        "releaseBlockReason": null
+      },
+      "ruleIds": [
+        "rule_visible_copy_preview"
+      ],
+      "scope": {
+        "site": "example.com",
+        "environment": "production",
+        "observedAt": "2026-07-30T12:00:00Z",
+        "affectedCount": 1,
+        "totalCount": 1
+      },
+      "collection": {
+        "state": "available",
+        "valueState": "observed",
+        "value": {
+          "ambiguous": true
+        },
+        "observedCount": 1,
+        "expectedCount": 1,
+        "failedCount": 0,
+        "scopeComplete": true
+      },
+      "observationRefs": [],
+      "ruleSupportRefs": [],
+      "implementationProofRefs": [],
+      "technicalVerificationRefs": [],
+      "outcomeMetricRefs": [],
+      "reason": "Hash-bound artifact bodies omit material accessibility checks.",
+      "nextAction": "Reject the guard until the structured artifact is complete.",
+      "confidence": "low",
+      "automationPermission": "patch_preview",
+      "technicalVerification": {
+        "state": "not_run",
+        "receipts": []
+      },
+      "outcomeEvaluation": {
+        "state": "awaiting_followup",
+        "causalLanguageAllowed": false
+      },
+      "pageContext": {
+        "pageType": "saas_product",
+        "pageRole": "product_landing",
+        "locale": "en",
+        "mappingSource": "human",
+        "mappingApproved": true,
+        "pageJob": "Explain the product",
+        "primaryTask": "Start",
+        "primaryCTA": "Start",
+        "screenReaderPath": "H1 then CTA",
+        "uiFrozen": false
+      },
+      "pageUtility": {
+        "pageJob": "Explain the product",
+        "primaryAudience": "Prospects",
+        "primaryTask": "Start",
+        "searchIntentFit": "Same task",
+        "firstViewportPromise": "Explain and start",
+        "primaryCTA": "Start",
+        "navigationRole": "Landing",
+        "readingFlow": "H1 then proof then CTA",
+        "visualDensity": "Unchanged",
+        "mobileConstraints": "Unchanged",
+        "screenReaderPath": "H1 then CTA",
+        "uiFrozen": false,
+        "userBenefit": "Clearer label",
+        "uxCost": "One label",
+        "scoreOnlyRationale": false,
+        "primaryCTAImpact": "unchanged",
+        "mobileImpact": "unchanged",
+        "screenReaderImpact": "unchanged"
+      },
+      "change": {
+        "type": "visible_copy",
+        "operation": "edit",
+        "allowNewPages": false,
+        "uxGuardRequired": true,
+        "desktopViewport": "1440x900",
+        "mobileViewport": "390x844",
+        "accessibilityReviewRequired": true,
+        "rollbackPrepared": true,
+        "applyApproved": false,
+        "publishApproved": false,
+        "rollbackArtifactRef": {
+          "id": "rollback",
+          "sourceType": "patch",
+          "artifactHash": "sha256:79f15ac65396609c62b64f03e95f2025c9b3ab9d691523b1bce2a73869e4a236"
+        },
+        "desktopScreenshotRef": {
+          "id": "desktop",
+          "sourceType": "screenshot",
+          "artifactHash": "sha256:1d3e7fd77abf27e4141a6216e836c0465f73d222e1f6f4cbb84b95f243a992ae"
+        },
+        "mobileScreenshotRef": {
+          "id": "mobile",
+          "sourceType": "screenshot",
+          "artifactHash": "sha256:a6e3c959190516c782049c6799cb04695f48f9d0d02bfadb717ea5ea585994e2"
+        },
+        "landmarkCtaDiffRef": {
+          "id": "cta-diff",
+          "sourceType": "dom_diff",
+          "artifactHash": "sha256:1b160156c1293e10f6bd3e9e4c9152c9d88240b29b0d7b1f22829eb0c4d11d8a"
+        },
+        "accessibilityRef": {
+          "id": "obs_task_test",
+          "sourceType": "manual_observation",
+          "artifactHash": "sha256:48948fcb1777f1ffc4c0a421171f4fd6b275f412f99c3ce34c52e24325f2d9dc"
+        }
+      }
+    }
+  ]
+}

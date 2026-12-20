@@ -1,0 +1,96 @@
+{
+  "schemaVersion": "2.3",
+  "mode": "tool_library",
+  "modeContext": {
+    "repository": "/workspace/seo-library",
+    "entrypoint": "verify-library.mjs",
+    "dependencyConsumerSurface": [
+      "report"
+    ],
+    "fixtureScope": "summary fixture",
+    "verificationScope": "strict calendar window",
+    "siteMutationInScope": false,
+    "seoOutcomeInScope": false
+  },
+  "reportSummary": {
+    "collection": {
+      "state": "partial",
+      "window": {
+        "from": "2026-02-31T00:00:00Z",
+        "to": "2026-03-31T00:00:00Z"
+      },
+      "coverage": "Only part of the declared decision evidence scope was observed; remaining rows are unknown.",
+      "observedCount": 1,
+      "expectedCount": null,
+      "failedCount": null
+    },
+    "strongestPermittedConclusion": "Required evidence is unknown or unavailable; only the unresolved needs-data or manual-review state is supported.",
+    "topRiskOrGap": "The top evidence gap is unknown or unavailable required evidence.",
+    "nextAction": "Collect and validate the evidence required by decision decision_invalid_calendar. This summary does not authorize apply, publish, deploy, runtime claims, or new pages.",
+    "approval": {
+      "apply": "not_requested",
+      "publish": "not_requested"
+    },
+    "decisionIds": [
+      "decision_invalid_calendar"
+    ],
+    "projection": {
+      "strongestKind": "evidence_unknown",
+      "topRiskKind": "evidence_unknown",
+      "nextActionKind": "collect_evidence",
+      "nextActionDecisionId": "decision_invalid_calendar"
+    }
+  },
+  "decisions": [
+    {
+      "decisionId": "decision_invalid_calendar",
+      "decisionDomain": "operations",
+      "status": "needs_data",
+      "priorities": {
+        "seoImpactPriority": "none",
+        "operationalPriority": "P2",
+        "reviewPriority": "P2",
+        "releaseBlocking": false,
+        "releaseBlockReason": null
+      },
+      "ruleIds": [
+        "rule_strict_calendar"
+      ],
+      "scope": {
+        "site": "",
+        "environment": "local",
+        "observedAt": null,
+        "affectedCount": null,
+        "totalCount": null
+      },
+      "collection": {
+        "state": "partial",
+        "valueState": "observed_subset",
+        "value": {
+          "window": "invalid"
+        },
+        "observedCount": 1,
+        "expectedCount": null,
+        "failedCount": null,
+        "scopeComplete": false
+      },
+      "observationRefs": [],
+      "ruleSupportRefs": [],
+      "implementationProofRefs": [],
+      "technicalVerificationRefs": [],
+      "outcomeMetricRefs": [],
+      "reason": "The report window is not a real calendar interval.",
+      "nextAction": "Supply a valid evidence window.",
+      "confidence": "unknown",
+      "automationPermission": "read",
+      "technicalVerification": {
+        "state": "not_run",
+        "receipts": []
+      },
+      "outcomeEvaluation": {
+        "state": "not_measured",
+        "causalLanguageAllowed": false
+      }
+    }
+  ]
+}

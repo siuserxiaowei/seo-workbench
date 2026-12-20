@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>搜索更新与执行规则 · SEO 工作台</title><style>:root{--ink:#122f30;--deep:#165c52;--tone:#e1eee7;--orange:#a84716;--muted:#506662;--line:#d5dfd9;--paper:#f5f6f4;--white:#fff}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;overflow-wrap:anywhere}main{max-width:1140px;margin:auto;padding:0 36px 48px}header,footer,.row,.top,.actions,.navline{display:flex;flex-wrap:wrap;gap:12px;align-items:center}header,footer,.top{justify-content:space-between}header{padding:22px 0;border-bottom:1px solid var(--line);margin-bottom:36px}footer{margin-top:40px;border-top:1px solid var(--line);padding-top:22px}.brand{display:flex;align-items:center;gap:12px;color:var(--ink);font-weight:750;text-decoration:none}.logo{display:grid;grid-template-columns:repeat(3,4px);gap:3px;align-items:end;background:var(--deep);border-radius:8px;padding:9px;min-width:36px}.logo i{display:block;background:#fbf7e9;height:8px;border-radius:1px}.logo i:nth-child(2){height:14px}.logo i:nth-child(3){height:19px;background:#fcbe86}a{color:var(--deep);text-underline-offset:4px;text-decoration-thickness:1px}a:hover{color:var(--orange)}button,select,input,textarea{font:inherit;color:inherit}button,.btn,select,.file{display:inline-flex;align-items:center;justify-content:center;background:white;color:var(--deep);border:1px solid #a7bfb2;border-radius:9px;padding:9px 15px;font-weight:640;cursor:pointer;text-decoration:none;font-size:14px;min-height:43px}select{max-width:100%}button:hover,.btn:hover,.file:hover{border-color:var(--deep);background:#edf6ef;color:var(--deep)}.primary,button[aria-pressed=true]{background:var(--deep);color:white;border-color:var(--deep)}.primary:hover,button[aria-pressed=true]:hover{background:#0c463d;color:white}button:disabled{opacity:.45;cursor:default}:focus-visible,.file:focus-within{outline:3px solid #d5833e;outline-offset:3px}h1,h2,h3,p,ul,ol{margin:0 0 14px}h1{font-size:clamp(31px,4.2vw,50px);letter-spacing:-.037em;line-height:1.2;margin:8px 0 17px}h2{font-size:24px;line-height:1.4;margin:34px 0 16px}h3{font-size:19px;line-height:1.45;margin-bottom:10px}p:last-child{margin-bottom:0}.lead{font-size:17px;max-width:49em;color:var(--muted);margin-bottom:25px}.sub,footer,.navline{font-size:14px;color:var(--muted)}.navline{gap:18px}.navline a{text-decoration:none;font-weight:600}.eyebrow,.key{font-weight:720;font-size:12px;color:var(--orange);letter-spacing:.1em}.eyebrow{text-transform:uppercase}.hero{display:grid;grid-template-columns:1.25fr 1fr;gap:32px;align-items:center;padding:8px 0 20px}.card,.panel{background:var(--white);border:1px solid var(--line);border-radius:15px;padding:24px;min-width:0}.panel+.panel{margin-top:18px}.card h2,.panel h2{margin:0 0 14px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.three{grid-template-columns:repeat(3,1fr)}.tile{display:flex;flex-direction:column;gap:10px;text-decoration:none;color:var(--ink);transition:border-color .15s}.tile:hover{border-color:var(--deep)}.tile h3,.tile p{margin:0}.tile .go{margin-top:auto;padding-top:11px;font-size:14px;font-weight:700;color:var(--deep)}.tile .go span{float:right;font-size:18px}.notice{background:#e6efe9;border-radius:12px;padding:17px 20px;font-size:15px;margin:20px 0}.notice a{white-space:normal}.orange{color:var(--orange)}.timeline{position:relative;background:#113f39;color:white;overflow:hidden;padding:26px 28px;border-radius:16px}.timeline .eyebrow{color:#bddecf}.timeline .top strong{font-size:14px;color:#ffcea7}.period{border-bottom:1px solid #ffffff38;display:grid;grid-template-columns:112px 1fr;align-items:center;gap:14px;padding:13px 0}.period:last-child{border:none;padding-bottom:0}.period b{font-variant-numeric:tabular-nums;font-size:15px}.period span{font-size:14px;color:#e3f0e9}.period em{font-style:normal;color:#ffbf86}.timeline .bar{display:flex;gap:3px;margin:17px 0 3px}.bar i{height:8px;background:#8dbfae;flex:7;border-radius:3px}.bar i:nth-child(2){flex:17;background:#faac73}.bar i:nth-child(3){background:repeating-linear-gradient(-60deg,#7da495 0 4px,#447665 4px 8px)}.stat{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0}.stat div{border:1px solid var(--line);border-radius:12px;padding:14px 18px;background:white}.stat strong{display:block;font-size:30px;line-height:1.3;font-variant-numeric:tabular-nums}.stat small{color:var(--muted)}.tag{display:inline-block;font-size:13px;background:var(--tone);color:var(--deep);font-weight:680;padding:3px 9px;border-radius:6px}.warn{background:#fcecdf;color:#933f0e}.wrap{overflow-x:auto;max-width:100%;margin:18px 0}table{width:100%;border-collapse:collapse;text-align:left;background:white;font-size:15px}th{background:#e6eee9}td,th{padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}td:first-child{width:23%}.doc{max-width:920px;margin:auto}.doc h1{font-size:clamp(29px,4vw,43px)}.doc h2{padding-top:20px;border-top:1px solid var(--line);scroll-margin:18px}.doc li{margin-bottom:13px}.doc ol,.doc ul{padding-left:22px}.doc .wrap table{min-width:545px}.doc .wrap td:nth-child(2):not(:last-child){width:26%}pre,code,textarea{font:13px/1.65 ui-monospace,Menlo,Consolas,monospace}pre,textarea{background:#f1f5f2;color:#224c42;border:1px solid var(--line);padding:14px;white-space:pre-wrap;overflow-wrap:anywhere;border-radius:9px;max-width:100%}pre{overflow:auto;max-height:420px}textarea{min-height:300px;width:100%;resize:vertical;background:white;margin:14px 0}summary{color:var(--deep);cursor:pointer;font-weight:620}details{margin-top:16px}.actions{gap:9px;margin:12px 0}.actions label{font-size:14px;font-weight:600}.actions label select{display:block;margin-top:5px}.file{position:relative}.file input{position:absolute;inset:0;width:100%;opacity:0;cursor:pointer}.steps{align-items:start}.inputarea .actions{margin-bottom:0}.status{font-weight:720;font-size:21px;line-height:1.4}.rowcard{margin:13px 0;padding:22px 24px}.rowcard h3{margin:11px 0 7px}.route{display:flex;flex-wrap:wrap;gap:4px 11px;align-items:center;font-size:14px}.route a{overflow-wrap:anywhere}.rowcard p{margin-top:9px}.rowcard .candidate{font-size:13px;color:var(--muted);margin-top:4px}.note{font-size:14px;margin-top:14px;color:var(--muted)}[hidden]{display:none!important}
+@media(max-width:830px){.hero,.steps{grid-template-columns:1fr}.hero{gap:12px}.three{grid-template-columns:1fr 1fr}.navline{gap:12px}main{padding:0 22px 32px}.hero h1{font-size:39px}}
+@media(max-width:600px){main{padding:0 16px 30px}.grid{grid-template-columns:1fr}.stat{grid-template-columns:1fr 1fr;gap:9px}header{margin-bottom:25px;padding:18px 0 13px}.navline{font-size:13px}.hero h1{font-size:34px}.hero{padding-top:0}.card,.panel,.timeline{padding:19px}.period{grid-template-columns:101px 1fr;gap:7px}.lead{font-size:16px}.actions button,.actions .btn,.actions .file{padding:8px 12px}.period b{font-size:14px}.rowcard{padding:16px}.stat strong{font-size:25px}h2{font-size:22px}.row{gap:7px}th,td{padding:9px 10px}textarea{font-size:14px}.doc .wrap{background:#fff;border:1px solid var(--line);border-radius:10px}.doc .wrap table{min-width:0}.doc table,.doc tbody,.doc tr,.doc td{display:block;width:100%!important}.doc tr{padding:10px 8px;border-bottom:1px solid var(--line)}.doc tr:last-child{border:0}.doc td{border:0;padding:4px 9px}.doc thead{display:none}.doc td:first-child{font-weight:700}}
+</style></head><body id="top"><main><header><a class="brand" href="index.html"><span class="logo" aria-hidden="true"><i></i><i></i><i></i></span>SEO 工作台　<span class="tag">v2.6 本地版</span></a>
+<nav class="navline" aria-label="导航"><a href="rules.html">搜索规则</a><a href="review.html">数据复核</a><a href="alphane.html">网址清单</a><a href="guide.html">操作教程</a></nav></header>
+<article class="doc"><h1 id="从搜索更新到可验证的站点决策">从搜索更新到可验证的站点决策</h1>
+<p>2026 年 12 月 20 日核对，按 Google Search 的公开规则执行。本版不估算 Google 内部信号权重，不把 API、文档或界面变化写成排名算法变化。下次评估先查看<a href="https://status.search.google.com/summary">排名历史</a>、<a href="https://status.search.google.com/incidents.json">完整事件数据</a>与<a href="https://developers.google.com/search/updates?hl=en">文档变更</a>，以事件正文区分预告、发布、完成。下面的日历只覆盖这次快照，所有日期均按美国太平洋时间。</p>
+<h2 id="先定时间再谈归因">先定时间，再谈归因</h2>
+<div class="wrap"><table>
+<thead>
+<tr>
+<th>事件</th>
+<th>时间</th>
+<th>怎么处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://status.search.google.com/incidents/LEubPCm2octf2uMqCFKE">8 月反垃圾</a> / <a href="https://status.search.google.com/incidents/XhUDXP7A67iHCD2kmbVu">9 月反垃圾</a></td>
+<td>8 月 18–21 日、9 月 24 日至 10 月 8 日</td>
+<td>回看旧版使用后的历史数据时，把这两段标记为干扰因素。</td>
+</tr>
+<tr>
+<td><a href="https://status.search.google.com/incidents/WLxcJyC6jMWMfryxsKMc">11 月核心更新</a></td>
+<td>11 月 10–24 日</td>
+<td>更新后的基线很短，保留同比、同星期和未改动页面作为参照。</td>
+</tr>
+<tr>
+<td><a href="https://status.search.google.com/incidents/AXrqxXXdtSjj3672ux7X">12 月核心更新</a></td>
+<td>11 月 24 日预告，12 月 2–18 日推送</td>
+<td>事件起始时间包括预告，12 月 16 日补录的说明明确写的是 12 月 2 日发布。重点看长而复杂的问题是否得到相关回答。个人开启个性化后的单次截图不能代表全体排名。</td>
+</tr>
+<tr>
+<td><a href="https://status.search.google.com/incidents/heo3hA3QQ3rnMjqxFW5z">12 月反垃圾更新</a></td>
+<td>12 月 8–9 日</td>
+<td>与核心更新重叠。跌幅本身不能证明被处罚。核查手动措施、外部链接、批量低价值内容和 UGC 滥用。</td>
+</tr>
+<tr>
+<td><a href="https://status.search.google.com/incidents/fU879N8NogSGvAqh2dqp">2027 年 1 月核心更新</a></td>
+<td>12 月 16 日预告</td>
+<td>尚无实际推送日期。只登记时效性风险，不提前套用、不批量改年份。</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="https://developers.google.com/search/docs/appearance/core-updates">Google 的核心更新说明</a>建议在完成后至少等满一周再分析。本轮按完整自然日比较 <strong>11 月 25 日至 12 月 1 日</strong> 与 <strong>12 月 19–25 日</strong>。12 月 26 日是最早复核点，还要等数据完整。两段各含节假日，尤其要标注美国感恩节、黑五、圣诞节及业务投放、追踪故障和上线历史。现在先修复已重现的故障，勿因短期波动改版。分拆设备、国家、品牌与非品牌、页面模板和流量来源。对照同类未改页的变化，缺少有效反事实时只能描述观察值。</p>
+<h2 id="把问题与页面对应起来">把问题与页面对应起来</h2>
+<ol type="1">
+<li>从真实用户任务出发。例子是“中英双语创作者换平台时，怎样保留自建角色的设定并验证下一次对话能否延续？”逐项记录可迁移内容、权限、失败场景、实测版本与日期。先答能否做到，再给证据、步骤和限制。没有实测就列为待验证，不虚构产品功能。</li>
+<li>把问题变体归入同一任务，核对已有页面所有者和实际搜索结果。竞品评论只生成假设，需用自有反馈、真实查询或可复现产品缺口补证。一个主题能在同页解决时优先改现有页，禁止为每条措辞造入口页。<a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide">AI 搜索指南</a>与<a href="https://developers.google.com/search/docs/fundamentals/creating-helpful-content">内容自查</a></li>
+<li>对人工或 AI 辅助内容使用同一质量要求。核对人名、报价、图片说明、元数据、结构化数据与正文。只有有实质修订才更新日期。复述竞品、凑字数和批量翻译不能替代独特信息。<a href="https://developers.google.com/search/docs/fundamentals/using-gen-ai-content">生成内容指南</a>与<a href="https://developers.google.com/search/docs/essentials/spam-policies">反垃圾政策</a></li>
+<li>站点管理者先按地区和语言划分意图。相互对应的页面才做双向 hreflang，保留自指，检查完整 URL、规范地址及落地页一致性。不得把所有语言强制指回英语页。<a href="https://developers.google.com/search/docs/specialty/international/localized-versions">多语言说明</a></li>
+<li>旧提纲里的 FAQPage 和 HowTo 都不作为 Google 富结果机会。Google 自 2026 年 5 月 7 日不再展示 FAQ 富结果。真实问题可以保留，不强迫凑数，不换成不匹配的 QAPage。12 月 11 日的署名变动属于特定 UGC 数据计划，不是所有角色页的通用要求。<a href="https://developers.google.com/search/updates?hl=en">变更记录</a></li>
+</ol>
+<h2 id="抓取索引和体验分开判断">抓取、索引和体验分开判断</h2>
+<ul>
+<li>先写出页面用途和预期状态，再看 HTTP、robots.txt、响应头、初始 HTML 与渲染 DOM。私有、测试、已下线和重复页可以有意排除。robots 管理抓取，不能证明未被索引；阻止抓取还可能使 noindex 不可见。非自指 canonical 是待复核的规范化信号。查实际选定 URL 和一致性，不能直接报未收录。<a href="https://developers.google.com/search/docs/crawling-indexing/robots/intro">robots</a> · <a href="https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls">规范网址</a></li>
+<li>已删除且无替代页的内容可用 404 或 410，清理内链和地图。确有等价替代时才评估永久跳转。429、5xx 先查限流、日志和复测。不要统一跳首页，也不要放开受保护目录。<a href="https://developers.google.com/search/docs/crawling-indexing/troubleshoot-crawling-errors">错误排查</a></li>
+<li>重要页面应有可解析的站内链接。地图只放希望收录的规范绝对 URL，单文件最多 50,000 个 URL 且解压后不超 50 MB。lastmod 取内容重大变化日期。地图中的 URL 数不代表索引量。<a href="https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap">站点地图</a> · <a href="https://developers.google.com/search/docs/crawling-indexing/links-crawlable">链接规则</a></li>
+<li>不按固定标题长度、H1 数量、字数、FAQ 个数或某个关键词密度判页面失败。真实用户数据按设备看第 75 百分位，良好参考线为 LCP ≤ 2.5 秒、INP ≤ 200 毫秒、CLS ≤ 0.1。缺指标保持未知，实验室结果与来源域汇总不能代表单个 URL。先定位问题，保留可见界面、可访问性和转化路径。<a href="https://web.dev/articles/vitals">Web Vitals</a> · <a href="https://developers.google.com/search/docs/fundamentals/seo-starter-guide">搜索入门</a></li>
+<li>区分站主内容、付费、用户投稿及私密分享。用户内容设置反滥用复核，赞助链接标识 sponsored 或 nofollow，用户链接使用 ugc 或 nofollow。不得用供应商毒性分自动拒绝外链。存在大量人工操控链接且已经或很可能导致人工处置时，先尝试移除，再人工决定。<a href="https://developers.google.com/search/docs/monitor-debug/prevent-abuse">UGC 防滥用</a> · <a href="https://support.google.com/webmasters/answer/2648487?hl=en">拒绝链接条件</a></li>
+<li>自 8 月 30 日起，网站声誉滥用这一项政策的人工处置对欧洲经济区内外搜索者有不同处理。区内相关部分仍可能被独立评估。区分地区与违规部分，不能推断整个域名免责或受罚。<a href="https://developers.google.com/search/blog/2026/08/update-site-reputation-policy">政策调整</a></li>
+</ul>
+<h2 id="ai">生成式 AI 流量的核对流程</h2>
+<ol type="1">
+<li>查索引、摘要资格、Search Console 的 Search generative AI 有效设置及父子资源继承。没有权限时记未知。满足前提也不保证引用。Google-Extended、训练控制、llms.txt 和特殊 Schema 都不能代替此检查。<a href="https://support.google.com/webmasters/answer/16908024?hl=en">站点控制</a> · <a href="https://developers.google.com/search/docs/fundamentals/gen-ai-controls">用途差异</a></li>
+<li><a href="https://developers.google.com/search/blog/2026/12/search-generative-ai-insights">12 月 1 日报告更新</a>涵盖点击、展示与 CTR。Insights 查询组卡片分批推出，超过 100 次展示的组才显示五档份额。保留原区间，禁止推算精确占有率或还原用户原始问题。</li>
+<li><a href="https://developers.google.com/search/blog/2026/12/search-console-api-ai-platforms">12 月 9 日接口公告</a>与<a href="https://developers.google.com/webmaster-tools/v1/searchanalytics/query?hl=en">请求规范</a>支持 scope 为 generativeAi，最早 2026 年 5 月 18 日。仅使用 web、webMultimodal 或 discover，按来源单独查。无逐词明细、无平均排名。overall 已含相应 AI 量。禁止加总，不把 Gemini App 或第三方提示采样计入 GSC。</li>
+<li>资源图表与按 URL 表格可能有不同的聚合方式。网页导出会把 ~ 和 - 写成零，保留原值并逐行核实，空报告不等于零流量。用总点击除以总展示计算 CTR，不能平均各日 CTR。引用数和转化均需独立验证。<a href="https://support.google.com/webmasters/answer/16984139?hl=en">搜索报告说明</a> · <a href="https://support.google.com/webmasters/answer/16983858?hl=en">Discover 报告说明</a></li>
+</ol>
+<h2 id="每周交付卡">每周交付卡</h2>
+<div class="wrap"><table>
+<thead>
+<tr>
+<th>摘要字段</th>
+<th>填写标准</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>资源和窗口</td>
+<td>站点、语言、模板、设备、搜索类型、口径、PT 日期、可用天数、完整性</td>
+</tr>
+<tr>
+<td>用户任务与证据</td>
+<td>谁需要解决什么，原始网址、实测、来源和缺口，是否可重现</td>
+</tr>
+<tr>
+<td>处理建议</td>
+<td>保持、补数据、修复、合并候选或小范围试验。注明页面归属、影响范围、审批与回滚</td>
+</tr>
+<tr>
+<td>成效</td>
+<td>主要指标、对照页、干扰因素、观察截止日。无有效归因设计时只报观测变化</td>
+</tr>
+<tr>
+<td>停止条件</td>
+<td>私有资料暴露、转化或辅助功能退化时暂停。新建、发布、拒绝外链均需单独授权</td>
+</tr>
+</tbody>
+</table></div>
+<p>这些工作方法是本地审阅流程。优先级、覆盖门槛和实验设计不能解读为 Google 内部权重。</p>
+<div class="actions"><a class="btn primary" href="review.html">进入两周复核 →</a><a class="btn" href="growth.html">查看交付清单</a></div></article><footer><span>本地修订于 2026 年 12 月 20 日　·　资料仅供内部使用</span><div class="row"><a href="index.html">工作台首页</a><a href="#top">回到顶部 ↑</a></div></footer></main></body></html>

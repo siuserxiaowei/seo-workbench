@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <title>Client Rendered SEO Risk | Example</title>
+    <meta name="description" content="A test page that simulates a client-rendered page with very little raw HTML content and late DOM content.">
+    <link rel="canonical" href="https://example.com/csr-risk">
+  </head>
+  <body>
+    <div id="app"></div>
+    <script>
+      document.getElementById("app").innerHTML = "<h1>Client Rendered SEO Risk</h1><p>" + "Rendered content ".repeat(120) + "</p><a href='/important'>Important link</a>";
+    </script>
+  </body>
+</html>

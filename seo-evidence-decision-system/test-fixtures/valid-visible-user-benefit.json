@@ -1,0 +1,192 @@
+{
+  "schemaVersion": "2.3",
+  "mode": "target_site",
+  "modeContext": {
+    "site": "example.com",
+    "locales": [
+      "en"
+    ],
+    "pageTemplates": [
+      "generic"
+    ],
+    "conversionPaths": [
+      "primary product task"
+    ],
+    "evidenceWindow": {
+      "from": null,
+      "to": null
+    },
+    "allowNewPages": false,
+    "uiFrozen": false,
+    "authorizedChangeScope": "patch_preview"
+  },
+  "reportSummary": {
+    "collection": {
+      "state": "available",
+      "window": {
+        "from": null,
+        "to": null
+      },
+      "coverage": "All declared decision evidence rows are available for the declared mode scope.",
+      "observedCount": 1,
+      "expectedCount": 1,
+      "failedCount": 0
+    },
+    "strongestPermittedConclusion": "At least one decision requires manual review; this record does not authorize apply, publish, deploy, or a positive outcome conclusion.",
+    "topRiskOrGap": "The top risk is an unresolved manual-review decision.",
+    "nextAction": "Complete the manual review required by decision decision_visible_user_benefit. This summary does not authorize apply, publish, deploy, runtime claims, or new pages.",
+    "approval": {
+      "apply": "not_requested",
+      "publish": "not_requested"
+    },
+    "decisionIds": [
+      "decision_visible_user_benefit"
+    ],
+    "projection": {
+      "strongestKind": "manual_review",
+      "topRiskKind": "manual_review",
+      "nextActionKind": "complete_manual_review",
+      "nextActionDecisionId": "decision_visible_user_benefit"
+    }
+  },
+  "evidenceLedgerRef": {
+    "id": "visible-user-benefit-ledger",
+    "sourceType": "evidence_ledger",
+    "artifactHash": "sha256:20b036561094967d3b66da8ebc0bd72056382b158bdb124a4c9d9a3c8dd9e54a",
+    "locator": "artifacts/visible-user-benefit/evidence-ledger.json"
+  },
+  "decisions": [
+    {
+      "decisionId": "decision_visible_user_benefit",
+      "status": "manual_review",
+      "ruleIds": [
+        "rule_visible_copy_preview"
+      ],
+      "scope": {
+        "site": "example.com",
+        "environment": "production",
+        "observedAt": "2026-07-30T12:00:00Z",
+        "affectedCount": 1,
+        "totalCount": 1
+      },
+      "collection": {
+        "state": "available",
+        "valueState": "observed",
+        "value": {
+          "taskLabelAmbiguous": true
+        },
+        "observedCount": 1,
+        "expectedCount": 1,
+        "failedCount": 0,
+        "scopeComplete": true
+      },
+      "observationRefs": [
+        {
+          "id": "obs_task_test",
+          "sourceType": "manual_observation",
+          "artifactHash": "sha256:48948fcb1777f1ffc4c0a421171f4fd6b275f412f99c3ce34c52e24325f2d9dc",
+          "direct": true
+        }
+      ],
+      "ruleSupportRefs": [
+        {
+          "id": "rule_accessible_name",
+          "evidenceClass": "official_guidance",
+          "decisive": false
+        }
+      ],
+      "implementationProofRefs": [],
+      "technicalVerificationRefs": [],
+      "outcomeMetricRefs": [],
+      "reason": "A clearer existing control label may reduce ambiguity without adding a new block or CTA.",
+      "nextAction": "Review the bounded copy preview and its desktop, mobile, landmark, CTA, and screen-reader evidence.",
+      "confidence": "medium",
+      "automationPermission": "patch_preview",
+      "technicalVerification": {
+        "state": "not_run",
+        "receipts": []
+      },
+      "outcomeEvaluation": {
+        "state": "awaiting_followup",
+        "causalLanguageAllowed": false
+      },
+      "pageContext": {
+        "pageType": "saas_product",
+        "pageRole": "primary_product_landing",
+        "locale": "en",
+        "mappingSource": "human",
+        "mappingApproved": true,
+        "pageJob": "Help a user complete the primary product task",
+        "primaryTask": "Start the product workflow",
+        "primaryCTA": "Start",
+        "screenReaderPath": "H1, product proof, then one clearly named primary action",
+        "uiFrozen": false
+      },
+      "pageUtility": {
+        "pageJob": "Help a user complete the primary product task",
+        "primaryAudience": "Existing and prospective product users",
+        "primaryTask": "Start the product workflow",
+        "searchIntentFit": "The visible label describes the same approved product action",
+        "firstViewportPromise": "Understand the product and begin the primary workflow",
+        "primaryCTA": "Start",
+        "navigationRole": "Primary product landing page",
+        "readingFlow": "Promise, proof, primary action",
+        "visualDensity": "Unchanged compact control",
+        "mobileConstraints": "Existing single-line control width is retained",
+        "screenReaderPath": "H1, product proof, then one clearly named primary action",
+        "uiFrozen": false,
+        "userBenefit": "The existing primary action becomes less ambiguous for sighted and screen-reader users",
+        "uxCost": "One short label changes; hierarchy, layout, and interaction remain unchanged",
+        "scoreOnlyRationale": false,
+        "primaryCTAImpact": "strengthened_without_competition",
+        "mobileImpact": "unchanged",
+        "screenReaderImpact": "improved"
+      },
+      "change": {
+        "type": "visible_copy",
+        "operation": "edit",
+        "allowNewPages": false,
+        "uxGuardRequired": true,
+        "desktopViewport": "1440x900",
+        "mobileViewport": "390x844",
+        "accessibilityReviewRequired": true,
+        "rollbackPrepared": true,
+        "applyApproved": false,
+        "publishApproved": false,
+        "rollbackArtifactRef": {
+          "id": "rollback",
+          "sourceType": "patch",
+          "artifactHash": "sha256:79f15ac65396609c62b64f03e95f2025c9b3ab9d691523b1bce2a73869e4a236"
+        },
+        "desktopScreenshotRef": {
+          "id": "desktop",
+          "sourceType": "screenshot",
+          "artifactHash": "sha256:1d3e7fd77abf27e4141a6216e836c0465f73d222e1f6f4cbb84b95f243a992ae"
+        },
+        "mobileScreenshotRef": {
+          "id": "mobile",
+          "sourceType": "screenshot",
+          "artifactHash": "sha256:a6e3c959190516c782049c6799cb04695f48f9d0d02bfadb717ea5ea585994e2"
+        },
+        "landmarkCtaDiffRef": {
+          "id": "cta-diff",
+          "sourceType": "dom_diff",
+          "artifactHash": "sha256:1b160156c1293e10f6bd3e9e4c9152c9d88240b29b0d7b1f22829eb0c4d11d8a"
+        },
+        "accessibilityRef": {
+          "id": "a11y",
+          "sourceType": "a11y_run",
+          "artifactHash": "sha256:64604b2c3e36d001a56d5885a52d2474c69218a9b7e1fc08319e4a9b310b318c"
+        }
+      },
+      "decisionDomain": "seo_site",
+      "priorities": {
+        "seoImpactPriority": "P2",
+        "operationalPriority": "none",
+        "reviewPriority": "P1",
+        "releaseBlocking": false,
+        "releaseBlockReason": null
+      }
+    }
+  ]
+}

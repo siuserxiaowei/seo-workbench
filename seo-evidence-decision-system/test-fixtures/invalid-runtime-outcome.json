@@ -1,0 +1,113 @@
+{
+  "schemaVersion": "2.3",
+  "mode": "target_site",
+  "modeContext": {
+    "site": "local",
+    "locales": [
+      "en"
+    ],
+    "pageTemplates": [
+      "generic"
+    ],
+    "conversionPaths": [
+      "primary product task"
+    ],
+    "evidenceWindow": {
+      "from": null,
+      "to": null
+    },
+    "allowNewPages": false,
+    "uiFrozen": false,
+    "authorizedChangeScope": "patch_preview"
+  },
+  "reportSummary": {
+    "collection": {
+      "state": "available",
+      "window": {
+        "from": null,
+        "to": null
+      },
+      "coverage": "All declared decision evidence rows are available for the declared mode scope.",
+      "observedCount": 1,
+      "expectedCount": 1,
+      "failedCount": 0
+    },
+    "strongestPermittedConclusion": "Only the explicitly declared scope and status of the validated decisions are supported.",
+    "topRiskOrGap": "No risk-free or complete-scope conclusion is projected beyond the declared decision scope.",
+    "nextAction": "Review decision decision_runtime_claim only within its declared scope. This summary does not authorize apply, publish, deploy, runtime claims, or new pages.",
+    "approval": {
+      "apply": "not_requested",
+      "publish": "not_requested"
+    },
+    "decisionIds": [
+      "decision_runtime_claim"
+    ],
+    "projection": {
+      "strongestKind": "bounded_scope",
+      "topRiskKind": "bounded_scope",
+      "nextActionKind": "review_bounded_scope",
+      "nextActionDecisionId": "decision_runtime_claim"
+    }
+  },
+  "decisions": [
+    {
+      "decisionId": "decision_runtime_claim",
+      "status": "pass",
+      "ruleIds": [
+        "rule_governance_runtime_proof"
+      ],
+      "scope": {
+        "site": "local",
+        "environment": "development",
+        "observedAt": "2026-07-30T12:00:00Z",
+        "affectedCount": 1,
+        "totalCount": 1
+      },
+      "collection": {
+        "state": "available",
+        "valueState": "observed",
+        "value": {
+          "docsVerifierPassed": true
+        },
+        "observedCount": 1,
+        "expectedCount": 1,
+        "failedCount": 0,
+        "scopeComplete": true
+      },
+      "observationRefs": [],
+      "ruleSupportRefs": [],
+      "implementationProofRefs": [],
+      "technicalVerificationRefs": [],
+      "outcomeMetricRefs": [],
+      "reason": "A PRD verifier passed.",
+      "nextAction": "Claim the feature and SEO outcome are complete.",
+      "confidence": "high",
+      "automationPermission": "read",
+      "technicalVerification": {
+        "state": "passed",
+        "receipts": [
+          {
+            "id": "run_docs_only",
+            "assertions": 0,
+            "failures": 0
+          }
+        ]
+      },
+      "outcomeEvaluation": {
+        "state": "likely_improvement",
+        "causalLanguageAllowed": false
+      },
+      "implementationClaim": {
+        "state": "runtime_verified"
+      },
+      "decisionDomain": "seo_site",
+      "priorities": {
+        "seoImpactPriority": "none",
+        "operationalPriority": "none",
+        "reviewPriority": "none",
+        "releaseBlocking": false,
+        "releaseBlockReason": null
+      }
+    }
+  ]
+}

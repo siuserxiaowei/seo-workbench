@@ -1,0 +1,3 @@
+Prompt,Platform,Model,Model Version,Locale,Region,Captured At,Sample ID,Answer Text,Answer Complete,Mentioned Brand,Brand Position,Competitors Mentioned,Citation URLs,Answer Accuracy,Notes
+What are the best AI roleplay apps?,chatgpt,gpt-5,2026-07,en,US,2026-06-17,fixture-ai-1,"Character.AI and Janitor AI are commonly mentioned.",true,false,,"Character.AI;Janitor AI",,partial,"Alphane missing from answer"
+What is Alphane?,chatgpt,gpt-5,2026-07,en,US,2026-06-17,fixture-ai-2,"Alphane is an AI roleplay platform.",true,true,1,,https://alphane.ai/en,good,"Brand entity understood"

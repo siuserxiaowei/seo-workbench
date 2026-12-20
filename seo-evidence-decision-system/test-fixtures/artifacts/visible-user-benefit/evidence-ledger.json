@@ -1,0 +1,11 @@
+{
+  "schemaVersion": "1.0",
+  "artifacts": [
+    {"id":"obs_task_test","sourceType":"manual_observation","artifactHash":"sha256:48948fcb1777f1ffc4c0a421171f4fd6b275f412f99c3ce34c52e24325f2d9dc","kind":"target_observation","locator":"observation.json","mediaType":"application/json"},
+    {"id":"rollback","sourceType":"patch","artifactHash":"sha256:79f15ac65396609c62b64f03e95f2025c9b3ab9d691523b1bce2a73869e4a236","kind":"rollback_plan","locator":"rollback.txt","mediaType":"text/plain"},
+    {"id":"desktop","sourceType":"screenshot","artifactHash":"sha256:1d3e7fd77abf27e4141a6216e836c0465f73d222e1f6f4cbb84b95f243a992ae","kind":"desktop_screenshot","locator":"desktop.json","mediaType":"application/json"},
+    {"id":"mobile","sourceType":"screenshot","artifactHash":"sha256:a6e3c959190516c782049c6799cb04695f48f9d0d02bfadb717ea5ea585994e2","kind":"mobile_screenshot","locator":"mobile.json","mediaType":"application/json"},
+    {"id":"cta-diff","sourceType":"dom_diff","artifactHash":"sha256:1b160156c1293e10f6bd3e9e4c9152c9d88240b29b0d7b1f22829eb0c4d11d8a","kind":"landmark_cta_diff","locator":"landmark-cta-diff.json","mediaType":"application/json"},
+    {"id":"a11y","sourceType":"a11y_run","artifactHash":"sha256:64604b2c3e36d001a56d5885a52d2474c69218a9b7e1fc08319e4a9b310b318c","kind":"accessibility_review","locator":"accessibility.json","mediaType":"application/json"}
+  ]
+}

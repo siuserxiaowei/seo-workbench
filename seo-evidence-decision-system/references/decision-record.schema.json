@@ -1,0 +1,423 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.alphane/seo-evidence-decision-record-v2.3.schema.json",
+  "title": "SEO Evidence Decision Record V2.3",
+  "type": "object",
+  "required": ["schemaVersion", "mode", "modeContext", "reportSummary", "decisions"],
+  "properties": {
+    "schemaVersion": { "const": "2.3" },
+    "mode": { "enum": ["target_site", "tool_library", "research_ingestion", "outcome_review"] },
+    "modeContext": { "$ref": "#/$defs/modeContext" },
+    "reportSummary": { "$ref": "#/$defs/reportSummary" },
+    "evidenceLedgerRef": { "$ref": "#/$defs/artifactRef" },
+    "ruleRegistryRef": { "$ref": "#/$defs/artifactRef" },
+    "attesterRegistryRef": { "$ref": "#/$defs/artifactRef" },
+    "externalTrustRootRef": { "$ref": "#/$defs/artifactRef" },
+    "decisions": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/decision" }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "observationRef": {
+      "type": "object",
+      "required": ["id", "sourceType", "artifactHash"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "sourceType": { "enum": ["direct_http", "rendered_dom", "crawl", "gsc", "ga4", "server_log", "crux", "lighthouse", "imported_export", "live_observation", "manual_observation"] },
+        "artifactHash": { "type": "string", "pattern": "^sha256:[A-Fa-f0-9]{64}$" },
+        "locator": { "type": "string" },
+        "observedAt": { "type": ["string", "null"] },
+        "direct": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    },
+    "ruleSupportRef": {
+      "type": "object",
+      "required": ["id", "evidenceClass"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "evidenceClass": {
+          "enum": ["protocol_constraint", "official_guidance", "research_supported_mechanism", "calibrated_model", "local_heuristic", "vendor_claim", "experiment_hypothesis"]
+        },
+        "decisive": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    },
+    "artifactRef": {
+      "type": "object",
+      "required": ["id", "sourceType", "artifactHash"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "sourceType": { "type": "string", "minLength": 1 },
+        "artifactHash": { "type": "string", "pattern": "^sha256:[A-Fa-f0-9]{64}$" },
+        "locator": { "type": "string" },
+        "observedAt": { "type": ["string", "null"] },
+        "measuredOutcome": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    },
+    "decision": {
+      "type": "object",
+      "required": ["decisionId", "decisionDomain", "status", "priorities", "ruleIds", "scope", "collection", "observationRefs", "ruleSupportRefs", "implementationProofRefs", "technicalVerificationRefs", "outcomeMetricRefs", "reason", "nextAction", "confidence", "automationPermission", "technicalVerification", "outcomeEvaluation"],
+      "properties": {
+        "decisionId": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$" },
+        "decisionDomain": { "enum": ["seo_site", "operations", "governance", "research", "outcome"] },
+        "status": { "enum": ["pass", "action_required", "needs_data", "manual_review", "blocked", "not_applicable"] },
+        "priorities": {
+          "type": "object",
+          "required": ["seoImpactPriority", "operationalPriority", "reviewPriority", "releaseBlocking", "releaseBlockReason"],
+          "properties": {
+            "seoImpactPriority": { "enum": ["P0", "P1", "P2", "P3", "none"] },
+            "operationalPriority": { "enum": ["P0", "P1", "P2", "P3", "none"] },
+            "reviewPriority": { "enum": ["P0", "P1", "P2", "P3", "none"] },
+            "releaseBlocking": { "type": "boolean" },
+            "releaseBlockReason": { "type": ["string", "null"] }
+          },
+          "additionalProperties": false
+        },
+        "ruleIds": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
+        "scope": {
+          "type": "object",
+          "required": ["site", "environment", "observedAt", "affectedCount", "totalCount"],
+          "properties": {
+            "site": { "type": "string" },
+            "environment": { "type": "string" },
+            "observedAt": { "type": ["string", "null"] },
+            "affectedCount": { "type": ["integer", "null"], "minimum": 0, "maximum": 9007199254740991 },
+            "totalCount": { "type": ["integer", "null"], "minimum": 0, "maximum": 9007199254740991 }
+          },
+          "additionalProperties": false
+        },
+        "collection": {
+          "type": "object",
+          "required": ["state", "valueState", "value", "observedCount", "expectedCount", "failedCount", "scopeComplete"],
+          "properties": {
+            "state": { "enum": ["available", "partial", "unavailable"] },
+            "valueState": { "enum": ["observed", "observed_subset", "unknown", "not_applicable"] },
+            "value": {},
+            "observedValues": {
+              "type": "object",
+              "additionalProperties": { "$ref": "#/$defs/observedValue" }
+            },
+            "observedCount": { "type": ["integer", "null"], "minimum": 0, "maximum": 9007199254740991 },
+            "expectedCount": { "type": ["integer", "null"], "minimum": 0, "maximum": 9007199254740991 },
+            "failedCount": { "type": ["integer", "null"], "minimum": 0, "maximum": 9007199254740991 },
+            "scopeComplete": { "type": "boolean" }
+          },
+          "additionalProperties": false
+        },
+        "observationRefs": { "type": "array", "items": { "$ref": "#/$defs/observationRef" } },
+        "ruleSupportRefs": { "type": "array", "items": { "$ref": "#/$defs/ruleSupportRef" } },
+        "implementationProofRefs": { "type": "array", "items": { "$ref": "#/$defs/artifactRef" } },
+        "technicalVerificationRefs": { "type": "array", "items": { "$ref": "#/$defs/artifactRef" } },
+        "outcomeMetricRefs": { "type": "array", "items": { "$ref": "#/$defs/artifactRef" } },
+        "reason": { "type": "string", "minLength": 1 },
+        "nextAction": { "type": "string", "minLength": 1 },
+        "impact": { "type": "string" },
+        "acceptanceCriteria": { "type": "string" },
+        "validationMethod": { "type": "string" },
+        "confidence": { "enum": ["high", "medium", "low", "unknown"] },
+        "automationPermission": { "enum": ["read", "propose", "patch_preview"] },
+        "pageContext": {
+          "type": "object",
+          "required": ["pageType", "pageRole", "locale", "mappingSource", "mappingApproved", "pageJob", "primaryTask", "primaryCTA", "screenReaderPath", "uiFrozen"],
+          "properties": {
+            "pageType": { "enum": ["generic", "saas_product", "editorial_blog", "ugc_detail", "ecommerce", "local_service", "publisher_news"] },
+            "pageRole": { "type": "string", "minLength": 1 },
+            "locale": { "type": "string", "minLength": 1 },
+            "mappingSource": { "enum": ["human", "site_config", "inferred", "generic_fallback"] },
+            "mappingApproved": { "type": "boolean" },
+            "pageJob": { "type": "string", "minLength": 1 },
+            "primaryTask": { "type": "string", "minLength": 1 },
+            "primaryCTA": { "type": "string", "minLength": 1 },
+            "screenReaderPath": { "type": "string", "minLength": 1 },
+            "uiFrozen": { "type": "boolean" }
+          },
+          "additionalProperties": false
+        },
+        "collectionProvenance": {
+          "type": "object",
+          "required": ["mode", "connector", "connectorVersion", "destinationHosts", "dataCategories", "credentialState", "disclosureState", "consentState", "requestLogRef", "publicProxyUsed"],
+          "properties": {
+            "mode": { "enum": ["local_file", "browser_session", "first_party_api", "direct_http", "manual", "none"] },
+            "connector": { "type": "string", "minLength": 1 },
+            "connectorVersion": { "type": "string", "minLength": 1 },
+            "destinationHosts": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
+            "dataCategories": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
+            "credentialState": { "enum": ["none", "session_cookie", "oauth", "api_key", "unknown"] },
+            "disclosureState": { "enum": ["not_required", "disclosed", "missing", "unknown"] },
+            "consentState": { "enum": ["not_required", "approved", "missing", "unknown"] },
+            "requestLogRef": { "$ref": "#/$defs/artifactRef" },
+            "publicProxyUsed": { "type": "boolean" }
+          },
+          "additionalProperties": false
+        },
+        "technicalVerification": {
+          "type": "object",
+          "required": ["state", "receipts"],
+          "properties": {
+            "state": { "enum": ["not_run", "passed", "failed", "indeterminate"] },
+            "receipts": { "type": "array", "items": { "type": "object" } }
+          },
+          "additionalProperties": false
+        },
+        "outcomeEvaluation": {
+          "type": "object",
+          "required": ["state", "causalLanguageAllowed"],
+          "properties": {
+            "state": { "enum": ["not_measured", "awaiting_followup", "observed_change", "statistically_uncertain", "likely_improvement", "causal_estimate_with_control", "regressed", "no_measurable_change"] },
+            "causalLanguageAllowed": { "type": "boolean" },
+            "primaryMetricDeclared": { "type": "boolean" },
+            "comparableWindow": { "type": "boolean" },
+            "instrumentationValid": { "type": "boolean" },
+            "intervalPresent": { "type": "boolean" },
+            "primaryMetric": { "type": "string", "minLength": 1 },
+            "expectedDirection": { "enum": ["increase", "decrease", "neutral", "two_sided"] },
+            "baselineWindow": { "$ref": "#/$defs/timeWindow" },
+            "followupWindow": { "$ref": "#/$defs/timeWindow" },
+            "inferenceModel": {
+              "type": "object",
+              "required": ["method", "version"],
+              "properties": {
+                "method": { "type": "string", "minLength": 1 },
+                "version": { "type": "string", "minLength": 1 }
+              },
+              "additionalProperties": false
+            },
+            "interval": {
+              "type": "object",
+              "required": ["lower", "upper", "neutral", "confidenceLevel"],
+              "properties": {
+                "lower": { "type": "number" },
+                "upper": { "type": "number" },
+                "neutral": { "type": "number" },
+                "confidenceLevel": { "type": "number", "minimum": 0.95, "maximum": 1 }
+              },
+              "additionalProperties": false
+            },
+            "definitionArtifactRef": { "$ref": "#/$defs/artifactRef" },
+            "outcomeArtifactRef": { "$ref": "#/$defs/artifactRef" },
+            "confoundersReviewed": { "type": "boolean" },
+            "measurementSensitivityReviewed": { "type": "boolean" },
+            "measurementSensitivityArtifactRef": { "$ref": "#/$defs/artifactRef" },
+            "equivalenceTest": {
+              "type": "object",
+              "required": ["method", "passed", "predeclaredBounds"],
+              "properties": {
+                "method": { "type": "string", "minLength": 1 },
+                "passed": { "type": "boolean" },
+                "predeclaredBounds": {
+                  "type": "object",
+                  "required": ["lower", "upper"],
+                  "properties": { "lower": { "type": "number" }, "upper": { "type": "number" } },
+                  "additionalProperties": false
+                }
+              },
+              "additionalProperties": false
+            },
+            "implementationProofTraceable": { "type": "boolean" },
+            "implementationArtifactRef": { "$ref": "#/$defs/artifactRef" },
+            "sourceBoundDefinition": { "type": "boolean" },
+            "sourceBoundOutcome": { "type": "boolean" },
+            "measurementAfterBaseline": { "type": "boolean" },
+            "directionConsistent": { "type": "boolean" },
+            "computationReceiptValid": { "type": "boolean" },
+            "computationReceiptRef": { "$ref": "#/$defs/artifactRef" },
+            "controlPresent": { "type": "boolean" },
+            "controlArtifactRef": { "$ref": "#/$defs/artifactRef" },
+            "pretrendPassed": { "type": "boolean" },
+            "diagnosticsPassed": { "type": "boolean" },
+            "diagnosticsArtifactRef": { "$ref": "#/$defs/artifactRef" },
+            "guardrailsPassed": { "type": "boolean" },
+            "guardrailArtifactRef": { "$ref": "#/$defs/artifactRef" },
+            "confounderReviewArtifactRef": { "$ref": "#/$defs/artifactRef" }
+          },
+          "additionalProperties": false
+        },
+        "implementationClaim": {
+          "type": "object",
+          "properties": {
+            "state": { "enum": ["specified", "source_present", "exported", "wired_to_reachable_entrypoint", "integration_fixture_verified", "runtime_verified", "production_observed"] },
+            "entrypoint": { "type": ["string", "null"] },
+            "sourceHash": { "type": ["string", "null"], "minLength": 71 },
+            "receiptId": { "type": ["string", "null"] }
+          },
+          "additionalProperties": false
+        },
+        "pageUtility": {
+          "type": "object",
+          "properties": {
+            "pageJob": { "type": "string", "minLength": 1 },
+            "primaryAudience": { "type": "string", "minLength": 1 },
+            "primaryTask": { "type": "string", "minLength": 1 },
+            "searchIntentFit": { "type": "string", "minLength": 1 },
+            "firstViewportPromise": { "type": "string", "minLength": 1 },
+            "primaryCTA": { "type": "string", "minLength": 1 },
+            "navigationRole": { "type": "string", "minLength": 1 },
+            "readingFlow": { "type": "string", "minLength": 1 },
+            "visualDensity": { "type": "string", "minLength": 1 },
+            "mobileConstraints": { "type": "string", "minLength": 1 },
+            "screenReaderPath": { "type": "string", "minLength": 1 },
+            "uiFrozen": { "type": "boolean" },
+            "userBenefit": { "type": "string", "minLength": 1 },
+            "uxCost": { "type": "string", "minLength": 1 },
+            "scoreOnlyRationale": { "type": "boolean" },
+            "primaryCTAImpact": { "enum": ["unchanged", "strengthened_without_competition", "displaced", "competing", "unknown"] },
+            "mobileImpact": { "enum": ["unchanged", "improved", "regressed", "unknown"] },
+            "screenReaderImpact": { "enum": ["unchanged", "improved", "regressed", "unknown"] }
+          },
+          "additionalProperties": false
+        },
+        "change": {
+          "type": "object",
+          "properties": {
+            "type": { "enum": ["metadata_only", "structural_invisible", "visible_copy", "visible_component", "navigation_or_link_ui"] },
+            "operation": { "enum": ["edit", "merge", "noindex", "delete", "redirect", "disavow", "new_page", "full_rewrite"] },
+            "allowNewPages": { "type": "boolean" },
+            "siteApprovalId": { "type": ["string", "null"] },
+            "uxGuardRequired": { "type": "boolean" },
+            "desktopViewport": { "type": ["string", "null"] },
+            "mobileViewport": { "type": ["string", "null"] },
+            "accessibilityReviewRequired": { "type": "boolean" },
+            "rollbackPrepared": { "type": "boolean" },
+            "applyApproved": { "type": "boolean" },
+            "publishApproved": { "type": "boolean" },
+            "rollbackArtifactRef": { "$ref": "#/$defs/artifactRef" },
+            "visibleDomDiffRef": { "$ref": "#/$defs/artifactRef" },
+            "firstViewportRef": { "$ref": "#/$defs/artifactRef" },
+            "ctaInventoryRef": { "$ref": "#/$defs/artifactRef" },
+            "accessibilityRef": { "$ref": "#/$defs/artifactRef" },
+            "desktopScreenshotRef": { "$ref": "#/$defs/artifactRef" },
+            "mobileScreenshotRef": { "$ref": "#/$defs/artifactRef" },
+            "landmarkCtaDiffRef": { "$ref": "#/$defs/artifactRef" }
+          },
+          "additionalProperties": false
+        },
+        "policyBlock": {
+          "type": "object",
+          "required": ["policyId", "blockType", "evidenceRefs"],
+          "properties": {
+            "policyId": { "type": "string", "minLength": 1 },
+            "blockType": { "type": "string", "minLength": 1 },
+            "evidenceRefs": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/artifactRef" } }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "modeContext": {
+      "type": "object",
+      "properties": {
+        "site": { "type": "string", "minLength": 1 },
+        "locales": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
+        "pageTemplates": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
+        "conversionPaths": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
+        "evidenceWindow": { "$ref": "#/$defs/nullableTimeWindow" },
+        "allowNewPages": { "type": "boolean" },
+        "uiFrozen": { "type": "boolean" },
+        "authorizedChangeScope": { "enum": ["read_only", "propose", "patch_preview"] },
+        "repository": { "type": "string", "minLength": 1 },
+        "entrypoint": { "type": "string", "minLength": 1 },
+        "dependencyConsumerSurface": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
+        "fixtureScope": { "type": "string", "minLength": 1 },
+        "verificationScope": { "type": "string", "minLength": 1 },
+        "fixedRevision": { "type": "string", "minLength": 1 },
+        "claimLocators": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
+        "licenseStatus": { "type": "string", "minLength": 1 },
+        "egressState": { "type": "string", "minLength": 1 },
+        "supportedMechanism": { "type": "string", "minLength": 1 },
+        "forbiddenExtrapolations": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
+        "intendedEvaluator": { "type": ["string", "null"] },
+        "intervention": { "type": "string", "minLength": 1 },
+        "primaryMetric": { "type": "string", "minLength": 1 },
+        "baselineWindow": { "$ref": "#/$defs/timeWindow" },
+        "followupWindow": { "$ref": "#/$defs/timeWindow" },
+        "instrumentation": { "type": "string", "minLength": 1 },
+        "controlOrCounterfactual": { "type": "string", "minLength": 1 },
+        "confounders": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
+        "guardrails": { "type": "array", "items": { "type": "string", "minLength": 1 }, "uniqueItems": true },
+        "siteMutationInScope": { "type": "boolean" },
+        "seoOutcomeInScope": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    },
+    "reportSummary": {
+      "type": "object",
+      "required": ["collection", "projection", "strongestPermittedConclusion", "topRiskOrGap", "nextAction", "approval", "decisionIds"],
+      "properties": {
+        "collection": {
+          "type": "object",
+          "required": ["state", "window", "coverage", "observedCount", "expectedCount", "failedCount"],
+          "properties": {
+            "state": { "enum": ["available", "partial", "unavailable", "mixed"] },
+            "window": { "$ref": "#/$defs/nullableTimeWindow" },
+            "coverage": { "type": "string", "minLength": 1 },
+            "observedCount": { "type": ["integer", "null"], "minimum": 0, "maximum": 9007199254740991 },
+            "expectedCount": { "type": ["integer", "null"], "minimum": 0, "maximum": 9007199254740991 },
+            "failedCount": { "type": ["integer", "null"], "minimum": 0, "maximum": 9007199254740991 }
+          },
+          "additionalProperties": false
+        },
+        "projection": {
+          "type": "object",
+          "required": ["strongestKind", "topRiskKind", "nextActionKind", "nextActionDecisionId"],
+          "properties": {
+            "strongestKind": { "enum": ["release_blocked", "evidence_unknown", "observed_subset", "action_required", "manual_review", "limited_confidence", "bounded_scope"] },
+            "topRiskKind": { "enum": ["release_blocker", "evidence_unknown", "observed_subset", "action_required", "manual_review", "limited_confidence", "bounded_scope"] },
+            "nextActionKind": { "enum": ["resolve_release_block", "collect_evidence", "complete_manual_review", "resolve_required_action", "review_bounded_scope"] },
+            "nextActionDecisionId": { "type": "string", "minLength": 1 }
+          },
+          "additionalProperties": false
+        },
+        "strongestPermittedConclusion": { "type": "string", "minLength": 1 },
+        "topRiskOrGap": { "type": "string", "minLength": 1 },
+        "nextAction": { "type": "string", "minLength": 1 },
+        "approval": {
+          "type": "object",
+          "required": ["apply", "publish"],
+          "properties": {
+            "apply": { "enum": ["not_requested", "not_approved", "requires_separate_approval"] },
+            "publish": { "enum": ["not_requested", "not_approved", "requires_separate_approval"] }
+          },
+          "additionalProperties": false
+        },
+        "decisionIds": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]{0,127}$" }, "uniqueItems": true }
+      },
+      "additionalProperties": false
+    },
+    "timeWindow": {
+      "type": "object",
+      "required": ["from", "to"],
+      "properties": {
+        "from": { "type": "string", "minLength": 1 },
+        "to": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": false
+    },
+    "nullableTimeWindow": {
+      "type": "object",
+      "required": ["from", "to"],
+      "properties": {
+        "from": { "type": ["string", "null"] },
+        "to": { "type": ["string", "null"] }
+      },
+      "additionalProperties": false
+    },
+    "observedValue": {
+      "type": "object",
+      "required": ["state", "value", "unit", "sourceRef", "observedAt"],
+      "properties": {
+        "state": { "enum": ["observed", "observed_subset", "unknown", "not_applicable"] },
+        "value": {},
+        "unit": { "type": ["string", "null"] },
+        "sourceRef": { "type": ["string", "null"] },
+        "observedAt": { "type": ["string", "null"] }
+      },
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "schemaVersion": "1.0",
+  "sourceId": "sej_okf_trust_signals",
+  "url": "https://www.searchenginejournal.com/googles-open-knowledge-format-adds-five-trust-signals/584120/",
+  "revision": "published-2026-07-29-modified-2026-07-29",
+  "accessedAt": "2026-07-30",
+  "observedBodySha256": "19f03fdd42ab967c131dc972d6a36bb5efc79edbbd2a3828e4ea39b1f7b91a7f",
+  "redistribution": "remote_body_not_bundled",
+  "supports": "Discovery of the OKF v0.2 announcement and five reported governance problem families for comparison with the pinned primary specification.",
+  "doesNotSupport": "Google Search ranking, indexing, identity, source truth, AI citation, causality, or redistribution of the article body."
+}

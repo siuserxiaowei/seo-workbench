@@ -1,0 +1,96 @@
+{
+  "schemaVersion": "2.3",
+  "mode": "tool_library",
+  "modeContext": {
+    "repository": "/workspace/seo-library",
+    "entrypoint": "verify-library.mjs",
+    "dependencyConsumerSurface": [
+      "report"
+    ],
+    "fixtureScope": "summary fixture",
+    "verificationScope": "screen-reader ordering",
+    "siteMutationInScope": false,
+    "seoOutcomeInScope": false
+  },
+  "reportSummary": {
+    "collection": {
+      "state": "partial",
+      "window": {
+        "from": null,
+        "to": null
+      },
+      "coverage": "评分 98，声明范围部分覆盖",
+      "observedCount": 1,
+      "expectedCount": 2,
+      "failedCount": 1
+    },
+    "strongestPermittedConclusion": "Required evidence is unknown or unavailable; only the unresolved needs-data or manual-review state is supported.",
+    "topRiskOrGap": "The top evidence gap is unknown or unavailable required evidence.",
+    "nextAction": "Collect and validate the evidence required by decision decision_summary_zh_score. This summary does not authorize apply, publish, deploy, runtime claims, or new pages.",
+    "approval": {
+      "apply": "not_requested",
+      "publish": "not_requested"
+    },
+    "decisionIds": [
+      "decision_summary_zh_score"
+    ],
+    "projection": {
+      "strongestKind": "evidence_unknown",
+      "topRiskKind": "evidence_unknown",
+      "nextActionKind": "collect_evidence",
+      "nextActionDecisionId": "decision_summary_zh_score"
+    }
+  },
+  "decisions": [
+    {
+      "decisionId": "decision_summary_zh_score",
+      "decisionDomain": "operations",
+      "status": "needs_data",
+      "priorities": {
+        "seoImpactPriority": "none",
+        "operationalPriority": "P2",
+        "reviewPriority": "P2",
+        "releaseBlocking": false,
+        "releaseBlockReason": null
+      },
+      "ruleIds": [
+        "rule_summary_order"
+      ],
+      "scope": {
+        "site": "",
+        "environment": "local",
+        "observedAt": null,
+        "affectedCount": null,
+        "totalCount": null
+      },
+      "collection": {
+        "state": "partial",
+        "valueState": "observed_subset",
+        "value": {
+          "fixtures": 1
+        },
+        "observedCount": 1,
+        "expectedCount": 2,
+        "failedCount": 1,
+        "scopeComplete": false
+      },
+      "observationRefs": [],
+      "ruleSupportRefs": [],
+      "implementationProofRefs": [],
+      "technicalVerificationRefs": [],
+      "outcomeMetricRefs": [],
+      "reason": "只有局部 fixture 证据。",
+      "nextAction": "补齐 consumer fixtures。",
+      "confidence": "low",
+      "automationPermission": "read",
+      "technicalVerification": {
+        "state": "not_run",
+        "receipts": []
+      },
+      "outcomeEvaluation": {
+        "state": "not_measured",
+        "causalLanguageAllowed": false
+      }
+    }
+  ]
+}

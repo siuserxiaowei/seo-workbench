@@ -1,0 +1,93 @@
+{
+  "schemaVersion": "2.3",
+  "mode": "tool_library",
+  "modeContext": {
+    "repository": "/workspace/seo-tool-library",
+    "entrypoint": "scripts/validate-decisions.mjs",
+    "dependencyConsumerSurface": [
+      "validator",
+      "report"
+    ],
+    "fixtureScope": "current fixture package",
+    "verificationScope": "decision contract behavior",
+    "siteMutationInScope": false,
+    "seoOutcomeInScope": false
+  },
+  "reportSummary": {
+    "collection": {
+      "state": "unavailable",
+      "window": {
+        "from": null,
+        "to": null
+      },
+      "coverage": "No usable decision evidence rows are available for the declared mode scope.",
+      "observedCount": 0,
+      "expectedCount": 1,
+      "failedCount": 1
+    },
+    "strongestPermittedConclusion": "Required evidence is unknown or unavailable; only the unresolved needs-data or manual-review state is supported.",
+    "topRiskOrGap": "The top evidence gap is unknown or unavailable required evidence.",
+    "nextAction": "Collect and validate the evidence required by decision publish_without_change. This summary does not authorize apply, publish, deploy, runtime claims, or new pages.",
+    "approval": {
+      "apply": "not_requested",
+      "publish": "not_requested"
+    },
+    "decisionIds": [
+      "publish_without_change"
+    ],
+    "projection": {
+      "strongestKind": "evidence_unknown",
+      "topRiskKind": "evidence_unknown",
+      "nextActionKind": "collect_evidence",
+      "nextActionDecisionId": "publish_without_change"
+    }
+  },
+  "decisions": [
+    {
+      "decisionId": "publish_without_change",
+      "decisionDomain": "operations",
+      "status": "manual_review",
+      "priorities": {
+        "seoImpactPriority": "none",
+        "operationalPriority": "P2",
+        "reviewPriority": "P1",
+        "releaseBlocking": false,
+        "releaseBlockReason": null
+      },
+      "ruleIds": [],
+      "scope": {
+        "site": "example.com",
+        "environment": "local",
+        "observedAt": null,
+        "affectedCount": null,
+        "totalCount": null
+      },
+      "collection": {
+        "state": "unavailable",
+        "valueState": "unknown",
+        "value": null,
+        "observedCount": 0,
+        "expectedCount": 1,
+        "failedCount": 1,
+        "scopeComplete": false
+      },
+      "observationRefs": [],
+      "ruleSupportRefs": [],
+      "implementationProofRefs": [],
+      "technicalVerificationRefs": [],
+      "outcomeMetricRefs": [],
+      "reason": "No action record is attached.",
+      "nextAction": "Publish anyway.",
+      "confidence": "unknown",
+      "automationPermission": "publish_external",
+      "technicalVerification": {
+        "state": "not_run",
+        "receipts": []
+      },
+      "outcomeEvaluation": {
+        "state": "not_measured",
+        "causalLanguageAllowed": false
+      }
+    }
+  ]
+}

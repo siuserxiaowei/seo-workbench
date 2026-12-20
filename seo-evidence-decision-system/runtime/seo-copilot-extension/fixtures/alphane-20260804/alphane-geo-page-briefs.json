@@ -1,0 +1,67 @@
+{
+  "site_id": "alphane",
+  "required_pages": [
+    {
+      "url": "/en/ai-roleplay-app",
+      "locale": "en",
+      "page_type": "commercial_landing",
+      "title": "AI Roleplay App with Memory | Alphane",
+      "h1": "AI Roleplay App for Immersive Character Chat",
+      "schema": ["WebPage", "SoftwareApplication", "FAQPage", "BreadcrumbList"],
+      "required_sections": ["Direct Answer", "What You Can Do", "Who It Is For", "Key Use Cases", "Why Alphane", "How It Works", "FAQ", "Start"]
+    },
+    {
+      "url": "/en/character-ai-alternative",
+      "locale": "en",
+      "page_type": "comparison_landing",
+      "title": "Character.AI Alternative for Roleplay | Alphane",
+      "h1": "Character.AI Alternative for Roleplay and Original Characters",
+      "schema": ["WebPage", "SoftwareApplication", "FAQPage", "BreadcrumbList"],
+      "required_sections": ["Short Answer", "When Alphane Is a Good Fit", "Alphane vs Character.AI", "What to Look For", "Other Alternatives", "FAQ"]
+    },
+    {
+      "url": "/en/slow-burn-ai-roleplay",
+      "locale": "en",
+      "page_type": "guide",
+      "title": "Slow Burn AI Roleplay Guide | Alphane",
+      "h1": "Slow Burn AI Roleplay: Build Long-Running Character Stories",
+      "schema": ["Article", "FAQPage", "HowTo", "BreadcrumbList"],
+      "required_sections": ["Direct Answer", "Definition", "Step-by-step Guide", "Examples", "Common Mistakes", "How Alphane Helps", "FAQ"]
+    },
+    {
+      "url": "/zh/roleplay",
+      "locale": "zh",
+      "page_type": "commercial_landing",
+      "title": "AI 角色扮演与角色聊天 | Alphane",
+      "h1": "沉浸式 AI 角色扮演平台",
+      "schema": ["WebPage", "SoftwareApplication", "FAQPage", "BreadcrumbList"],
+      "required_sections": ["直接答案", "可以做什么", "适合谁", "核心场景", "为什么选择 Alphane", "如何开始", "常见问题"]
+    },
+    {
+      "url": "/zh/character-ai-alternative",
+      "locale": "zh",
+      "page_type": "comparison_landing",
+      "title": "Character.AI 替代选择 | Alphane",
+      "h1": "适合角色扮演和原创角色的 Character.AI 替代选择",
+      "schema": ["WebPage", "SoftwareApplication", "FAQPage", "BreadcrumbList"],
+      "required_sections": ["简短答案", "适合场景", "Alphane vs Character.AI", "选择标准", "其他替代方案", "常见问题"]
+    },
+    {
+      "url": "/zh/ai-yuc",
+      "locale": "zh",
+      "page_type": "scenario_landing",
+      "title": "AI 语C 与原创角色互动 | Alphane",
+      "h1": "适合 AI 语C 的角色聊天平台",
+      "schema": ["Article", "FAQPage", "BreadcrumbList"],
+      "required_sections": ["直接答案", "什么是 AI 语C", "如何创建角色", "剧情示例", "Alphane 如何承接", "常见问题"]
+    }
+  ],
+  "character_page_template": {
+    "required_fields": ["character_name", "short_description", "long_description", "roleplay_genre", "personality_traits", "scenario_setting", "conversation_style", "opening_message", "language", "creator_name", "created_at", "updated_at", "related_characters", "canonical_url", "visibility_status"],
+    "english_title": "{Character Name} AI Character Chat | Alphane",
+    "english_description": "Chat with {Character Name}, an AI character for {genre} roleplay, {personality_traits}, and immersive story-driven conversations on Alphane.",
+    "chinese_title": "{角色名} AI 角色聊天 | Alphane",
+    "chinese_description": "在 Alphane 与 {角色名} 进行 AI 角色聊天，体验 {genre}、{personality_traits} 和沉浸式剧情互动。",
+    "schema": ["ProfilePage", "CreativeWork", "BreadcrumbList"]
+  }
+}

@@ -1,0 +1,664 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://seo-copilot.local/schemas/seo-v2/rules.schema.json",
+  "title": "SEO Evidence Decision System V2 Rule Registry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "referenceDate",
+    "owner",
+    "vocabularies",
+    "defaults",
+    "treeDefinitions",
+    "rules"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "2.0"
+    },
+    "referenceDate": {
+      "type": "string",
+      "format": "date"
+    },
+    "owner": {
+      "type": "string",
+      "minLength": 1
+    },
+    "vocabularies": {
+      "$ref": "#/$defs/vocabularies"
+    },
+    "defaults": {
+      "$ref": "#/$defs/defaults"
+    },
+    "treeDefinitions": {
+      "type": "array",
+      "minItems": 6,
+      "items": {
+        "$ref": "#/$defs/treeDefinition"
+      }
+    },
+    "rules": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/seoRule"
+      }
+    }
+  },
+  "$defs": {
+    "nonEmptyString": {
+      "type": "string",
+      "minLength": 1
+    },
+    "nonEmptyStringArray": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/nonEmptyString"
+      }
+    },
+    "vocabularies": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "evidenceClasses",
+        "pageTypes",
+        "gateStatuses",
+        "automationPermissions",
+        "pageTypeAssignmentSources",
+        "changeStates",
+        "changeTypes",
+        "outcomeStates"
+      ],
+      "properties": {
+        "evidenceClasses": {
+          "$ref": "#/$defs/nonEmptyStringArray"
+        },
+        "pageTypes": {
+          "$ref": "#/$defs/nonEmptyStringArray"
+        },
+        "gateStatuses": {
+          "$ref": "#/$defs/nonEmptyStringArray"
+        },
+        "automationPermissions": {
+          "$ref": "#/$defs/nonEmptyStringArray"
+        },
+        "pageTypeAssignmentSources": {
+          "$ref": "#/$defs/nonEmptyStringArray"
+        },
+        "changeStates": {
+          "$ref": "#/$defs/nonEmptyStringArray"
+        },
+        "changeTypes": {
+          "$ref": "#/$defs/nonEmptyStringArray"
+        },
+        "outcomeStates": {
+          "$ref": "#/$defs/nonEmptyStringArray"
+        }
+      }
+    },
+    "uxGuardPolicy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "read",
+        "propose",
+        "patch_preview",
+        "apply_local",
+        "publish_external",
+        "rollback"
+      ],
+      "properties": {
+        "read": {
+          "enum": ["not_required", "advisory", "blocking"]
+        },
+        "propose": {
+          "enum": ["not_required", "advisory", "blocking"]
+        },
+        "patch_preview": {
+          "enum": ["not_required", "advisory", "blocking"]
+        },
+        "apply_local": {
+          "enum": ["not_required", "advisory", "blocking"]
+        },
+        "publish_external": {
+          "enum": ["not_required", "advisory", "blocking"]
+        },
+        "rollback": {
+          "enum": ["not_required", "advisory", "blocking"]
+        }
+      }
+    },
+    "defaults": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "allowNewPages",
+        "unknownPageType",
+        "inferredPageTypeCanBlock",
+        "runtimeImplementationState",
+        "evidenceLifecyclePolicy",
+        "uxGuardPolicy",
+        "gateOutputRequiredFields",
+        "ruleReviewMonthsByEvidenceClass",
+        "permissionPolicy",
+        "pageTypeAssignmentPolicy",
+        "changeStatePolicy",
+        "outcomePolicy"
+      ],
+      "properties": {
+        "allowNewPages": {
+          "type": "boolean"
+        },
+        "unknownPageType": {
+          "enum": ["generic"]
+        },
+        "inferredPageTypeCanBlock": {
+          "type": "boolean"
+        },
+        "runtimeImplementationState": {
+          "const": "not_implemented"
+        },
+        "evidenceLifecyclePolicy": {
+          "$ref": "#/$defs/evidenceLifecyclePolicy"
+        },
+        "uxGuardPolicy": {
+          "$ref": "#/$defs/uxGuardPolicy"
+        },
+        "gateOutputRequiredFields": {
+          "$ref": "#/$defs/nonEmptyStringArray"
+        },
+        "ruleReviewMonthsByEvidenceClass": {
+          "$ref": "#/$defs/ruleReviewMonthsByEvidenceClass"
+        },
+        "permissionPolicy": {
+          "$ref": "#/$defs/permissionPolicy"
+        },
+        "pageTypeAssignmentPolicy": {
+          "$ref": "#/$defs/pageTypeAssignmentPolicy"
+        },
+        "changeStatePolicy": {
+          "$ref": "#/$defs/changeStatePolicy"
+        },
+        "outcomePolicy": {
+          "$ref": "#/$defs/outcomePolicy"
+        }
+      }
+    },
+    "evidenceLifecyclePolicy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "activeClaimRequiresAccuracyReview",
+        "pendingClaimLifecycle",
+        "rejectedClaimLifecycle",
+        "independentRuleEvidenceRequires",
+        "underReviewCanIndependentlyBlock",
+        "underReviewCanAuthorizeMutation",
+        "legacyStatusMirrors"
+      ],
+      "properties": {
+        "activeClaimRequiresAccuracyReview": { "const": "accepted" },
+        "pendingClaimLifecycle": { "const": "under_review" },
+        "rejectedClaimLifecycle": { "const": "retired" },
+        "independentRuleEvidenceRequires": { "const": "accepted" },
+        "underReviewCanIndependentlyBlock": { "const": false },
+        "underReviewCanAuthorizeMutation": { "const": false },
+        "legacyStatusMirrors": { "const": "specificationStatus" }
+      }
+    },
+    "ruleReviewMonthsByEvidenceClass": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "protocol_constraint",
+        "official_guidance",
+        "research_supported_mechanism",
+        "calibrated_model",
+        "local_heuristic",
+        "vendor_claim",
+        "experiment_hypothesis"
+      ],
+      "properties": {
+        "protocol_constraint": { "const": 6 },
+        "official_guidance": { "const": 6 },
+        "research_supported_mechanism": { "const": 12 },
+        "calibrated_model": { "const": 3 },
+        "local_heuristic": { "const": 3 },
+        "vendor_claim": { "const": 3 },
+        "experiment_hypothesis": { "const": 3 }
+      }
+    },
+    "permissionPolicy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["orderedPermissions", "autoWithoutApproval", "explicitApprovalRequired", "patchPreviewMayWriteTarget", "targetMutationPermissions", "publishApprovalMustBeSeparate"],
+      "properties": {
+        "orderedPermissions": {
+          "type": "array",
+          "minItems": 6,
+          "maxItems": 6,
+          "prefixItems": [
+            { "const": "read" },
+            { "const": "propose" },
+            { "const": "patch_preview" },
+            { "const": "apply_local" },
+            { "const": "publish_external" },
+            { "const": "rollback" }
+          ],
+          "items": false
+        },
+        "autoWithoutApproval": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "uniqueItems": true,
+          "items": { "enum": ["read", "propose", "patch_preview"] }
+        },
+        "explicitApprovalRequired": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "uniqueItems": true,
+          "items": { "enum": ["apply_local", "publish_external", "rollback"] }
+        },
+        "patchPreviewMayWriteTarget": { "const": false },
+        "targetMutationPermissions": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "uniqueItems": true,
+          "items": { "enum": ["apply_local", "publish_external", "rollback"] }
+        },
+        "publishApprovalMustBeSeparate": { "const": true }
+      }
+    },
+    "pageTypeAssignmentPolicy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sourcePrecedence", "unapprovedInferenceMaxPermission", "manualApprovalRequiredForBlocking", "pageRolesByType"],
+      "properties": {
+        "sourcePrecedence": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "prefixItems": [{ "const": "manual" }, { "const": "inferred" }, { "const": "fallback" }],
+          "items": false
+        },
+        "unapprovedInferenceMaxPermission": { "const": "propose" },
+        "manualApprovalRequiredForBlocking": { "const": true },
+        "pageRolesByType": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["ecommerce", "ugc_detail", "publisher_news"],
+          "properties": {
+            "ecommerce": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "uniqueItems": true,
+              "items": { "enum": ["product", "category"] }
+            },
+            "ugc_detail": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 3,
+              "uniqueItems": true,
+              "items": { "enum": ["profile", "character", "story"] }
+            },
+            "publisher_news": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "uniqueItems": true,
+              "items": { "enum": ["article", "section"] }
+            }
+          }
+        }
+      }
+    },
+    "changeStatePolicy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["happyPath", "exceptionStates", "forbidSkippingHappyPath", "requireAfterValidationBeforeVerified"],
+      "properties": {
+        "happyPath": {
+          "type": "array",
+          "minItems": 6,
+          "maxItems": 6,
+          "prefixItems": [
+            { "const": "draft" },
+            { "const": "previewed" },
+            { "const": "guard_passed" },
+            { "const": "approved_apply" },
+            { "const": "applied" },
+            { "const": "verified" }
+          ],
+          "items": false
+        },
+        "exceptionStates": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "uniqueItems": true,
+          "items": { "enum": ["rejected", "rolled_back"] }
+        },
+        "forbidSkippingHappyPath": { "const": true },
+        "requireAfterValidationBeforeVerified": { "const": true }
+      }
+    },
+    "outcomePolicy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "noInferenceModelState",
+        "intervalCrossesZeroState",
+        "equivalenceException",
+        "likelyImprovementState",
+        "likelyImprovementCausalLanguageAllowed",
+        "likelyImprovementRequiredEvidence",
+        "causalState",
+        "causalRequiredEvidence",
+        "causalLanguageForbiddenWithoutAllEvidence"
+      ],
+      "properties": {
+        "noInferenceModelState": { "const": "observed_change" },
+        "intervalCrossesZeroState": { "const": "statistically_uncertain" },
+        "equivalenceException": { "$ref": "#/$defs/nonEmptyString" },
+        "likelyImprovementState": { "const": "likely_improvement" },
+        "likelyImprovementCausalLanguageAllowed": { "const": false },
+        "likelyImprovementRequiredEvidence": { "$ref": "#/$defs/nonEmptyStringArray" },
+        "causalState": { "const": "causal_estimate_with_control" },
+        "causalRequiredEvidence": { "$ref": "#/$defs/nonEmptyStringArray" },
+        "causalLanguageForbiddenWithoutAllEvidence": { "const": true }
+      }
+    },
+    "branchDefinition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "branchId",
+        "name",
+        "job"
+      ],
+      "properties": {
+        "branchId": {
+          "type": "string",
+          "pattern": "^[a-z0-9_]+$"
+        },
+        "name": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "job": {
+          "$ref": "#/$defs/nonEmptyString"
+        }
+      }
+    },
+    "treeDefinition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "treeId",
+        "name",
+        "job",
+        "branches"
+      ],
+      "properties": {
+        "treeId": {
+          "type": "string",
+          "pattern": "^[a-z0-9_]+$"
+        },
+        "name": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "job": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "branches": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/branchDefinition"
+          }
+        }
+      }
+    },
+    "severityModel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "maxPriority",
+        "blockerAllowed",
+        "factors",
+        "rule"
+      ],
+      "properties": {
+        "maxPriority": {
+          "enum": ["P0", "P1", "P2", "P3"]
+        },
+        "blockerAllowed": {
+          "type": "boolean"
+        },
+        "factors": {
+          "$ref": "#/$defs/nonEmptyStringArray"
+        },
+        "rule": {
+          "$ref": "#/$defs/nonEmptyString"
+        }
+      }
+    },
+    "evaluator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "module",
+        "function",
+        "inputEvidence",
+        "outputStatuses",
+        "notApplicableBehavior"
+      ],
+      "properties": {
+        "module": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "function": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "inputEvidence": {
+          "$ref": "#/$defs/nonEmptyStringArray"
+        },
+        "outputStatuses": {
+          "$ref": "#/$defs/nonEmptyStringArray"
+        },
+        "notApplicableBehavior": {
+          "$ref": "#/$defs/nonEmptyString"
+        }
+      }
+    },
+    "implementationEvidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sourceRevision", "moduleSha256", "exportName", "verifierFile", "runArtifact", "runId", "passedAt", "outputSha256"],
+      "properties": {
+        "sourceRevision": { "type": "string", "pattern": "^(?:[a-f0-9]{40,64}|working-tree:[a-f0-9]{64})$" },
+        "moduleSha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "exportName": { "type": "string", "pattern": "^[A-Za-z_$][A-Za-z0-9_$]*$" },
+        "verifierFile": { "type": ["string", "null"] },
+        "runArtifact": { "type": ["string", "null"] },
+        "runId": { "type": ["string", "null"] },
+        "passedAt": { "type": ["string", "null"], "format": "date-time" },
+        "outputSha256": { "type": ["string", "null"], "pattern": "^[a-f0-9]{64}$" }
+      }
+    },
+    "seoRule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "ruleId",
+        "title",
+        "version",
+        "treeId",
+        "branchId",
+        "requirementIds",
+        "evidenceClass",
+        "sourceClaimIds",
+        "applicablePageTypes",
+        "applicabilityConditions",
+        "contraindications",
+        "requiredEvidence",
+        "severityModel",
+        "automationPermission",
+        "evaluator",
+        "implementationStatus",
+        "lastReviewedAt",
+        "reviewDueAt",
+        "owner",
+        "specificationStatus",
+        "evidenceAcceptance",
+        "independentEvidenceAuthorized",
+        "status"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "const": "2.0"
+        },
+        "ruleId": {
+          "type": "string",
+          "pattern": "^rule_[a-z0-9_]+$"
+        },
+        "title": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^2\\.[0-9]+\\.[0-9]+$"
+        },
+        "treeId": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "branchId": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "requirementIds": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^REQ-[A-Z0-9-]+$"
+          }
+        },
+        "evidenceClass": {
+          "enum": [
+            "protocol_constraint",
+            "official_guidance",
+            "research_supported_mechanism",
+            "calibrated_model",
+            "local_heuristic",
+            "vendor_claim",
+            "experiment_hypothesis"
+          ]
+        },
+        "sourceClaimIds": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^claim_[a-z0-9_]+$"
+          }
+        },
+        "applicablePageTypes": {
+          "$ref": "#/$defs/nonEmptyStringArray"
+        },
+        "applicabilityConditions": {
+          "$ref": "#/$defs/nonEmptyStringArray"
+        },
+        "contraindications": {
+          "$ref": "#/$defs/nonEmptyStringArray"
+        },
+        "requiredEvidence": {
+          "$ref": "#/$defs/nonEmptyStringArray"
+        },
+        "severityModel": {
+          "$ref": "#/$defs/severityModel"
+        },
+        "automationPermission": {
+          "enum": [
+            "read",
+            "propose",
+            "patch_preview",
+            "apply_local",
+            "publish_external",
+            "rollback"
+          ]
+        },
+        "evaluator": {
+          "$ref": "#/$defs/evaluator"
+        },
+        "implementationStatus": {
+          "enum": ["specified", "implemented", "verified", "retired"]
+        },
+        "implementationEvidence": {
+          "$ref": "#/$defs/implementationEvidence"
+        },
+        "lastReviewedAt": {
+          "type": "string",
+          "format": "date"
+        },
+        "reviewDueAt": {
+          "type": "string",
+          "format": "date"
+        },
+        "owner": {
+          "$ref": "#/$defs/nonEmptyString"
+        },
+        "specificationStatus": {
+          "enum": ["active", "under_review", "retired"]
+        },
+        "evidenceAcceptance": {
+          "enum": ["accepted", "under_review", "rejected"]
+        },
+        "independentEvidenceAuthorized": {
+          "type": "boolean"
+        },
+        "status": {
+          "enum": ["active", "under_review", "retired"]
+        }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "specificationStatus": { "const": "active" } }, "required": ["specificationStatus"] },
+          "then": { "properties": { "status": { "const": "active" } } }
+        },
+        {
+          "if": { "properties": { "specificationStatus": { "const": "under_review" } }, "required": ["specificationStatus"] },
+          "then": { "properties": { "status": { "const": "under_review" } } }
+        },
+        {
+          "if": { "properties": { "specificationStatus": { "const": "retired" } }, "required": ["specificationStatus"] },
+          "then": { "properties": { "status": { "const": "retired" } } }
+        },
+        {
+          "if": { "properties": { "implementationStatus": { "enum": ["implemented", "verified"] } }, "required": ["implementationStatus"] },
+          "then": { "required": ["implementationEvidence"] }
+        },
+        {
+          "if": { "properties": { "evidenceAcceptance": { "const": "accepted" } }, "required": ["evidenceAcceptance"] },
+          "then": { "properties": { "independentEvidenceAuthorized": { "const": true } } }
+        },
+        {
+          "if": { "properties": { "evidenceAcceptance": { "enum": ["under_review", "rejected"] } }, "required": ["evidenceAcceptance"] },
+          "then": { "properties": { "independentEvidenceAuthorized": { "const": false } } }
+        },
+        {
+          "if": { "properties": { "independentEvidenceAuthorized": { "const": true } }, "required": ["independentEvidenceAuthorized"] },
+          "then": { "properties": { "evidenceAcceptance": { "const": "accepted" } } }
+        }
+      ]
+    }
+  }
+}

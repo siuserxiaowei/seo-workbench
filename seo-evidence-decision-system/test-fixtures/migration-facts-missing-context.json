@@ -1,0 +1,36 @@
+{
+  "mode": "target_site",
+  "modeContext": {
+    "site": "example.com",
+    "allowNewPages": false
+  },
+  "reportSummary": {
+    "collection": {
+      "state": "unavailable",
+      "window": {
+        "from": null,
+        "to": null
+      },
+      "coverage": "No usable decision evidence rows are available for the declared mode scope.",
+      "observedCount": 0,
+      "expectedCount": 1,
+      "failedCount": 1
+    },
+    "strongestPermittedConclusion": "Required evidence is unknown or unavailable; this record supports no healthy, clean, complete, runtime, or outcome conclusion.",
+    "topRiskOrGap": "The top evidence gap is unknown or unavailable required evidence.",
+    "nextAction": "Collect and validate the evidence required by decision decision_sitemap_unavailable. This summary does not authorize apply, publish, deploy, runtime claims, or new pages.",
+    "approval": {
+      "apply": "not_requested",
+      "publish": "not_requested"
+    },
+    "decisionIds": [
+      "decision_sitemap_unavailable"
+    ],
+    "projection": {
+      "strongestKind": "evidence_unknown",
+      "topRiskKind": "evidence_unknown",
+      "nextActionKind": "collect_evidence",
+      "nextActionDecisionId": "decision_sitemap_unavailable"
+    }
+  }
+}

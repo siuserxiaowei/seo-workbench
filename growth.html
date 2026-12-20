@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>获客与交付手册 · SEO 工作台</title>
+<style>
+:root{--ink:#122f30;--muted:#4f6764;--paper:#f5f6f4;--deep:#125c51;--line:#d8e1dc;--orange:#be541d}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.72 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}header{background:var(--ink);color:#fff}header>div,main{width:min(93%,1000px);margin:auto}header>div,.actions,nav{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}header>div{min-height:59px;font-size:14px}header a{color:white;text-decoration:none;padding:10px 0}header span{color:#d4e3de;font-size:13px}a{color:var(--deep);text-underline-offset:4px;text-decoration-thickness:1px}a:hover{color:var(--orange)}header a:hover{color:white;text-decoration:underline}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #d56b2d;outline-offset:3px}main{padding:32px 0 42px}h1,h2,h3,p{margin:0}h1{font-size:clamp(27px,3.3vw,37px);line-height:1.22;letter-spacing:-.025em}h2{font-size:22px;line-height:1.4;margin:32px 0 13px}h2 span{font-size:14px;color:var(--orange);margin-right:12px;font-variant-numeric:tabular-nums}h3{font-size:16px;line-height:1.55}main>p{color:var(--muted);margin:10px 0}nav{justify-content:flex-start;gap:6px 22px;font-size:14px;margin:16px 0}aside{border-left:3px solid var(--orange);background:#fff1e7;color:#733516;padding:13px 17px}article,.sheet,.resources{background:white;border:1px solid var(--line);border-radius:14px;padding:18px 21px}.grid,.fields{display:grid;gap:13px}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}article{display:flex;flex-direction:column;gap:9px}article a{font-size:13px}article div{margin-top:auto}article p,.resources p{color:#384f4d;font-size:14px}.small,footer{font-size:13px;color:var(--muted)}.plan{padding:0;list-style:none;margin:0}.plan li{padding:12px 0;display:grid;grid-template-columns:154px 1fr;gap:12px;border-top:1px solid var(--line)}.plan strong{color:var(--deep)}.plan li:last-child{border-bottom:1px solid var(--line)}.sheet{padding:20px 22px}.fields{grid-template-columns:1fr 1fr;margin:17px 0}.fields label{min-width:0;font-weight:600;font-size:14px}.fields input,select,textarea{display:block;box-sizing:border-box;margin-top:5px;width:100%;min-width:0;padding:10px 12px;border:1px solid #a7bbb6;border-radius:8px;min-height:43px;color:var(--ink);background:white;font-family:inherit;font-weight:400;font-size:14px;line-height:1.6}::placeholder{color:#657573}textarea{resize:vertical}button{background:var(--ink);color:white;border:1px solid var(--ink);font:inherit;font-weight:550;padding:9px 16px;cursor:pointer;border-radius:8px}button:hover{background:#225651}.actions{justify-content:flex-start;gap:12px}.actions span{font-size:13px;color:var(--deep)}.resources>div{display:grid;grid-template-columns:minmax(175px,26%) 1fr;align-items:baseline;gap:14px;padding:11px 0;border-top:1px solid var(--line)}.resources>div:first-child{border-top:0;padding-top:0}.resources>div:last-child{padding-bottom:0}.resources>div>a{font-weight:600}footer{margin-top:26px;border-top:1px solid var(--line);padding-top:16px;overflow-wrap:anywhere}footer a{display:inline-block;margin-right:12px}section{scroll-margin-top:16px}
+@media(max-width:800px){.grid{grid-template-columns:1fr}article{gap:5px}.plan li{grid-template-columns:127px 1fr}.resources>div{grid-template-columns:180px 1fr}}
+@media(max-width:580px){header span{font-size:12px}header>div{min-height:50px}main{padding-top:22px}h2{font-size:20px;margin-top:25px}.fields,.resources>div,.plan li{grid-template-columns:1fr}.resources>div,.plan li{gap:4px}.sheet,article,.resources{padding:15px}nav{gap:7px 15px}.fields input,select,textarea{font-size:16px}.actions button{width:100%}}
+@media print{header,nav,.actions{display:none}body{background:#fff}main{width:100%;padding:0}article,.sheet,.resources{break-inside:avoid}section{break-before:auto}}
+</style></head>
+<body>
+<header><div><a href="index.html">← 返回 SEO 工作台</a><span>获客与交付　/　v2.6</span></div></header>
+<main>
+<h1>一次优化，怎样向客户交付？</h1>
+<p>先让客户说清楚什么算有效询盘，再选一组已有页面做小范围验证。把能按期交付的工作与需要时间观察的生意结果分开记录。</p>
+<nav aria-label="本页目录"><a href="#scope">修订承诺</a><a href="#plan">复核节奏</a><a href="#record">填写验收单</a><a href="#sources">资料索引</a></nav>
+<aside><strong>可用于提案</strong>　我们会交付页面诊断、双方确认的修改清单和上线复测记录。复盘时一起核对搜索点击与有效询盘，并说明数据缺口。无法保证首页名次、AI 引用、询盘数量或见效日期。</aside>
+<section id="scope"><h2><span>01</span>把旧方案改成可核验的约定</h2>
+<div class="grid">
+<article><h3>从按名次报价到分阶段验收</h3><p>沿用小范围试单。先约定目标地区、页面、交付日期和复测方法，报价分别列出诊断、实施、复盘。单次排名截图不能证明获客效果。</p>
+</article>
+<article><h3>从链接数量到真实引荐</h3><p>外链清单增加来源、受众匹配、付费关系和引荐结果。付费链接用 sponsored 或 nofollow 标识。第三方权重分和数量仅作参考。</p>
+</article>
+<article><h3>从收到表单到销售确认</h3><p>约定有效询盘条件，例如目标市场的真实采购需求。站长核对表单，销售去重并标记合格或排除原因。邮件、广告与自然搜索分别统计。</p>
+</article>
+</div><p class="small" style="margin-top:9px">以上是本次修订建议。历史报价、案例和转化主张未经独立验证，三份原始文档仅在本地归档。</p></section>
+<section id="plan"><h2><span>02</span>从用户问题到复盘决定</h2>
+<ol class="plan">
+<li><strong>提案前 · 选题</strong><div>从销售记录、公开反馈或<a href="toolify.html">历史产品样本</a>找一个反复出现的问题。用近期的真实查询或访谈确认需求，列出已有页面能补充的独有证据。需求不明时暂缓建页。</div></li>
+<li><strong>第 0 天 · 留基线</strong><div>锁定国家、设备、渠道、目标页和一组未改动的相似页面。保留上线前完整 28 天的 Search Console 点击、分析工具记录的自然搜索会话、销售确认的去重询盘。先用测试表单跑通归因，剔除测试记录。</div></li>
+<li><strong>上线后 · 验交付</strong><div>获批后只改约定范围。留存前后截图、版本和回滚办法，复测移动端按钮、表单入库和渠道标记。若误阻止收录、表单失效或来源丢失，停止扩量，按已授权方案修复或回滚。</div></li>
+<li><strong>第 7 天 · 看异常</strong><div>检查抓取、索引、表单漏记与异常峰值。分开记录搜索总量和其中的 AI 表现，避免重复相加。后台没有展示报告时标记未知。此时不判定增长。</div></li>
+<li><strong>第 28 天起 · 复盘</strong><div>等数据完整后，比较前后相同长度、同星期构成的窗口及对照组。标注算法更新、节假日、投放与价格变动。达成约定目标且转化未受损，再提议扩大。样本不足延长观察，数据口径不一致先补证。</div></li>
+</ol>
+<p class="small" style="margin-top:10px">天数为项目排期示例。若窗口跨越核心更新，至少等更新完成一周，再将其后完整一周与更新开始前一周比较，另行记录。<a href="https://developers.google.com/search/docs/appearance/core-updates">Google 核心更新复核建议</a></p>
+</section>
+<section id="record"><h2><span>03</span>客户验收单</h2>
+<div class="sheet"><p>验收看改动是否按约交付。获客看双方认可的业务指标。一个例子是每千次自然搜索会话带来的有效询盘数，计算时用同口径的去重有效询盘数除以会话数，再乘 1,000。分母为零或渠道不明时不计算。</p>
+<div class="fields" id="fields">
+<label>项目与负责人<input autocomplete="off" maxlength="180" placeholder="项目代号、站长、销售复核人"></label>
+<label>试点与对照范围<input autocomplete="off" maxlength="320" placeholder="地区、设备、目标 URL、未改动的页面组"></label>
+<label>有效询盘定义与目标<textarea rows="2" maxlength="620" placeholder="写明来源、去重条件、排除项、目标及停止条件"></textarea></label>
+<label>基线与观察窗口<textarea rows="2" maxlength="620" placeholder="前后起止日期、时区、渠道、数据源、缺失项"></textarea></label>
+<label>实施与验收证据<textarea rows="2" maxlength="850" placeholder="审批人、变更时间与版本、前后证据、复测、回滚"></textarea></label>
+<label>获客结果与干扰因素<textarea rows="2" maxlength="850" placeholder="试点和对照的会话、有效询盘、差异、同期其他变化"></textarea></label>
+<label>交付验收<select><option>待核验</option><option>按约完成</option><option>需返工</option><option>暂停实施</option></select></label>
+<label>业务判断<select><option>待补证</option><option>继续观察</option><option>可提议扩大试点</option><option>暂停扩大并排查</option></select></label>
+<label>双方确认与日期<input autocomplete="off" maxlength="260" placeholder="双方角色、确认日期或待确认事项"></label>
+<label>下一步与复核日期<input autocomplete="off" maxlength="260" placeholder="谁负责、补什么、何时再看"></label>
+</div>
+<div class="actions"><button type="button" id="save">下载验收单 .txt</button><span id="status" role="status" aria-live="polite">可下载空白模板。内容只在本页处理，刷新前请下载。请勿填入客户个人信息或密钥。</span></div>
+</div></section>
+<section id="sources"><h2><span>04</span>公开参考资料</h2>
+<div class="resources">
+<div><strong>复盘时多找一个解释</strong><p>同时核对竞争者改版、需求变化和平台调整，再判断下一步要补哪些证据。</p></div>
+<div><a href="https://www.bilibili.com/video/BV1LfmcBUEKv/">Google SEO 基础实操课程</a><p>沿着抓取、索引、排名逐步排查，遇到旧功能时再对照<a href="https://developers.google.com/search/updates">官方变更记录</a>。</p></div>
+<div><a href="https://github.com/0xenzyme/awesome-seo-articles">4,272 篇文章索引</a><p>0xenzyme 整理的 2026 年 10 月 12 日快照。优先查 Google 原文，再把 Ahrefs、Semrush 的案例写成待验证的假设。</p></div>
+<div><a href="https://geolyze.org/">Geolyze 的 GEO 指南</a><p>AI 搜索资料站。区分品牌提及、链接展示、点击与询盘。核对 <a href="https://support.google.com/webmasters/answer/16984139?hl=en">Google AI 表现报告</a>，不要将 AI 流量重复计入 Web 总量。</p></div>
+<div><a href="https://github.com/weiyangzen/ecc-codex/blob/main/docs/zh-CN/skills/seo/SKILL.md">ECC 中文 SEO Skill</a><p>Affaan Mustafa 与贡献者开发，weiyangzen <a href="https://github.com/weiyangzen/ecc-codex/blob/main/README.md#credit">移植到 Codex</a>。用于补查技术项，再对照<a href="seo-evidence-decision-system/references/alphane-policy.md">站点约束</a>确认哪些页面可以改。</p></div>
+</div>
+</section>
+<footer>本手册可离线阅读。课程、仓库与官网链接需联网。<br>
+<a href="guide.html">操作教程</a><a href="https://developers.google.com/search/docs/fundamentals/third-party-seo">第三方工具的边界</a><a href="https://developers.google.com/search/docs/crawling-indexing/links-crawlable">链接规范</a><a href="https://developers.google.com/search/docs/fundamentals/ai-optimization-guide">Google AI 搜索指南</a></footer>
+</main>
+<script>
+document.getElementById('save').addEventListener('click',()=>{
+ const fields=[...document.querySelectorAll('#fields label')];
+ const text=fields.map((label,i)=>{
+  const value=label.querySelector('input,textarea,select').value.trim();
+  return (i+1)+'. '+label.firstChild.textContent.trim()+'\r\n'+(value||'（待填写）');
+ });
+ const data='\uFEFFSEO 项目验收单 · v2.6\r\n交付完成与获客改善分开记录。需由双方核实确认。\r\n\r\n'+text.join('\r\n\r\n')+'\r\n';
+ const url=URL.createObjectURL(new Blob([data],{type:'text/plain;charset=utf-8'}));
+ const a=document.createElement('a');a.href=url;a.download='SEO客户验收单-'+Date.now()+'.txt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+ document.getElementById('status').textContent='已请求下载，请在浏览器下载记录中核对。未向外部发送资料。';
+});
+</script>
+</body></html>
