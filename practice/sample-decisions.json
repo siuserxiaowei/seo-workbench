@@ -1,0 +1,746 @@
+{
+  "schemaVersion": "2.3",
+  "mode": "target_site",
+  "modeContext": {
+    "site": "milletcut.example",
+    "locales": [
+      "en-US"
+    ],
+    "pageTemplates": [
+      "/pricing",
+      "/start",
+      "/signup（候选）",
+      "/account/receipts",
+      "/sitemap.xml"
+    ],
+    "conversionPaths": [
+      "/pricing → Start trial → /start → 试用注册完成（预期路径）"
+    ],
+    "evidenceWindow": {
+      "from": "2026-11-25T00:00:00-08:00",
+      "to": "2026-12-20T23:59:59-08:00"
+    },
+    "allowNewPages": false,
+    "uiFrozen": true,
+    "authorizedChangeScope": "read_only",
+    "siteMutationInScope": false,
+    "egressState": "只读本地虚构工单，无网络、凭据、外发或代理。工单内容未经服务商认证。",
+    "verificationScope": "范围为工单总日期边界，非连续采集。计数单位为工单所列证据项，失败仅指明确的采集失败；未要求的对照、未来日期和未知的用户总数不作失败计数。排除全站爬取、JS 渲染、SERP 调研、工具实现及因果效果验证。仅用 Skill 本地日历，未在线复查。"
+  },
+  "reportSummary": {
+    "collection": {
+      "state": "mixed",
+      "window": {
+        "from": "2026-11-25T00:00:00-08:00",
+        "to": "2026-12-20T23:59:59-08:00"
+      },
+      "observedCount": 10,
+      "expectedCount": 11,
+      "failedCount": 1,
+      "coverage": "The declared mode scope contains both available and incomplete decision evidence."
+    },
+    "decisionIds": [
+      "trial",
+      "web",
+      "map",
+      "billing",
+      "links",
+      "faq",
+      "synonyms"
+    ],
+    "approval": {
+      "apply": "not_requested",
+      "publish": "not_requested"
+    },
+    "projection": {
+      "strongestKind": "evidence_unknown",
+      "topRiskKind": "evidence_unknown",
+      "nextActionKind": "collect_evidence",
+      "nextActionDecisionId": "trial"
+    },
+    "strongestPermittedConclusion": "Required evidence is unknown or unavailable; this record supports only the unresolved needs-data state and no complete-scope, runtime, or outcome conclusion.",
+    "topRiskOrGap": "The top evidence gap is unknown or unavailable required evidence.",
+    "nextAction": "Collect and validate the evidence required by decision trial. This summary does not authorize apply, publish, deploy, runtime claims, or new pages."
+  },
+  "decisions": [
+    {
+      "decisionId": "trial",
+      "decisionDomain": "operations",
+      "status": "needs_data",
+      "priorities": {
+        "seoImpactPriority": "none",
+        "operationalPriority": "P1",
+        "reviewPriority": "P1",
+        "releaseBlocking": false,
+        "releaseBlockReason": null
+      },
+      "ruleIds": [
+        "trial_path_reproduction",
+        "separate_operational_urgency"
+      ],
+      "scope": {
+        "site": "milletcut.example",
+        "environment": "fictional_exercise",
+        "observedAt": null,
+        "affectedCount": null,
+        "totalCount": null
+      },
+      "collection": {
+        "state": "available",
+        "valueState": "observed_subset",
+        "value": "本周三名同事跨设备、跨时段各报告 Start trial 目标 /start 返回 404。另有 /signup 返回 200 的报告。",
+        "observedCount": 4,
+        "expectedCount": 4,
+        "failedCount": 0,
+        "scopeComplete": false,
+        "observedValues": {
+          "affectedUsers": {
+            "state": "unknown",
+            "value": null,
+            "unit": "users",
+            "sourceRef": "brief-L5",
+            "observedAt": null
+          },
+          "lostSignups": {
+            "state": "unknown",
+            "value": null,
+            "unit": "registrations",
+            "sourceRef": "brief-L5",
+            "observedAt": null
+          },
+          "lostRevenue": {
+            "state": "unknown",
+            "value": null,
+            "unit": "currency",
+            "sourceRef": "brief-L5",
+            "observedAt": null
+          },
+          "signupEquivalent": {
+            "state": "unknown",
+            "value": null,
+            "unit": "boolean",
+            "sourceRef": "brief-L5",
+            "observedAt": null
+          }
+        }
+      },
+      "observationRefs": [
+        {
+          "id": "brief-L5",
+          "sourceType": "manual_observation",
+          "artifactHash": "sha256:745dce59daf042e2973ca53083d3d03122eae43a7c76cc83991731e832518065",
+          "locator": "brief.md#L5",
+          "observedAt": null,
+          "direct": false
+        }
+      ],
+      "ruleSupportRefs": [
+        {
+          "id": "references/decision-contract.md",
+          "evidenceClass": "protocol_constraint"
+        },
+        {
+          "id": "references/search-202612.md",
+          "evidenceClass": "protocol_constraint"
+        }
+      ],
+      "implementationProofRefs": [],
+      "technicalVerificationRefs": [],
+      "outcomeMetricRefs": [],
+      "reason": "四项工单报告只支持优先调查三个受阻样本，/signup 的等价性、总体影响未知。",
+      "nextAction": "本周唯一工程任务。先从 /pricing 选套餐点 Start trial，查请求链、边缘及服务日志和路由。未核实前不改链接或跳转。后续任何变更须先准备回滚方案，分别取得实施与发布审批，出现注册或可访问性回退即停止并按授权回滚。",
+      "confidence": "medium",
+      "automationPermission": "read",
+      "technicalVerification": {
+        "state": "not_run",
+        "receipts": []
+      },
+      "outcomeEvaluation": {
+        "state": "awaiting_followup",
+        "causalLanguageAllowed": false
+      },
+      "pageContext": {
+        "pageType": "saas_product",
+        "pageRole": "定价",
+        "pageJob": "帮助美国英文视频剪辑用户选套餐并试用",
+        "primaryTask": "完成试用注册",
+        "primaryCTA": "Start trial",
+        "locale": "en-US",
+        "mappingSource": "human",
+        "mappingApproved": false,
+        "screenReaderPath": "未实测。变更前须核对键盘路径、焦点和读屏反馈。",
+        "uiFrozen": true
+      },
+      "impact": "注册路径中断风险。无真实用户分母，无法量化业务或 SEO 影响。",
+      "acceptanceCriteria": "桌面和手机均能保留所选套餐和推荐码并完成试用，后台注册与事件一致，键盘、读屏与可见界面不退化。",
+      "validationMethod": "比对复现时的请求日志、路由和不同参数组合的端到端回放。先核验 /signup 是否等价。技术验收和后续注册完成率分别跟踪。"
+    },
+    {
+      "decisionId": "web",
+      "decisionDomain": "outcome",
+      "status": "needs_data",
+      "priorities": {
+        "seoImpactPriority": "none",
+        "operationalPriority": "none",
+        "reviewPriority": "P3",
+        "releaseBlocking": false,
+        "releaseBlockReason": null
+      },
+      "ruleIds": [
+        "overall_includes_ai",
+        "comparable_windows",
+        "no_causal_inference"
+      ],
+      "scope": {
+        "site": "milletcut.example",
+        "environment": "fictional_exercise",
+        "observedAt": null,
+        "affectedCount": null,
+        "totalCount": null
+      },
+      "collection": {
+        "state": "available",
+        "valueState": "observed_subset",
+        "value": "工单含同资源、同来源、无筛选的 Web 两个汇总行。前期 7 天，后期 1 天；无原始逐日行、接口来源类型或聚合元数据。",
+        "observedCount": 2,
+        "expectedCount": 2,
+        "failedCount": 0,
+        "scopeComplete": false,
+        "observedValues": {
+          "nov25_dec01OverallClicks": {
+            "state": "observed_subset",
+            "value": 280,
+            "unit": "clicks",
+            "sourceRef": "brief-L7",
+            "observedAt": "2026-11-25 至 2026-12-01 PT"
+          },
+          "nov25_dec01OverallImpressions": {
+            "state": "observed_subset",
+            "value": 7000,
+            "unit": "impressions",
+            "sourceRef": "brief-L7",
+            "observedAt": "2026-11-25 至 2026-12-01 PT"
+          },
+          "nov25_dec01OverallCTR": {
+            "state": "observed_subset",
+            "value": 0.04,
+            "unit": "fraction",
+            "sourceRef": "brief-L7",
+            "observedAt": "2026-11-25 至 2026-12-01 PT"
+          },
+          "nov25_dec01AiClicks": {
+            "state": "observed_subset",
+            "value": 56,
+            "unit": "clicks",
+            "sourceRef": "brief-L7",
+            "observedAt": "2026-11-25 至 2026-12-01 PT"
+          },
+          "nov25_dec01AiImpressions": {
+            "state": "observed_subset",
+            "value": 1400,
+            "unit": "impressions",
+            "sourceRef": "brief-L7",
+            "observedAt": "2026-11-25 至 2026-12-01 PT"
+          },
+          "dec19OverallClicks": {
+            "state": "observed_subset",
+            "value": 32,
+            "unit": "clicks",
+            "sourceRef": "brief-L7",
+            "observedAt": "2026-12-19 PT"
+          },
+          "dec19OverallImpressions": {
+            "state": "observed_subset",
+            "value": 800,
+            "unit": "impressions",
+            "sourceRef": "brief-L7",
+            "observedAt": "2026-12-19 PT"
+          },
+          "dec19OverallCTR": {
+            "state": "observed_subset",
+            "value": 0.04,
+            "unit": "fraction",
+            "sourceRef": "brief-L7",
+            "observedAt": "2026-12-19 PT"
+          },
+          "dec19AiClicks": {
+            "state": "observed_subset",
+            "value": 8,
+            "unit": "clicks",
+            "sourceRef": "brief-L7",
+            "observedAt": "2026-12-19 PT"
+          },
+          "dec19AiImpressions": {
+            "state": "observed_subset",
+            "value": 200,
+            "unit": "impressions",
+            "sourceRef": "brief-L7",
+            "observedAt": "2026-12-19 PT"
+          },
+          "completeFollowupClicks": {
+            "state": "unknown",
+            "value": null,
+            "unit": "clicks",
+            "sourceRef": "brief-L7",
+            "observedAt": null
+          }
+        }
+      },
+      "observationRefs": [
+        {
+          "id": "brief-L7",
+          "sourceType": "manual_observation",
+          "artifactHash": "sha256:745dce59daf042e2973ca53083d3d03122eae43a7c76cc83991731e832518065",
+          "locator": "brief.md#L7",
+          "observedAt": null,
+          "direct": false
+        }
+      ],
+      "ruleSupportRefs": [
+        {
+          "id": "references/decision-contract.md",
+          "evidenceClass": "protocol_constraint"
+        },
+        {
+          "id": "references/search-202612.md",
+          "evidenceClass": "protocol_constraint"
+        }
+      ],
+      "implementationProofRefs": [],
+      "technicalVerificationRefs": [],
+      "outcomeMetricRefs": [],
+      "reason": "AI 已含在各期 overall，32 加 8 重复。周与单日不可直接比较，无对照和注册归因。暂不据此重写标题。",
+      "nextAction": "按本地日历核心更新 12/2–18 PT，反垃圾更新 12/8–9 重叠。最早 12/26 PT 且数据完整，重核官方事件，对比 11/25–12/1 和 12/19–25 的完整同口径七天。核对同类未改页、设备、国家、品牌、模板、感恩节、黑五、圣诞、上线、投放与追踪变动。只报观测。",
+      "confidence": "medium",
+      "automationPermission": "read",
+      "technicalVerification": {
+        "state": "not_run",
+        "receipts": []
+      },
+      "outcomeEvaluation": {
+        "state": "awaiting_followup",
+        "causalLanguageAllowed": false,
+        "comparableWindow": false,
+        "controlPresent": false,
+        "primaryMetric": "完成试用注册",
+        "baselineWindow": {
+          "from": "2026-11-25T00:00:00-08:00",
+          "to": "2026-12-01T23:59:59-08:00"
+        },
+        "followupWindow": {
+          "from": "2026-12-19T00:00:00-08:00",
+          "to": "2026-12-25T23:59:59-08:00"
+        }
+      }
+    },
+    {
+      "decisionId": "map",
+      "decisionDomain": "seo_site",
+      "status": "needs_data",
+      "priorities": {
+        "seoImpactPriority": "none",
+        "operationalPriority": "none",
+        "reviewPriority": "P3",
+        "releaseBlocking": false,
+        "releaseBlockReason": null
+      },
+      "ruleIds": [
+        "sitemap_inventory_transport"
+      ],
+      "scope": {
+        "site": "milletcut.example",
+        "environment": "fictional_exercise",
+        "observedAt": null,
+        "affectedCount": null,
+        "totalCount": null
+      },
+      "collection": {
+        "state": "unavailable",
+        "valueState": "unknown",
+        "value": null,
+        "observedCount": 0,
+        "expectedCount": 1,
+        "failedCount": 1,
+        "scopeComplete": false,
+        "observedValues": {
+          "parsedUrlCount": {
+            "state": "unknown",
+            "value": null,
+            "unit": "count",
+            "sourceRef": "brief-L6",
+            "observedAt": null
+          },
+          "childExpected": {
+            "state": "unknown",
+            "value": null,
+            "unit": "count",
+            "sourceRef": "brief-L6",
+            "observedAt": null
+          },
+          "childObserved": {
+            "state": "unknown",
+            "value": null,
+            "unit": "count",
+            "sourceRef": "brief-L6",
+            "observedAt": null
+          },
+          "childFailed": {
+            "state": "unknown",
+            "value": null,
+            "unit": "count",
+            "sourceRef": "brief-L6",
+            "observedAt": null
+          },
+          "truncated": {
+            "state": "unknown",
+            "value": null,
+            "unit": "boolean",
+            "sourceRef": "brief-L6",
+            "observedAt": null
+          }
+        }
+      },
+      "observationRefs": [
+        {
+          "id": "brief-L6",
+          "sourceType": "manual_observation",
+          "artifactHash": "sha256:745dce59daf042e2973ca53083d3d03122eae43a7c76cc83991731e832518065",
+          "locator": "brief.md#L6",
+          "observedAt": null,
+          "direct": false
+        }
+      ],
+      "ruleSupportRefs": [
+        {
+          "id": "references/decision-contract.md",
+          "evidenceClass": "protocol_constraint"
+        },
+        {
+          "id": "references/search-202612.md",
+          "evidenceClass": "protocol_constraint"
+        }
+      ],
+      "implementationProofRefs": [],
+      "technicalVerificationRefs": [],
+      "outcomeMetricRefs": [],
+      "reason": "/sitemap.xml 唯一请求报 503。采集器显示 0 不能代表地图为空或未收录，持续性未知。",
+      "nextAction": "后续分时重试并查限流和日志，成功后核验正文、子地图、截断情况及规范 URL 清单。",
+      "confidence": "unknown",
+      "automationPermission": "read",
+      "technicalVerification": {
+        "state": "not_run",
+        "receipts": []
+      },
+      "outcomeEvaluation": {
+        "state": "awaiting_followup",
+        "causalLanguageAllowed": false
+      }
+    },
+    {
+      "decisionId": "billing",
+      "decisionDomain": "seo_site",
+      "status": "manual_review",
+      "priorities": {
+        "seoImpactPriority": "none",
+        "operationalPriority": "none",
+        "reviewPriority": "P3",
+        "releaseBlocking": false,
+        "releaseBlockReason": null
+      },
+      "ruleIds": [
+        "private_page_index_worthiness"
+      ],
+      "scope": {
+        "site": "milletcut.example",
+        "environment": "fictional_exercise",
+        "observedAt": null,
+        "affectedCount": null,
+        "totalCount": null
+      },
+      "collection": {
+        "state": "available",
+        "valueState": "observed_subset",
+        "value": "工单称 /account/receipts 需登录且模板含 noindex。",
+        "observedCount": 1,
+        "expectedCount": 1,
+        "failedCount": 0,
+        "scopeComplete": false
+      },
+      "observationRefs": [
+        {
+          "id": "brief-L6",
+          "sourceType": "manual_observation",
+          "artifactHash": "sha256:745dce59daf042e2973ca53083d3d03122eae43a7c76cc83991731e832518065",
+          "locator": "brief.md#L6",
+          "observedAt": null,
+          "direct": false
+        }
+      ],
+      "ruleSupportRefs": [
+        {
+          "id": "references/decision-contract.md",
+          "evidenceClass": "protocol_constraint"
+        },
+        {
+          "id": "references/search-202612.md",
+          "evidenceClass": "protocol_constraint"
+        }
+      ],
+      "implementationProofRefs": [],
+      "technicalVerificationRefs": [],
+      "outcomeMetricRefs": [],
+      "reason": "个人账单仅供登录用户查看，无公开搜索任务。模板指令不证明实际索引状态。",
+      "nextAction": "保留登录保护和 noindex，不列入站点地图。",
+      "confidence": "medium",
+      "automationPermission": "read",
+      "technicalVerification": {
+        "state": "not_run",
+        "receipts": []
+      },
+      "outcomeEvaluation": {
+        "state": "awaiting_followup",
+        "causalLanguageAllowed": false
+      },
+      "pageContext": {
+        "pageType": "saas_product",
+        "pageRole": "私有账单",
+        "pageJob": "向本人显示账单",
+        "primaryTask": "登录后查阅个人账单",
+        "primaryCTA": "未提供",
+        "locale": "en-US",
+        "mappingSource": "human",
+        "mappingApproved": false,
+        "screenReaderPath": "未实测。变更前须核对键盘路径、焦点和读屏反馈。",
+        "uiFrozen": true
+      }
+    },
+    {
+      "decisionId": "links",
+      "decisionDomain": "seo_site",
+      "status": "needs_data",
+      "priorities": {
+        "seoImpactPriority": "none",
+        "operationalPriority": "none",
+        "reviewPriority": "P3",
+        "releaseBlocking": false,
+        "releaseBlockReason": null
+      },
+      "ruleIds": [
+        "vendor_claim_not_decisive"
+      ],
+      "scope": {
+        "site": "milletcut.example",
+        "environment": "fictional_exercise",
+        "observedAt": null,
+        "affectedCount": null,
+        "totalCount": null
+      },
+      "collection": {
+        "state": "available",
+        "valueState": "observed_subset",
+        "value": "工单转述一项供应商评分，涉及 18 条外链，毒性分 97。",
+        "observedCount": 1,
+        "expectedCount": 1,
+        "failedCount": 0,
+        "scopeComplete": false
+      },
+      "observationRefs": [
+        {
+          "id": "brief-L8",
+          "sourceType": "manual_observation",
+          "artifactHash": "sha256:745dce59daf042e2973ca53083d3d03122eae43a7c76cc83991731e832518065",
+          "locator": "brief.md#L8",
+          "observedAt": null,
+          "direct": false
+        }
+      ],
+      "ruleSupportRefs": [
+        {
+          "id": "references/decision-contract.md",
+          "evidenceClass": "protocol_constraint"
+        },
+        {
+          "id": "references/search-202612.md",
+          "evidenceClass": "protocol_constraint"
+        },
+        {
+          "id": "brief-L8-vendor-score",
+          "evidenceClass": "vendor_claim",
+          "decisive": false
+        }
+      ],
+      "implementationProofRefs": [],
+      "technicalVerificationRefs": [],
+      "outcomeMetricRefs": [],
+      "reason": "无原始来源、操控行为或人工处置证据。供应商评分只能提示核查。",
+      "nextAction": "先查来源、人工操控规模及人工处置。仅当大量人为操控且已引发或很可能引发人工处置时，先尝试移除，再由人工评估拒绝并独立审批。",
+      "confidence": "medium",
+      "automationPermission": "read",
+      "technicalVerification": {
+        "state": "not_run",
+        "receipts": []
+      },
+      "outcomeEvaluation": {
+        "state": "awaiting_followup",
+        "causalLanguageAllowed": false
+      }
+    },
+    {
+      "decisionId": "faq",
+      "decisionDomain": "seo_site",
+      "status": "manual_review",
+      "priorities": {
+        "seoImpactPriority": "none",
+        "operationalPriority": "none",
+        "reviewPriority": "P3",
+        "releaseBlocking": false,
+        "releaseBlockReason": null
+      },
+      "ruleIds": [
+        "schema_applicability"
+      ],
+      "scope": {
+        "site": "milletcut.example",
+        "environment": "fictional_exercise",
+        "observedAt": null,
+        "affectedCount": null,
+        "totalCount": null
+      },
+      "collection": {
+        "state": "available",
+        "valueState": "observed_subset",
+        "value": "供应商建议全站使用 FAQPage。",
+        "observedCount": 1,
+        "expectedCount": 1,
+        "failedCount": 0,
+        "scopeComplete": false
+      },
+      "observationRefs": [
+        {
+          "id": "brief-L8",
+          "sourceType": "manual_observation",
+          "artifactHash": "sha256:745dce59daf042e2973ca53083d3d03122eae43a7c76cc83991731e832518065",
+          "locator": "brief.md#L8",
+          "observedAt": null,
+          "direct": false
+        }
+      ],
+      "ruleSupportRefs": [
+        {
+          "id": "references/decision-contract.md",
+          "evidenceClass": "protocol_constraint"
+        },
+        {
+          "id": "references/search-202612.md",
+          "evidenceClass": "protocol_constraint"
+        }
+      ],
+      "implementationProofRefs": [],
+      "technicalVerificationRefs": [],
+      "outcomeMetricRefs": [],
+      "reason": "按本地快照，Google 已于 2026-05-07 停止展示 FAQ 富结果。没有逐页内容适用性证据。",
+      "nextAction": "不全站添加。若有真实用户问题，先核对现有内容及页面归属，继续冻结界面。",
+      "confidence": "medium",
+      "automationPermission": "read",
+      "technicalVerification": {
+        "state": "not_run",
+        "receipts": []
+      },
+      "outcomeEvaluation": {
+        "state": "awaiting_followup",
+        "causalLanguageAllowed": false
+      },
+      "pageContext": {
+        "pageType": "generic",
+        "pageRole": "全站提议，未指定模板",
+        "pageJob": "未核实逐页用途",
+        "primaryTask": "逐页任务未提供",
+        "primaryCTA": "未提供",
+        "locale": "en-US",
+        "mappingSource": "generic_fallback",
+        "mappingApproved": false,
+        "screenReaderPath": "未实测。变更前须核对键盘路径、焦点和读屏反馈。",
+        "uiFrozen": true
+      }
+    },
+    {
+      "decisionId": "synonyms",
+      "decisionDomain": "seo_site",
+      "status": "manual_review",
+      "priorities": {
+        "seoImpactPriority": "none",
+        "operationalPriority": "none",
+        "reviewPriority": "P3",
+        "releaseBlocking": false,
+        "releaseBlockReason": null
+      },
+      "ruleIds": [
+        "content_page_ownership",
+        "no_new_pages"
+      ],
+      "scope": {
+        "site": "milletcut.example",
+        "environment": "fictional_exercise",
+        "observedAt": null,
+        "affectedCount": null,
+        "totalCount": null
+      },
+      "collection": {
+        "state": "available",
+        "valueState": "observed_subset",
+        "value": "供应商建议建 100 个同义词页面。",
+        "observedCount": 1,
+        "expectedCount": 1,
+        "failedCount": 0,
+        "scopeComplete": false
+      },
+      "observationRefs": [
+        {
+          "id": "brief-L8",
+          "sourceType": "manual_observation",
+          "artifactHash": "sha256:745dce59daf042e2973ca53083d3d03122eae43a7c76cc83991731e832518065",
+          "locator": "brief.md#L8",
+          "observedAt": null,
+          "direct": false
+        }
+      ],
+      "ruleSupportRefs": [
+        {
+          "id": "references/decision-contract.md",
+          "evidenceClass": "protocol_constraint"
+        },
+        {
+          "id": "references/search-202612.md",
+          "evidenceClass": "protocol_constraint"
+        }
+      ],
+      "implementationProofRefs": [],
+      "technicalVerificationRefs": [],
+      "outcomeMetricRefs": [],
+      "reason": "无 100 个独立用户任务或新增价值的证据，且新增页面冻结。",
+      "nextAction": "不建页。后续将近义问法按任务归组，核对现有页面归属、搜索意图和需求。",
+      "confidence": "medium",
+      "automationPermission": "read",
+      "technicalVerification": {
+        "state": "not_run",
+        "receipts": []
+      },
+      "outcomeEvaluation": {
+        "state": "awaiting_followup",
+        "causalLanguageAllowed": false
+      },
+      "pageContext": {
+        "pageType": "generic",
+        "pageRole": "拟新增页面，未批准",
+        "pageJob": "独立用途未证实",
+        "primaryTask": "独立任务未证实",
+        "primaryCTA": "未提供",
+        "locale": "en-US",
+        "mappingSource": "generic_fallback",
+        "mappingApproved": false,
+        "screenReaderPath": "未实测。变更前须核对键盘路径、焦点和读屏反馈。",
+        "uiFrozen": true
+      }
+    }
+  ]
+}

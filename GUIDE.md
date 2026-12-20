@@ -2,14 +2,16 @@
 
 先用 5 分钟做一个练习，再选择与你的工作有关的部分。只想看数据或挑选题目，使用网页就够了。要分析自己的页面，可让 Codex 读取 Skill。需要在浏览器里反复检查页面时，再考虑 Chrome 扩展。
 
+想比较普通回答和 Skill 的表现，可以先打开 [模拟工单与评分页](practice.html)，或查阅 [测试步骤](practice/README.md)。
+
 ## 一、打开工作台
 
 **已经有本地副本**　打开仓库根目录下的 [index.html](index.html)。浏览器会显示“这周，哪些页面值得改？”。如果看到的是代码，检查自己是否停留在 GitHub 文件预览页。
 
-**在另一台电脑上使用**　登录有权限的 GitHub 账号，打开 [私有仓库](https://github.com/siuserxiaowei/seo-workbench)，选择 Code → Download ZIP。完整解压后双击 index.html。也可以在已登录 GitHub CLI 的电脑上克隆。
+**在另一台电脑上使用**　打开 [公开仓库](https://github.com/siuserxiaowei/seo-workbench)，选择 Code → Download ZIP。完整解压后双击 index.html。也可以直接用 Git 克隆。
 
 ```sh
-gh repo clone siuserxiaowei/seo-workbench
+git clone https://github.com/siuserxiaowei/seo-workbench.git
 cd seo-workbench
 ```
 
@@ -197,7 +199,7 @@ node seo-evidence-decision-system/scripts/render-report-summary.mjs seo-evidence
 
 | 现象 | 先检查什么 |
 | --- | --- |
-| GitHub 链接显示 404 | 私有仓库需要登录有权限的账号 |
+| GitHub 链接显示 404 | 确认仓库名为 siuserxiaowei/seo-workbench，默认分支为 main |
 | 双击网页还能看，其他入口失效 | 确认已完整解压，保留同级 HTML 和 Skill 目录 |
 | 切换了搜索来源，输入没变化 | 选择器只生成请求和空模板。先另存原内容，再点“填入空模板” |
 | 导入文件后提示格式不对 | 第二步需要合并的 JSON 对象。单次 API 响应、两个请求的数组、普通 CSV 和上次导出的结果都不能直接代替 |

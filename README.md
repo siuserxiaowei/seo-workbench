@@ -4,6 +4,11 @@
 
 **[完整中文教程](GUIDE.md)　·　[Skill 主文件](seo-evidence-decision-system/SKILL.md)　·　[本轮修订](seo-evidence-decision-system/CHANGELOG-2.6.md)　·　[核验范围](seo-evidence-decision-system/TESTS-2.6.md)**
 
+## 先测能力，约 5 分钟
+
+- **测试助手判断**　[打开工单盲测教程](practice/README.md)。用相同工单在两个新会话里分别启用、停用 Skill，按 10 项标准比较回答。下载后可双击 `practice.html` 手动计分。
+- **测试工具规则**　在根目录运行 `node tools/test-skill.mjs`，验证 21 个场景，包括地图 503、AI 流量去重、数据缺日和越权发布。无需账号或网络。
+
 ## 第一次使用
 
 1. 在 GitHub 点击 **Code → Download ZIP**，完整解压，双击根目录的 **index.html**。已经有本地仓库的用户可直接打开。GitHub 文件页只展示源码。
@@ -36,7 +41,7 @@ node seo-evidence-decision-system/scripts/review-cli.mjs compare seo-evidence-de
 ## 范围与来源
 
 - 当前数据比较器专用于 **2026 年 12 月这轮更新**。使用其他日期前先阅读教程中关于自定义请求的说明。工作台不会定期刷新规则或自动登录 GSC。
-- 衍生自 2026 年 8 月的 SEO Evidence Decision System v2.5，保留原有结构、研究出处与第三方许可证。v2.6 为本项目修订号。项目按私有用途整理，未授予额外的第三方再分发许可。
+- 衍生自 2026 年 8 月的 SEO Evidence Decision System v2.5，保留原有结构、研究出处与第三方许可证。v2.6 为本项目修订号。仓库公开可读。各项第三方材料沿用原授权，未授予额外的再分发许可。
 - 仓库包含衍生的案例和历史产品字段，不含聊天记录、原始附件、账号密钥或真实站点分析导出。请把自己的导出文件保存在仓库之外。
 - 静态网页和离线命令可单独使用。可选 Chrome 扩展权限较宽，会发出网络请求，启用前请先读教程。没有自动改站或发布功能。
 
